@@ -1,0 +1,780 @@
+{
+  "label": "2026-12-03",
+  "date": "2026-12-03",
+  "generated_at": "2026-12-03T13:55:43",
+  "count": 25,
+  "papers": [
+    {
+      "id": "2612.02462v1",
+      "rank": 1,
+      "section": "deep",
+      "paper_id": "2026/12/03/261202462v1-sympno-intrinsic-structure-preserving-symplectic-neural-operator-for-hamiltonian-pdes",
+      "source": "arxiv",
+      "title": "SympNO: Intrinsic structure-preserving symplectic neural operator for Hamiltonian PDEs",
+      "authors": [
+        "Weijun Zhang",
+        "Chenyu Zeng",
+        "Jitong Zhu",
+        "Daniel Zhengyu Huang",
+        "Pengzhan Jin"
+      ],
+      "authors_text": "Weijun Zhang, Chenyu Zeng, Jitong Zhu, Daniel Zhengyu Huang, Pengzhan Jin",
+      "abstract": "We propose an intrinsically structure-preserving symplectic neural operator for learning the flow maps of Hamiltonian PDEs. Conventional symplectic neural networks, such as G-SympNet, preserve symplecticity by composing maps that alternately update either the coordinate or the momentum variable using the gradient of a scalar potential. Originally designed for finite-dimensional Hamiltonian ODEs, G-SympNet performs poorly in our experiments when applied to spatial discretizations of Hamiltonian PDEs. To accommodate mappings between infinite-dimensional function spaces, we extend the G-SympNet construction into an operator setting by replacing the finite-dimensional gradient module in each symplectic shear map with an FNO-style functional gradient module, and refer to the resulting symplecticity-preserving neural operator architecture as SympNO. We further prove that SympNO can approximate the fixed-time flow maps of autonomous Hamiltonian PDEs to arbitrary accuracy under certain assumptions. The numerical experiments on Hamiltonian PDEs, including the wave equation, the Klein--Gordon equation, and the Schrödinger equation, show that SympNO outperforms G-SympNet, FNO, and another recent symplectic neural operator (SNO) in terms of both one-step and long-time prediction accuracy.",
+      "url": "http://arxiv.org/abs/2612.02462v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.02462v1",
+      "tldr": "SympNO is an intrinsically symplectic neural operator that extends G-SympNet with FNO-style functional gradient modules to learn Hamiltonian PDE flow maps while preserving symplecticity, with proven approximation guarantees and better one-step and long-time prediction accuracy than G-SympNet, FNO, and SNO on several Hamiltonian PDE benchmarks.",
+      "detailed_reading": {
+        "motivation": "传统辛神经网络如 G-SympNet 主要面向有限维 Hamiltonian ODE，通过标量势梯度构造交替剪切映射来保持辛结构；但将其直接用于 Hamiltonian PDE 的空间离散时表现较差，因为目标是学习无限维函数空间之间的流映射。PDE 神经算子在自回归长时预测中会累积单步误差，因此需要既能在函数空间工作、又由结构内在保证辛性的算子模型。",
+        "method": "SympNO 在 Hilbert 相空间 X×X 上构造：用标量泛函梯度的上、下辛剪切映射交替更新坐标 q 与动量 p，并将多层剪切复合为固定时间步 τ 的流映射。为适配函数空间，作者把 G-SympNet 的有限维梯度模块替换为 FNO 风格泛函梯度模块 gθ(v)=K*[a⊙σ(Kv+b)]，其中 K 是含 Fourier 分析/空间参数化的算子、K* 是其精确 Hilbert 伴随，使模块对应某标量势的泛函梯度并保持 Hessian 自伴。训练使用相隔 τ 的状态对学习 z_{n+1}=Ψ^τ(z_n)，推理时反复复合该算子进行自回归长时预测。",
+        "result": "理论方面，论文证明功能梯度模块可在紧集上一致逼近连续变分梯度，并进一步证明有限深度 SympNO 在若干假设下可一致逼近足够光滑、全局定义的自治 Hamiltonian PDE 的固定时间流映射。实验在一维线性波、线性薛定谔、非线性 Klein-Gordon 和二维非线性波四个周期 Hamiltonian PDE 基准上进行；与 G-SympNet、SNO、FNO 和 residual FNO 相比，SympNO 在所有四次长时 rollout 中终端相对状态误差最小，最大相对 Hamiltonian 偏差也最小，且单步与长时预测精度均更优。",
+        "conclusion": "结果表明，把 G-SympNet 的辛剪切构造推广为 FNO 风格函数空间梯度模块，可在不依赖后处理投影的情况下获得内在保辛的神经算子，并改善 Hamiltonian PDE 的单步与长期预测稳定性。该工作为保结构神经算子提供了从变分梯度逼近到 Hamiltonian 流映射逼近的理论支撑，并在多类周期 Hamiltonian PDE 上验证了相对现有辛算子与非辛算子的优势。",
+        "key_details": "关键实现是每个剪切模块使用 FNO 风格分析算子 K 与其精确伴随 K*，配合可学习向量 a、b 和 C1 激活 σ，模块形式对应势函数 Eθ(v)=Σ a_j φ((Kv)_j+b_j) 且 φ'=σ，因此辛性由结构内在保证。理论保证依赖光滑性、全局定义流和紧集一致逼近等假设，实验局限于周期域和固定时间步长的状态对监督学习；长期复合误差仍可能累积，具体损失权重、网络宽度、层数及谱截断等超参需参考正文附录。"
+      },
+      "affiliations": [
+        "Peking University"
+      ],
+      "affiliations_text": "Peking University",
+      "score": 5.714566635082954,
+      "score_text": "5.7"
+    },
+    {
+      "id": "2612.02656v1",
+      "rank": 2,
+      "section": "deep",
+      "paper_id": "2026/12/03/261202656v1-automatic-discovery-and-exact-certification-of-lyapunov-functions-for-homogeneous-sliding-mode-algorithms",
+      "source": "arxiv",
+      "title": "Automatic Discovery and Exact Certification of Lyapunov Functions for Homogeneous Sliding-Mode Algorithms",
+      "authors": [
+        "Martin Zapf",
+        "Jaime A. Moreno",
+        "Martin Horn"
+      ],
+      "authors_text": "Martin Zapf, Jaime A. Moreno, Martin Horn",
+      "abstract": "We present a framework that finds Lyapunov functions for homogeneous sliding-mode algorithms automatically and certifies them in exact arithmetic. The candidates are generalized forms whose terms are drawn from a library derived from the vector field. One sum-of-squares program designs the function for a whole box of gains, and an exact rational check turns the numerical solution into a stability proof for every gain in the box and every measurable disturbance up to a given bound. To our knowledge, the framework gives the first proof that Levant's differentiator of orders two and three is exact in finite time at its standard tunings, which had been checked only by simulation. It also gives an explicit continuously differentiable Lyapunov function for the twisting algorithm that, at the chosen gains, covers every disturbance bound for which the algorithm is stable, and a Lyapunov proof that the PID-like sliding-mode controller is finite-time stable at a published gain set and its design disturbance bound. Further certificates cover super-twisting and continuous twisting.",
+      "url": "http://arxiv.org/abs/2612.02656v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.02656v1",
+      "tldr": "The paper presents a framework that automatically discovers generalized-form Lyapunov functions for homogeneous sliding-mode algorithms via a sum-of-squares program over a gain box and certifies them exactly in rational arithmetic, yielding the first finite-time stability proofs for Levant’s second- and third-order differentiators at standard tunings as well as new Lyapunov certificates for twisting, PID-like sliding-mode, super-twisting, and continuous twisting algorithms.",
+      "detailed_reading": {
+        "motivation": "齐次滑模控制与微分器能精确补偿有界匹配扰动并有限时间收敛，但给定增益下的收敛性通常依赖Lyapunov函数；现有函数多靠手工选取项，常一次只覆盖一个算法或一组增益，导致实践中常用调参（尤其Levant二阶/三阶微分器标准调参）缺乏严格证明。本文动机是自动构造并精确验证覆盖整盒增益与扰动界的Lyapunov函数，把数值SOS设计转化为可机检的稳定性证明。",
+        "method": "输入为满足齐次性与有理系数假设的闭环向量场 f(x;λ)=g0+Σλj gj、膨胀权重 r、有理角点增益盒 B 与扰动界 δ0；先将Filippov微分包含按2^n个正交象限处理。由向量场指数自动导出变量替换 x_i=s_i y_i^{μ_i}（μ为提升）和有限广义形式项库（有符号/绝对幂乘积），在该库上建立一个SOS/半定规划，对增益盒内所有增益统一设计候选V的系数；随后对SDP数值解在每个象限的关联形式与Gram矩阵上做有限次有理算术检查，将数值误差吸收到正性裕度中，从而证明V正定且沿Filippov包含严格递减。若精确检查通过，即得到覆盖盒内每个增益和每个|δ(t)|≤δ0的可测扰动的严格Lyapunov证书。",
+        "result": "框架给出据作者所知首个证明：Levant二阶和三阶微分器在其标准调参下有限时间精确收敛；此前仅有仿真/一阶super-twisting的后期证明。还为twisting算法给出显式连续可微Lyapunov函数，在所取增益下覆盖该算法稳定的所有扰动界；并证明PID-like滑模控制器在已发表增益集和设计扰动界下有限时间稳定。另给出super-twisting与continuous twisting的证书。",
+        "conclusion": "该工作把广义形式+SOS的自动构造与有理精确认证结合，使数值求解结果成为整盒增益和给定扰动界上的严格稳定性证明，而非单点数值证据。它弥补了手工Lyapunov函数难以覆盖常用调参的缺口，并为滑模算法标准增益的严格验证提供通用流程。其证明强度取决于齐次性/有理系数等假设和精确检查是否通过。",
+        "key_details": "关键点包括：广义形式需 admissible（有符号因子指数≥1，绝对因子指数为0或>1），取次数m>max r_i保证连续可微与对角正定项；提升取μ=k r时每个项变为多项式，V正定等价于2^n个关联形式在非负正交象限除原点外为正。SOS证书采用偶次形式的Gram矩阵Q⪰0并带ε裕度，精确认证把SDP数值误差纳入有理正性裕度，有限次检查覆盖整个增益盒；无理增益用有理区间括住，扰动以区间[-δ0,δ0]进入Filippov包含。限制/成本是：方法依赖向量场的齐次性和有理系数结构，候选项库由向量场指数生成，SOS/Gram矩阵规模及2^n象限检查随状态维数和次数增长，且只有精确检查通过时才构成证明。"
+      },
+      "affiliations": [
+        "Siemens Healthineers AG",
+        "Graz University of Technology",
+        "Universidad Nacional Autónoma de México"
+      ],
+      "affiliations_text": "Siemens Healthineers AG, Graz University of Technology, Universidad Nacional Autónoma de México",
+      "score": 5.271349627328341,
+      "score_text": "5.3"
+    },
+    {
+      "id": "2612.02463v1",
+      "rank": 3,
+      "section": "deep",
+      "paper_id": "2026/12/03/261202463v1-scope-decoupling-condition-scaffolds-from-diffusion-targets-for-probabilistic-traffic-imputation",
+      "source": "arxiv",
+      "title": "SCOPE: Decoupling Condition Scaffolds from Diffusion Targets for Probabilistic Traffic Imputation",
+      "authors": [
+        "Xinjin Li",
+        "Tianxin Zhou",
+        "Yiliu Xu",
+        "Chengge Wen",
+        "Ziwei Hong",
+        "Junning Ding",
+        "Xinzhe Chai",
+        "Yu Ma",
+        "Jinghan Cao",
+        "Yuhang He"
+      ],
+      "authors_text": "Xinjin Li, Tianxin Zhou, Yiliu Xu, Chengge Wen, Ziwei Hong, Junning Ding, Xinzhe Chai, Yu Ma, Jinghan Cao, Yuhang He",
+      "abstract": "Probabilistic traffic imputation requires modeling temporal and cross-sensor dependencies under incomplete observations. Contiguous sensor outages reduce local context and complicate the construction of informative conditions for diffusion models. We present SCOPE, a boundary-scaffolded conditional diffusion model that combines an explicit representation of observed boundaries with original-signal generation. A fixed bidirectional scaffold provides a reference for missing entries without requiring a separately trained pre-imputer. The denoiser integrates structured state-space modeling with parallel temporal and sensor attention, and reverse diffusion reconstructs missing values while preserving observations. Experiments on PeMS08 show that SCOPE achieves the lowest error in five of six test metric--pattern combinations, including all three block-missing metrics. Relative to CSDI, block-missing MAE, MSE, and CRPS decrease by 21.61%, 47.59%, and 22.51%, respectively. Removing the scaffold or sensor attention increases block-validation MAE by 10.76% or 42.19%. These results demonstrate the effectiveness of combining explicit boundary conditioning with temporal and cross-sensor dependency modeling for probabilistic traffic reconstruction.",
+      "url": "http://arxiv.org/abs/2612.02463v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.02463v1",
+      "tldr": "SCOPE is a boundary-scaffolded conditional diffusion model for probabilistic traffic imputation that decouples a fixed bidirectional boundary scaffold from original-signal diffusion and uses S4-based temporal modeling with parallel temporal and sensor attention to improve reconstruction under contiguous sensor outages, achieving lower block-missing error than CSDI on PeMS08.",
+      "detailed_reading": {
+        "motivation": "概率交通填补需要在不完整观测下同时建模时间与跨传感器依赖，而连续传感器中断会削弱局部上下文，使扩散模型难以获得有信息量的条件，并且条件构造与扩散目标容易混淆。现有插值或预填补条件可能引入额外模型与误差，因此需要把显式边界条件与原始信号生成解耦，以更稳健地重建连续缺失。",
+        "method": "以交通窗口 X 和上下文掩码 M 为输入，用缺失位置最近的前后观测值做双向填充并取均值构造固定边界脚手架 B，缺失位置按双端、单端或训练传感器均值回退，得到仅在缺失处替换的 X_fill，不训练单独预填补器。去噪器将含噪缺失状态与保留观测拼接，经输入投影后由时间 S4、并行时间注意力和传感器注意力提取依赖，再通过门控残差融合预测噪声。采用 DDPM 前向过程仅在缺失位置加噪，反向扩散逐步估计噪声与反向均值，并在每步重插保留观测，在原始信号坐标重建缺失值；采样 K 次得到概率分布，均值用于 MAE/MSE，样本用于 CRPS。",
+        "result": "在 PeMS08 上，SCOPE 在六种指标与缺失模式组合中的五种取得最低误差，并覆盖全部三种块缺失指标。相较 CSDI，块缺失 MAE、MSE、CRPS 分别下降 21.61%、47.59%、22.51%。消融显示移除脚手架或传感器注意力会使块验证 MAE 分别上升 10.76% 和 42.19%，说明边界条件与跨传感器注意力均为关键组件。",
+        "conclusion": "SCOPE 通过固定双向边界脚手架提供显式条件、在原始信号坐标进行条件扩散，并联合 S4 时间建模与并行时空注意力，在保留观测一致性的同时实现更准确的确定性与概率交通填补。结果支持将条件脚手架与扩散目标解耦是处理连续缺失的有效设计。",
+        "key_details": "数据为 PeMS08 并按训练统计归一化，评估后逆归一化；脚手架由观测上下文和训练传感器均值构成，复杂度为 O(TN)，在所有扩散步和样本间复用，训练中人工目标在双向搜索前移除。关键实现包括扩散步数 S、反向方差调度、缺失位置高斯初始化、每步观测钳制、K 个样本及 MAE/MSE 用均值、CRPS 用样本。局限在于固定中点脚手架不刻画缺口内部的距离加权轨迹，全传感器窗口缺失依赖均值回退，传感器注意力无结构约束，且扩散采样带来 S×K 的计算开销。"
+      },
+      "affiliations": [
+        "Northeastern University",
+        "Carnegie Mellon University",
+        "Ohio State University",
+        "Lehigh University",
+        "Brown University",
+        "Columbia University",
+        "University of Southern California",
+        "University of Virginia",
+        "San Francisco State University"
+      ],
+      "affiliations_text": "Northeastern University, Carnegie Mellon University, Ohio State University, Lehigh University, Brown University, Columbia University, University of Southern California, University of Virginia, San Francisco State University",
+      "score": 5.156671326383337,
+      "score_text": "5.2"
+    },
+    {
+      "id": "2612.02460v1",
+      "rank": 4,
+      "section": "deep",
+      "paper_id": "2026/12/03/261202460v1-linked-flows-accelerating-flow-matching-using-instantaneous-transformations",
+      "source": "arxiv",
+      "title": "Linked flows - accelerating flow matching using instantaneous transformations",
+      "authors": [
+        "Jed Homer",
+        "Nils Schöneberg"
+      ],
+      "authors_text": "Jed Homer, Nils Schöneberg",
+      "abstract": "Flow matching boasts many advantages over traditional normalizing flows, but still requires expensive evaluations of differential equations for sample generation. We propose a novel framework called linked flow, which after an initial pre-training setup allows for fast and accurate one-step generation of new samples distributed like the original data, as well as density estimation. This is enabled by directly linking data and latent samples by solving a straightforward optimal transport problem. We present an implementation of the linked flow, showing that it outperforms traditional flow matching approaches both in speed and accuracy by at least an order of magnitude.",
+      "url": "http://arxiv.org/abs/2612.02460v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.02460v1",
+      "tldr": "The paper introduces **linked flow**, a framework that links data and latent samples via an optimal transport problem after pretraining to enable fast, accurate one-step generation and density estimation, outperforming traditional flow matching by at least an order of magnitude in speed and accuracy.",
+      "detailed_reading": {
+        "motivation": "Flow matching 相比传统 normalizing flows 具有训练与建模优势，但生成样本时仍需反复求解微分方程，采样成本高。论文希望保留 flow matching 的优点，同时实现快速、准确的一步生成与密度估计。",
+        "method": "提出 linked flow 框架：先进行预训练以建立数据与潜变量之间的连续变换基础，再通过求解一个直接的 optimal transport 问题把数据样本与潜变量样本显式配对；基于这些链接对学习瞬时变换，使潜变量经一次变换即可映射为数据样本。推理时从潜空间采样并做单步前向生成，密度估计则利用该瞬时变换及其雅可比行列式进行变量替换。",
+        "result": "摘要报告 linked flow 在速度与精度上均优于传统 flow matching 方法，至少达到一个数量级的提升；同时支持一步生成与密度估计，而无需在采样阶段进行昂贵的微分方程数值求解。",
+        "conclusion": "Linked flow 通过 optimal transport 直接连接数据与潜变量并用瞬时变换替代多步积分，为 flow matching 提供了一种快速、准确的一步采样与密度估计方案，显示出作为高效生成建模框架的潜力。",
+        "key_details": "关键点包括：先预训练再构建数据-潜变量链接；用 optimal transport 配对替代随机耦合，以降低传输路径复杂度；学习单步瞬时映射以降低推理复杂度；密度估计依赖变换的雅可比行列式。局限与实现细节上，链接质量依赖预训练潜空间和 OT 配对质量，高维或复杂分布下 OT 求解/近似成本与误差需要关注；可见摘要未给出具体数据集、损失权重与超参数设置。"
+      },
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 4.964209290453138,
+      "score_text": "5.0"
+    },
+    {
+      "id": "2612.02557v1",
+      "rank": 5,
+      "section": "deep",
+      "paper_id": "2026/12/03/261202557v1-neso-unlocking-robot-use-capability-in-llms-efficiently-via-reinforcement-learning",
+      "source": "arxiv",
+      "title": "Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning",
+      "authors": [
+        "Kehan Li",
+        "Kun Xiang",
+        "Zesen Cheng",
+        "Pengchong Qiao",
+        "Minghao Zhu",
+        "Bohan Hou",
+        "Xin Li",
+        "Minghua Zeng",
+        "Siteng Huang",
+        "Yaxi Zhao",
+        "Xu Wang",
+        "Siheng Li",
+        "Chengju Liu",
+        "Jianfei Yang",
+        "Deli Zhao",
+        "Mingxiu Chen"
+      ],
+      "authors_text": "Kehan Li, Kun Xiang, Zesen Cheng, Pengchong Qiao, Minghao Zhu, Bohan Hou, Xin Li, Minghua Zeng, Siteng Huang, Yaxi Zhao, Xu Wang, Siheng Li, Chengju Liu, Jianfei Yang, Deli Zhao, Mingxiu Chen",
+      "abstract": "We introduce Neso, a family of open-weight robot-use agent (RUA) with 4B and 27B variants for closed-loop robot manipulation. Both models issue end-effector commands directly from task instructions, visual observa- tions, and robot state. We train Neso-27B through simulated interaction on LIBERO-Spatial tasks, without expert demonstrations or external action policies. To facilitate efficient reinforcement learning (RL) for Neso-27B, we devise Neso-RL that uses a tree-structured curriculum to accelerate exploration on full tasks, verifiable task progress to address sparse rewards, and staged context annealing to reduce the cost of long rollouts. We further distill the successful RL rollouts of Neso-27B into Neso-4B and refine it with RL to enable local deployment of RUA. On LIBERO-Spatial, post-training raises the success rate of Neso-27B from 0.2% to 70.6%, and the 4B model even reaches 71.6%. In addition, Neso-27B shows strong robustness to various task perturbations, obtaining 67.8% and 68.2% success rates on the Spatial subsets of LIBERO-Plus and LIBERO-PRO, respectively. More surprisingly, although trained only on a single-arm Franka in simulation, it achieves 60.0% zero-shot success rate on the general-pickup task of RoboDojo (dual-arm ARX-X5 in simulation) and succeeds in 12 of 40 trials on four unseen real-robot tasks (OpenARM). This study provides an efficient approach for robot-use agent training, showing promising potential for scaling and generalizing to demanding real-world tasks",
+      "url": "http://arxiv.org/abs/2612.02557v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.02557v1",
+      "tldr": "Neso introduces open-weight 4B/27B LLM-based robot-use agents trained efficiently via a reinforcement-learning pipeline—tree-structured curriculum, verifiable progress rewards, and staged context annealing—that enables direct closed-loop manipulation from instructions and vision without expert demonstrations and generalizes to unseen simulated and real robots.",
+      "detailed_reading": {
+        "motivation": "现有视觉-语言-动作模型依赖昂贵的专家演示，且在分布偏移下泛化受限；闭源大模型虽展示直接机器人控制潜力，但权重不可得，难以进行机器人特定后训练和自托管部署。将通用开源 LLM 高效训练为机器人使用智能体（RUA）仍面临奖励稀疏和长时程 rollout 成本高两大挑战。",
+        "method": "Neso 将机器人操作建模为多轮决策过程：策略输入任务指令、视觉观测、机器人状态和交互历史，经观察—推理—行动循环直接输出末端执行器命令或工具调用，并用执行反馈更新下一轮决策。Neso-RL 在 LIBERO-Spatial 仿真中做在线强化学习，不使用专家演示或外部动作策略：Progress-Guided Policy Optimization 用可验证物理进度构造轨迹级与轮级稠密奖励，并结合 GRPO 组内归一化和 DAPO Clip-Higher 目标；Tree-Structured Curriculum Learning 将任务递归分解为前置技能树，子任务达标后解锁父任务；Staged Annealing Strategy 分阶段收紧上下文预算并用早停终止停滞轨迹。随后将 Neso-27B 成功 RL rollout 蒸馏到 Neso-4B，并继续用 RL 精调以支持本地部署。",
+        "result": "在 LIBERO-Spatial 上，后训练将 Neso-27B 成功率从 0.2% 提升到 70.6%，蒸馏加 RL 的 Neso-4B 达到 71.6%。Neso-27B 在 LIBERO-Plus 和 LIBERO-PRO 的 Spatial 子集上分别达到 67.8% 和 68.2%，并在仅用仿真单臂 Franka 训练的情况下，于 RoboDojo 双臂 ARX-X5 的 general-pickup 任务零样本达到 60.0%，在四类未见真实机器人 OpenARM 任务 40 次试验中成功 12 次。Neso-RL 约用 1000 H100 等效 GPU 小时达到与标准 GRPO 和 DAPO 相当的成功率与进度奖励水平。",
+        "conclusion": "Neso 证明了开源权重 LLM 可通过高效仿真 RL 获得直接闭环机器人操作能力，并在较小算力和无专家演示条件下实现较强扰动鲁棒性与跨环境、跨任务乃至跨具身零样本迁移。4B 变体从 27B 成功轨迹中蒸馏并 RL 精调，使 RUA 本地部署成为可能；该方法为机器人使用智能体的高效训练、扩展和真实场景泛化提供了可行路径。",
+        "key_details": "任务进度将抓放操作拆为接近、抓取、抬升、放置四阶段，用仿真器可验证物理条件计算节点信用并按权重求和，成功时进度置 1；轨迹奖励由终端成功、最终进度和成功门控的效率项组成，轮级奖励为进度增量加终端成功奖励，最终优势为轨迹级优势加 λ 倍轮级蒙特卡洛回报归一化优势。训练采用 PPO 式裁剪代理目标，上裁剪阈值 ε_high=0.28，并对每条轨迹内可训练 token 先平均、再在采样轨迹间平均。4B 模型仅使用 18K 条来自 Neso-27B 的 RL rollout 蒸馏再加 RL，整体训练约 1000 H100 等效 GPU 小时。局限包括主要训练与评测集中在 LIBERO-Spatial 仿真抓放任务，进度函数依赖可验证仿真状态，真实 OpenARM 成功率为 12/40，跨具身真实部署仍有明显差距。"
+      },
+      "affiliations": [
+        "MolinX"
+      ],
+      "affiliations_text": "MolinX",
+      "score": 4.682725910470457,
+      "score_text": "4.7"
+    },
+    {
+      "id": "2612.02640v1",
+      "rank": 6,
+      "section": "deep",
+      "paper_id": "2026/12/03/261202640v1-enabling-denoising-score-matching-type-training-for-manifold-diffusion-model-via-momentum-and-splitting",
+      "source": "arxiv",
+      "title": "Enabling Denoising Score Matching Type Training for Manifold Diffusion Model via Momentum and Splitting",
+      "authors": [
+        "Lingkai Kong",
+        "Yuchen Zhu",
+        "Molei Tao"
+      ],
+      "authors_text": "Lingkai Kong, Yuchen Zhu, Molei Tao",
+      "abstract": "Denoising score matching (DSM) is the cornerstone of scalable diffusion model training. However, DSM becomes inapplicable on curved manifolds: the curved geometry makes the forward diffusion process nonlinear and the transition kernel is no longer tractable. Existing approaches therefore revert to implicit score matching (ISM) with expensive Brownian simulation, approximate the intractable heat kernel, or bypass the transition kernel altogether via flow matching with the logarithm map, each incurring significant computational cost or approximation error on general manifolds. We propose \\emph{splitting diffusion}, a new framework that restores DSM-like training on general Riemannian manifolds by replacing the intractable Brownian forward process with a splitting scheme that alternates two steps: (1) an Ornstein-Uhlenbeck velocity update in the tangent space, whose transition kernel has a closed-form solution; (2) a deterministic geodesic transport step. This splitting yields a fully tractable transition kernel locally, enabling DSM-style training while requiring only the exponential map as a geometric oracle. The effectiveness of splitting diffusion is demonstrated on complicated manifolds and high-dimensional data. Code is available at https://github.com/konglk1203/SplittingDiffusion",
+      "url": "http://arxiv.org/abs/2612.02640v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.02640v1",
+      "tldr": "The paper introduces **splitting diffusion**, a DSM-style training framework for diffusion models on general Riemannian manifolds that replaces the intractable Brownian forward process with a tractable splitting scheme—an Ornstein–Uhlenbeck momentum update in the tangent space followed by deterministic geodesic transport—requiring only the exponential map as a geometric oracle.",
+      "detailed_reading": {
+        "motivation": "在一般黎曼流形上，DSM依赖前向扩散转移核可显式处理；但曲率使Brownian前向过程非线性、转移核不可解。现有方法要么进行昂贵的Brownian模拟并用隐式score matching，要么近似热核，要么依赖log map的flow matching，都会带来显著计算成本或近似误差。本文旨在恢复一般流形上的DSM式免模拟训练，并尽量只要求指数映射作为几何oracle。",
+        "method": "把流形值数据提升到切丛T M上的(x,v)，采用分裂前向扩散：在每个时间区间固定摩擦系数γ_n，先在切空间执行Ornstein-Uhlenbeck速度更新，其转移核为闭式高斯；再执行由测地喷雾决定的确定性测地输运，实践中仅需指数映射。该zig-zag分裂在局部给出完全可处理的转移核，因此可用DSM目标训练score网络s_θ(y,τ)，在欧氏切纤维中匹配∇_y log q_τ(y|x0)，反向阶段在切丛上利用学到的score模拟时间反演动力学生成样本。",
+        "result": "理论结果表明，分裂方案使前向转移核局部可解，从而在一般流形上实现DSM式训练，且无需Brownian模拟或热核近似。对比表中，本方法同时具备一般流形适用、含动量、免转移核且仅需指数映射；而RSGM/RDM需Brownian模拟或热核近似，RDM_mix需桥过程模拟，Riemannian flow matching需log map。实验在复杂流形和高维数据上验证了有效性，核心对比结论是减少几何oracle需求并规避不可处理转移核带来的误差。",
+        "conclusion": "分裂扩散通过动量与算子分裂，把不可处理的流形Brownian前向过程替换为闭式OU速度更新加确定性测地输运，使DSM式训练可推广到一般黎曼流形并保持较低几何oracle需求。该方法为复杂流形生成建模提供了兼顾可扩展性与实现可行性的路线，但当前不覆盖带边界流形及流形结构未知、需从数据学习的场景。",
+        "key_details": "关键实现包括：以切丛上的动能Langevin动力学为建模对象，含测地喷雾S(x,v)和摩擦调度γ_n；分裂调度t_n与分裂时间τ≈2t，每个区间两个子步交替，OU子步有闭式高斯核，测地输运子步由指数映射实现；训练损失为DSM平方误差，score网络在局部切坐标中参数化。复杂度优势是只需指数映射oracle、免Brownian模拟和热核近似；局限是有限分裂步长与调度带来离散化近似，且依赖连通无边界流形与势函数假设，不处理边界或未知流形结构。"
+      },
+      "affiliations": [
+        "Georgia Institute of Technology"
+      ],
+      "affiliations_text": "Georgia Institute of Technology",
+      "score": 4.515641834177036,
+      "score_text": "4.5"
+    },
+    {
+      "id": "2612.02714v1",
+      "rank": 7,
+      "section": "deep",
+      "paper_id": "2026/12/03/261202714v1-learning-to-solve-non-potential-variational-inequalities-with-amortized-extragradient",
+      "source": "arxiv",
+      "title": "Learning to Solve Non-Potential Variational Inequalities with Amortized Extragradient",
+      "authors": [
+        "Benjamin Hudson",
+        "Rui Yao",
+        "Kenan Zhang",
+        "Laurent Charlin",
+        "Emma Frejinger"
+      ],
+      "authors_text": "Benjamin Hudson, Rui Yao, Kenan Zhang, Laurent Charlin, Emma Frejinger",
+      "abstract": "Non-potential variational inequalities (VIs) model equilibria in multi-agent systems where agents pursue heterogeneous objectives, such as energy markets, online auctions, and transportation networks. Designing such systems requires computing equilibria under different parameters, which quickly becomes prohibitively expensive with existing VI solvers. Amortized optimization offers a solution, yet existing approaches struggle on these problems: a rotational component in the VI operator Jacobian means there is no underlying scalar objective (i.e., potential) to descend. We propose AmortizedEG, which uses gradient descent to train a model mapping problem parameters directly to equilibria. Model predictions provably converge to solutions of any fixed set of monotone Lipschitz VIs. In random zero-sum games, a model trained using our method achieves a lower natural residual than the same model trained by gradient descent on the Nikaido-Isoda gap (NashConv) and, using a softmax projection, also a lower gap. In spatial price equilibria, the accuracy of self-supervised amortized optimization degrades as the rotational component of the operator Jacobian strengthens, while our method remains accurate, and using its predictions to warm-start a classical solver is faster than solving from cold.",
+      "url": "http://arxiv.org/abs/2612.02714v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.02714v1",
+      "tldr": "**TLDR:** The paper proposes **AmortizedEG**, a gradient-descent-based amortized optimization method that trains a model to map problem parameters directly to equilibria for non-potential monotone Lipschitz variational inequalities, with provable convergence and improved accuracy and warm-start performance over existing amortized and self-supervised approaches.",
+      "detailed_reading": {
+        "motivation": "非势变分不等式刻画多智能体系统中智能体目标异质时的均衡，广泛出现在能源市场、在线拍卖和交通网络等场景；设计这类系统需要在不同参数下反复计算均衡，而现有变分不等式求解器计算代价高。摊销优化有望直接学习参数到均衡的映射，但非势问题的算子雅可比含旋转分量，不存在可下降的标量势函数，导致现有摊销方法难以适用。",
+        "method": "AmortizedEG将参数化变分不等式实例作为输入，学习模型g_φ(θ)直接输出均衡候选x；训练时以可微的外推梯度步骤为核心，对预测依次执行基于算子F的前向步和校正步，并用预测与对应外推梯度不动点之间的残差构造损失，通过梯度下降更新模型参数φ。推理时模型直接给出预测，也可将预测作为经典变分不等式求解器的热启动初值。理论分析表明，对任意固定的一组单调Lipschitz变分不等式，模型预测经外推梯度过程可收敛到解。",
+        "result": "在随机零和博弈中，AmortizedEG训练出的模型自然残差低于用Nikaido-Isola gap（NashConv）梯度下降训练的同一模型，并且在采用softmax投影时也取得更低的gap。在空间价格均衡中，自监督摊销优化的精度会随算子雅可比旋转分量增强而下降，而AmortizedEG仍保持准确；用其预测热启动经典求解器也比冷启动求解更快。",
+        "conclusion": "AmortizedEG通过外推梯度训练摊销模型，绕过了非势变分不等式缺少标量势函数的障碍，为参数化均衡问题提供了一种可证明收敛且实验上更准确、更易热启动的求解范式。结果表明，在存在旋转分量的多智能体均衡问题中，直接以变分不等式算子结构设计摊销训练目标优于依赖势函数或gap的基线。",
+        "key_details": "关键点包括：问题需满足单调Lipschitz变分不等式假设；核心先验是使用外推梯度而非标量势下降；训练信号来自预测经外推梯度校正后的自然残差或不动点偏差；实验对比Nikaido-Isola gap/NashConv基线和自监督摊销基线，并用自然残差、gap及热启动加速衡量；softmax投影用于处理单纯形约束；局限性在于理论针对固定单调Lipschitz实例集合，实验覆盖随机零和博弈与空间价格均衡，旋转分量强度、步长等超参与参数分布外泛化仍需进一步检验。"
+      },
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 4.451223379117325,
+      "score_text": "4.5"
+    },
+    {
+      "id": "2612.02469v1",
+      "rank": 8,
+      "section": "deep",
+      "paper_id": "2026/12/03/261202469v1-how-would-you-like-intelligence-in-your-robots-interdisciplinary-perspectives-on-intelligent-machines-proceedings",
+      "source": "arxiv",
+      "title": "How would you like intelligence in your robots? Interdisciplinary perspectives on intelligent machines - Proceedings",
+      "authors": [
+        "Simona Casini",
+        "Giulio Pisaneschi",
+        "Andrea Caiti"
+      ],
+      "authors_text": "Simona Casini, Giulio Pisaneschi, Andrea Caiti",
+      "abstract": "What does it mean for a robot to be intelligent? This workshop strives to answer this question from different perspectives. Although nowadays intelligence in robotics is frequently associated with artificial intelligence and learning-based schemes, intelligent behaviours may also emerge as natural consequences of cognitive processes, robust and optimal control strategies, physical embodiment, morphology, and continuous interaction with the environment. The workshop brings together four nearly complementary viewpoints on robotic intelligence: cognitive intelligence, artificial intelligence, control-theoretic intelligence, and embodied or physical intelligence. Cognitive intelligence frames robotics through the lens of cognitive science, exploring how notions such as perception, representation, reasoning, intentionality, and goal-directed action can contribute to the understanding and design of intelligent robotic systems. Artificial intelligence focuses on the computational and learning mechanisms that support autonomous behaviour. Control-theoretic offers a perspective based on feedback, regulation, robustness, adaptation, and optimality. Embodied or physical intelligence shifts the focus toward the robot's body, morphology, material properties, and interaction with the environment as sources of intelligent behaviour. By bridging these perspectives, we aim to explore how different notions of intelligence can shape the design, analysis, and understanding of robotic systems, thereby contributing to a unified vision for the machines of the future. With this regard, the workshop will address a central question for robotics and intelligent machines: what makes intelligence robotic? Is it located in its internal representations, learning mechanisms, feedback loops, body, or in the interaction among all these potentially orthogonal dimensions?",
+      "url": "http://arxiv.org/abs/2612.02469v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.02469v1",
+      "tldr": "This workshop proceedings integrates cognitive, artificial-intelligence, control-theoretic, and embodied/physical perspectives to explore what makes intelligence robotic and how these complementary notions can shape the design and understanding of future intelligent machines.",
+      "detailed_reading": {
+        "motivation": "机器人智能的含义并不唯一，当前常被等同于人工智能与学习型方案，但智能行为也可能来自认知过程、鲁棒与最优控制、物理 embodiment、形态以及与环境的持续交互。该研讨会旨在从多个互补视角回答“什么使智能成为机器人智能”，并探索这些不同智能观念如何影响机器人系统的设计、分析与理解。",
+        "method": "该工作以跨学科研讨会形式组织，汇集认知智能、人工智能、控制论智能和具身或物理智能四种近乎互补的视角。认知智能从认知科学出发讨论感知、表征、推理、意向性与目标导向行动；人工智能关注支撑自主行为的计算与学习机制；控制论视角基于反馈、调节、鲁棒性、适应性与最优性；具身或物理智能则聚焦机器人身体、形态、材料属性与环境交互。研讨会通过桥接这些视角，围绕智能位于内部表征、学习机制、反馈回路、身体还是多维度交互这一核心问题展开讨论。",
+        "result": "根据提供的摘要与会议信息，该研讨会并未报告实验指标或可复现的定量对比结果，其核心产出是提出并组织四种互补的机器人智能视角，以及一个用于机器人学与智能机器讨论的中心问题：什么使智能成为机器人智能，以及智能是定位于内部表征、学习机制、反馈回路、身体还是这些潜在正交维度的交互之中。",
+        "conclusion": "该研讨会主张，机器人智能不应仅被归结为人工智能或学习型方案，而应综合认知、人工智能、控制论与具身/物理智能等多维视角来理解。通过桥接这些视角，作者希望形成一个面向未来机器的统一愿景，并推动对机器人系统设计、分析和理解的跨学科讨论。",
+        "key_details": "材料为 I-RIM 3D 2026 第30号研讨会的会议录摘要，组织者来自 University of Pisa 与 Institute of Clinical Physiology - National Research Council, Italy，会议于2026年10月23日至25日在罗马举行。文中所列四个视角构成方法论框架，但未给出数据集、模型结构、损失函数、超参数、复杂度或定量评价；因此关键局限是当前材料仅为研讨会介绍与会议录预览，无法从中获得具体实验方案、算法实现或可复现指标。"
+      },
+      "affiliations": [
+        "University of Pisa",
+        "National Research Council"
+      ],
+      "affiliations_text": "University of Pisa, National Research Council",
+      "score": 4.188607094779246,
+      "score_text": "4.2"
+    },
+    {
+      "id": "2612.02474v1",
+      "rank": 9,
+      "section": "deep",
+      "paper_id": "2026/12/03/261202474v1-lebox-a-self-resetting-self-scoring-task-board-for-low-cost-real-world-evaluation-of-robot-manipulation-policies",
+      "source": "arxiv",
+      "title": "LeBox: A Self-Resetting, Self-Scoring Task Board for Low-Cost Real-World Evaluation of Robot Manipulation Policies",
+      "authors": [
+        "Simon Cowling"
+      ],
+      "authors_text": "Simon Cowling",
+      "abstract": "Measuring the real-world success rate of any robot policy (including learned manipulation) requires many physical trials, and every trial ends with a person returning the scene to a start state (resetting the environment) and judging the outcome (scoring). For low-cost arms this human time, not robot time or compute, limits how many trials are run. We present the design of LeBox, an open task board for the LeRobot ecosystem and the SO-101 arm in which the environment resets and scores itself, completely independent of human interaction. Every manipulable element is built around the same serial bus servo that drives the arm, and that one servo has three roles: with torque disabled it is a passive, back-drivable joint that the robot operates; its absolute encoder reports the element's state as ground truth for scoring; and with torque enabled it returns the element to any commanded or randomised start state. LeBox is modular: each element is a self-contained tile with its own servo, and tiles interlock in any number and arrangement on a single daisy-chained bus. The first configuration is a 2x2 block of four modules (a knife switch, a rotary dial, a push-pull plunger and a linear slider) with printed markings so that goals can be specified in language. The modules reuse the tile interface of Microsoft's BusyBox benchmark. To our knowledge, LeBox is the first open-source task board whose elements reset and score themselves with on-board actuation, requiring neither an operator nor a robot-executed reset policy, and no operator or camera system for scoring. The same automatic reset removes the operator's reset work when recording teleoperated demonstrations. The parametric CAD source is released with the paper. This is a design paper: the hardware build, software, testing and experimental results will be released in a subsequent version of this paper.",
+      "url": "http://arxiv.org/abs/2612.02474v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.02474v1",
+      "tldr": "LeBox is an open-source, modular, BusyBox-compatible task board for low-cost real-world evaluation of SO-101/LeRobot manipulation policies that uses one serial bus servo per degree of freedom as a back-drivable joint, absolute state sensor, and automatic reset actuator—enabling self-resetting and self-scoring physical trials without human operators or robot-executed reset policies.",
+      "detailed_reading": {
+        "motivation": "真实世界评估机器人操作策略需要大量物理试验，而每次试验后都要由人把场景复位到初始状态并判定结果，对SO-101等低成本机械臂而言，操作员时间而非机器人时间或算力成为试验数量的瓶颈。现有自动评估系统多让机器人用学习或规划的复位策略完成复位，但会引入额外学习组件、占用机器人时间，并且仍需独立的成功检测器。LeBox因此让环境自身完成复位与评分，以降低低成本真实世界评估和遥操作示教采集的人工成本。",
+        "method": "LeBox把每个可操作元件围绕与SO-101相同的Feetech STS3215串行总线舵机构建，并让同一舵机承担三种角色：试验时关闭扭矩作为可背驱被动关节供机器人操作；用其12位绝对编码器连续记录关节坐标q，并在试验结束时仅凭q判定成功；试验间开启扭矩把元件驱动到指定或随机初始值q0，并用同一编码器确认到位后再次关闭扭矩。硬件采用BusyBox瓦片接口的模块化自包含瓦片，首个配置为2×2四模块，即三位置刀开关、270°旋钮、20 mm推拉柱塞和40 mm直线滑轨，瓦片可任意数量与排列互锁，并由单条菊花链总线连接；几何由CadQuery参数化脚本读取BusyBox和STS3215模型生成，控制和评分独立于被测机器人。评估协议使用面板印刷标记支持语言目标指定，并以连续误差指标评分；同一自动复位也用于遥操作示教回合之间。",
+        "result": "本文是设计论文，尚未完成硬件搭建、软件发布和实验测试，因此没有真实成功率、误差指标或可复现对比实验结果。设计给出的核心参数为：四模块行程分别±40°、270°、20 mm和40 mm，对应舵机行程80°、270°、95°和191°；按每转4096个编码器计数折算到元件端的分辨率约为0.10 mm（开关横杆处）、0.088°、0.018 mm和0.018 mm，且不含齿轮回差。背驱力按F≈τb/r估算，每0.01 N·m背驱力矩约需0.15 N（开关）、0.22 N（旋钮每指）和0.83 N（滑轨与柱塞），其中齿条驱动模块的估算仅为下界。",
+        "conclusion": "LeBox提出了首个据作者所知的开源任务板设计，其元件通过板载执行器自行复位并自行评分，不需要操作员、相机评分系统或机器人执行的复位策略，并可与现有BusyBox模块混用以支持可复现的低成本评估。其代价是通用性限于单自由度铰接夹具，且当前仅为设计阶段，硬件构建、软件、测试和实验结果将在后续版本发布。总体而言，该设计若能通过验证，可显著减少评估与示教数据采集中的人工复位和评分时间。",
+        "key_details": "关键实现细节包括：每个自由度使用一个STS3215舵机，指定1/147齿轮比以降低背驱难度；开关和旋钮直接耦合，柱塞与滑轨通过模数1.5、16齿小齿轮和齿条耦合，杠杆臂分别为66 mm、23 mm和12 mm；所有元件行程控制在一圈以内，使绝对编码器无需上电回零，且复位是同一传感器上的位置闭环。评分不使用相机、分类器或人工，仅用编码器读数q，因此无学习组件、损失函数或训练超参数；主要局限是齿轮回差、齿条滑动摩擦、齿条-小齿轮分离力和离轴推动导致的卡滞尚未测量，齿条模块背驱力估算为下界，2×2外形295×221×75 mm的装配干涉也尚未经物理装配验证。参数化CAD源随论文发布，面板块保留BusyBox外缘并替换中央78.8 mm方形区域。"
+      },
+      "affiliations": [
+        "fysical.ai"
+      ],
+      "affiliations_text": "fysical.ai",
+      "score": 4.177127739018593,
+      "score_text": "4.2"
+    },
+    {
+      "id": "2612.02664v1",
+      "rank": 10,
+      "section": "deep",
+      "paper_id": "2026/12/03/261202664v1-knowing-when-to-yield-an-anatomy-of-runtime-failure-alarms-for-chunked-diffusion-policies",
+      "source": "arxiv",
+      "title": "Knowing When to Yield: An Anatomy of Runtime Failure Alarms for Chunked Diffusion Policies",
+      "authors": [
+        "Rui Zhu",
+        "Gaoyuan Du",
+        "Ivy Liang",
+        "Ruixuan Liu",
+        "Jian Cui",
+        "Xurui Li",
+        "Chen Xiong",
+        "Zihao Wang",
+        "Chenchao Zhao",
+        "Yuchu Liu",
+        "Haixu Tang"
+      ],
+      "authors_text": "Rui Zhu, Gaoyuan Du, Ivy Liang, Ruixuan Liu, Jian Cui, Xurui Li, Chen Xiong, Zihao Wang, Chenchao Zhao, Yuchu Liu, Haixu Tang",
+      "abstract": "Runtime failure alarms for generative robot policies are often evaluated separately from the decisions they support. We audit training-free alarms for frozen, chunked diffusion policies under duration-aware evaluation and downstream decision use. On early-terminating manipulation benchmarks, episode length alone achieves AUROC at least 0.997, and max-aggregated scores often sit near a length-preserving permutation null. We use this null as a diagnostic and evaluate eventual-outcome prediction among episodes still running at a fixed decision time, using landmarking from survival analysis. Across Push-T and robomimic Square and Can, the useful signal family depends on the evaluated regime. Strong Push-T shows limited discrimination at replan 8; strong Can has higher rollout-level coherence discrimination but weak replan-8 prediction, improving at later tested horizons. Retrospective selective deferral enriches retained success and can occur earlier than timeouts, without establishing realized fallback success. Alarm-triggered naive resampling changes success by +0.25 percentage points in 2,000 paired episodes (95% CI [-2.4,+2.9]), providing no statistically detectable benefit for the tested rule. The study separates retrospective discrimination, decision-time prediction, and downstream use.",
+      "url": "http://arxiv.org/abs/2612.02664v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.02664v1",
+      "tldr": "This paper audits training-free runtime failure alarms for chunked diffusion robot policies, showing that duration-aware, decision-time evaluation exposes episode-length leakage and regime-dependent signal usefulness, with selective deferral offering some benefit but naive alarm-triggered resampling providing no statistically detectable improvement.",
+      "detailed_reading": {
+        "motivation": "运行时故障报警常被与它实际支持的下游决策分开评估，导致结论可能高估报警的可用性。分块扩散策略在成功即终止的基准上存在信息性删失，单靠回合长度就可能获得极高AUROC，因此需要在固定决策时点和真实下游用途下重新审计。",
+        "method": "在Push-T与robomimic Square/Can上，对冻结分块扩散策略比较执行锚定的边界一致性信号（distmin、mean、freshmean）、STAC式能量距离/RBF-MMD/Chamfer及max/mean/CUSUM聚合、样本离散度和embedding-kNN OOD监测；阈值用成功校准回合的有限样本分位数做免训练校准，并以回合长度和保长置换零模型作诊断，再用生存分析landmarking在固定replan W时对仍在运行的回合预测最终结局，最后评估选择性延迟与报警触发朴素重采样的下游效果。",
+        "result": "回合长度单独即可达到AUROC至少0.997；强Push-T在W=8的边界一致性AUROC为0.590/0.527/0.603，强Can在W=8为0.578、W=12升至0.739。回顾性评估中，强Push-T时间一致性约0.68–0.69，高于约0.64的置换零模型，强Can达0.866而对零模型约0.74；校准延迟在70%保留率下把保留成功率约从64%提高到72%，而报警触发朴素重采样在2000个配对回合中仅+0.25个百分点（95% CI [-2.4,+2.9]），无可检测收益。",
+        "conclusion": "论文主张将回顾性区分能力、决策时预测能力和下游使用效果分开评估；报警信号的有效性依赖任务、策略能力与预测时域，选择性延迟可提高保留成功率但未验证实际fallback成功，简单重采样在测试规则下没有统计可检测收益。",
+        "key_details": "实验限于准静态操作、单一架构的冻结扩散策略，强regime覆盖3个Push-T种子和1个Can种子，每种子300回合并做50/50校准/测试划分，校准仅用成功回合；主信号预先固定为distmin+max聚合，其余大量信号×聚合×运行比较为探索性，保长置换零模型只是诊断且依赖可交换性假设，所有延迟指标为回顾性且未执行fallback，结论不覆盖学习型监测器或故障起始时间界定。"
+      },
+      "affiliations": [
+        "University of Tennessee, Knoxville",
+        "Indiana University Bloomington",
+        "The Chinese University of Hong Kong",
+        "Yale University",
+        "Nanyang Technological University",
+        "Independent Researcher",
+        "University of Illinois Urbana-Champaign",
+        "Ant Group"
+      ],
+      "affiliations_text": "University of Tennessee, Knoxville, Indiana University Bloomington, The Chinese University of Hong Kong, Yale University, Nanyang Technological University, Independent Researcher, University of Illinois Urbana-Champaign, Ant Group",
+      "score": 4.167306791218383,
+      "score_text": "4.2"
+    },
+    {
+      "id": "2612.02679v1",
+      "rank": 1,
+      "section": "quick",
+      "paper_id": "2026/12/03/261202679v1-identifiability-of-llama-style-decoders",
+      "source": "arxiv",
+      "title": "Identifiability of LLaMA-style decoders",
+      "authors": [
+        "Pranav Venkata Konda"
+      ],
+      "authors_text": "Pranav Venkata Konda",
+      "abstract": "We prove that a LLaMA-style decoder, with pre-norm RMSNorm, skip connections, rotary positions, grouped-query attention, a causal mask, SwiGLU feed-forward layers and a tied or untied unembedding, is determined by the function it computes on soft tokens, up to an explicit gauge group, for all parameters outside a proper algebraic subset. The group consists of one orthogonal change of frame of the residual stream, a torus and a general linear group for each key-value group, a scaling for each neuron, and permutations. For Mistral-7B its orbits have dimension $1.3\\cdot10^{7}$, which is 0.18% of the parameters. For $\\varepsilon>0$ and contexts longer than three times the head dimension, the function also determines each of the 2D sublayers at non-generic parameters and against wider networks, whenever every block has a head whose attention pattern occurs in no other block. A tied unembedding fixes the frame of the residual stream up to signed permutations. The method treats exponentials of attention scores and gate pre-activations as coordinates on a torus, shows that the partition function of a head that sees three positions is prime, and isolates heads and neurons by residues of an expansion at large input norm. We then test what exact equality leaves open in practice. In six released checkpoints of up to $7.2\\cdot10^{9}$ parameters, the assumptions of the long-context corollary hold, and random gauge transformations move the weights by more than their norm while changing the logits by at most $5\\cdot10^{-13}$. On small decoders, all 580 students that converge to their teacher lie on its orbit, or agree with it sublayer by sublayer when they are wider. At the trained weights of small decoders the differential of the parameter map has rank equal to the number of parameters minus the dimension of the group, on soft tokens and on sequences of hard tokens in which every token occurs.",
+      "url": "http://arxiv.org/abs/2612.02679v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.02679v1",
+      "tldr": "The paper proves that LLaMA-style decoders are identifiable from the function they compute on soft tokens up to an explicit gauge group of symmetries (outside a measure-zero algebraic set), and empirically verifies that this exact-equality characterization holds for released and small trained models.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Columbia University"
+      ],
+      "affiliations_text": "Columbia University",
+      "score": 4.131013250700119,
+      "score_text": "4.1"
+    },
+    {
+      "id": "2612.02654v1",
+      "rank": 2,
+      "section": "quick",
+      "paper_id": "2026/12/03/261202654v1-a-staged-framework-for-national-scale-supplier-selection-in-freight-agent-based-models",
+      "source": "arxiv",
+      "title": "A Staged Framework for National-Scale Supplier Selection in Freight Agent-Based Models",
+      "authors": [
+        "Abdelrahman Ismael",
+        "Taner Cokyasar",
+        "Yantao Huang"
+      ],
+      "authors_text": "Abdelrahman Ismael, Taner Cokyasar, Yantao Huang",
+      "abstract": "Freight agent-based models need establishment-level supplier-receiver relationships, but firm-to-firm shipment data are unavailable at national scale and a unified optimization is computationally intensive. This paper develops a five-stage framework that converts aggregate freight controls into an establishment-level trade network for United States domestic trade. The framework reproduces Freight Analysis Framework county origin-destination commodity flows and fits the Commodity Flow Survey shipping-distance distribution as an objective, assigns the pairs of producer and consumer North American Industry Classification System sectors through linked linear programming models, allocates commodity capacity to establishments while enforcing establishment capacity as a hard upper bound, partitions establishments among plausible lanes with a distance-decay sampler, and constructs final trade pairs using direct allocation or a soft-constrained linear program. Sensitivity and seed variation show highly stable aggregate outcomes. A nearshoring case study reallocates 5%, 10%, and 20% of Southern California manufacturing production (as a proxy for import pattern changes) to Texas by solving per commodity and supplier NAICS subset linear programs. Effects are heterogeneous by commodity: electronics ton-miles fall monotonically because California production already served a diffused national customer base for which Texas is often closer, while metals and machinery ton-miles rise because California production served a heavily local Los Angeles-basin supply chain and the shift breaks that proximity. The framework provides a scalable, reproducible procedure for going from national commodity-flow controls to synthetic establishment flows for freight simulation and sourcing-scenario analysis.",
+      "url": "http://arxiv.org/abs/2612.02654v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.02654v1",
+      "tldr": "This paper presents a five-stage, scalable framework that converts national aggregate freight controls into an establishment-level supplier–receiver trade network for U.S. domestic freight agent-based modeling, and demonstrates its use through stability tests and a nearshoring case study.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Texas A&M University",
+        "Argonne National Laboratory"
+      ],
+      "affiliations_text": "Texas A&M University, Argonne National Laboratory",
+      "score": 4.046984147818576,
+      "score_text": "4.0"
+    },
+    {
+      "id": "2612.02556v1",
+      "rank": 3,
+      "section": "quick",
+      "paper_id": "2026/12/03/261202556v1-sagevla-d0-a-dual-system-framework-for-high-frequency-interaction-aware-dexterous-manipulation",
+      "source": "arxiv",
+      "title": "SageVLA-D0: A Dual-System Framework for High-Frequency Interaction-Aware Dexterous Manipulation",
+      "authors": [
+        "Yangkun Zhu",
+        "Yifan Zhu",
+        "Chengyu Lin",
+        "Jiaqi Quan",
+        "Zilong Xie",
+        "Wensi Huang",
+        "Yang Li",
+        "Minghao Liu",
+        "Jinda Du",
+        "Xingyu Ji",
+        "Yao Mu",
+        "Tutian Tang",
+        "Haoxiang Ma",
+        "Junhao Cai",
+        "Dong Wei",
+        "Jianwei Niu",
+        "Xiaoxu Xu",
+        "Yuan Xie",
+        "Fengming Shi",
+        "Wenqiang Xu",
+        "Xueyue Zhu",
+        "Yifu Yuan",
+        "Ce Hao",
+        "Jinhui Ye",
+        "Shiquan Wang",
+        "Cewu Lu",
+        "Qiaojun Yu",
+        "Weinan Zhang"
+      ],
+      "authors_text": "Yangkun Zhu, Yifan Zhu, Chengyu Lin, Jiaqi Quan, Zilong Xie, Wensi Huang, Yang Li, Minghao Liu, Jinda Du, Xingyu Ji, Yao Mu, Tutian Tang, Haoxiang Ma, Junhao Cai, Dong Wei, Jianwei Niu, Xiaoxu Xu, Yuan Xie, Fengming Shi, Wenqiang Xu, Xueyue Zhu, Yifu Yuan, Ce Hao, Jinhui Ye, Shiquan Wang, Cewu Lu, Qiaojun Yu, Weinan Zhang",
+      "abstract": "Generalist vision-language-action(VLA) policies can generate task-level plans, but dexterous manipulation requires adapting ongoing actions to changing contact conditions while preserving task intent. We present SageVLA-D0, an asynchronous dual-system framework that, to our knowledge, is the first VLA framework to couple a generalist task-level planner with a dedicated high-frequency interaction expert pretrained on paired end-effector pose-wrench data. We adopt a two-stage pretraining paradigm: System 1 learns coordinated arm-hand planning from human and robot trajectories with vision-language data, followed by pose-wrench pretraining of System 0 with System 1 frozen. System 0 learns to predict future end-effector poses from pose-wrench histories, with future wrench prediction as auxiliary supervision. Hybrid guidance, combining cached vision-language context and System 1's predicted arm trajectory, is shared across pretraining and deployment. At deployment, System 1 plans at 10Hz, while System 0 refines arm motion at 40Hz using fresh physical feedback without repeated VLM inference. We further develop a reusable agentic skill that enables GPT to profile VLA inference, optimize code, and validate numerical equivalence and GPU latency. On an NVIDIA RTX 5090, it achieves 4.29x and 5.6x single-module inference speedups for System 1 and System 0. In simulation, standalone System 1 achieves 66.18% on DexJoCo, leading evaluated policies without tactile input, 53.79% on the 19-task DexVerse benchmark, leading compared methods, and 33.6% stable success on Bench2Dex. Across 6 real-world contact-rich dexterous manipulation tasks, the complete SageVLA-D0 system achieves 85.7% mean success, exceeding System 1 alone by 40.0%, $π_{0.5}$ by 32.38%, and ForceVLA by 52.38%.",
+      "url": "http://arxiv.org/abs/2612.02556v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.02556v1",
+      "tldr": "SageVLA-D0 is an asynchronous dual-system VLA framework that couples a 10 Hz task-level arm–hand planner with a 40 Hz pose–wrench-pretrained interaction expert to refine arm motion using fresh physical feedback, achieving strong contact-rich dexterous manipulation performance in simulation and real-world tasks.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Shanghai AI Laboratory"
+      ],
+      "affiliations_text": "Shanghai AI Laboratory",
+      "score": 4.040784603898754,
+      "score_text": "4.0"
+    },
+    {
+      "id": "2612.02685v1",
+      "rank": 4,
+      "section": "quick",
+      "paper_id": "2026/12/03/261202685v1-aligning-arm-guided-prosthetic-hands-with-latent-human-intent-through-uncertainty-aware-semantic-reasoning",
+      "source": "arxiv",
+      "title": "Aligning Arm-Guided Prosthetic Hands with Latent Human Intent through Uncertainty-Aware Semantic Reasoning",
+      "authors": [
+        "Zhaoda Du",
+        "Michael Bowman",
+        "Xiaoli Zhang"
+      ],
+      "authors_text": "Zhaoda Du, Michael Bowman, Xiaoli Zhang",
+      "abstract": "Vision-based semi-autonomous prosthetic hands aim to reduce the user's control burden by managing grasp and release while the user guides the arm. However, existing controllers rely on proximity cues or learned motion patterns that may not capture the semantic context of the interaction, leading to wrong decisions misaligned with the user's intent in various tasks of real world. Precise manipulation alignment requires the prosthetic hand to make decisions using both task semantics and the user's arm motion. Vision-language models (VLMs) offer semantic understanding of human-object interactions, but translating this understanding into reliable hand-state transitions remains underexplored. We propose a semantic- and uncertainty-aware framework for arm-guided prosthetic control that infers the user's intent from egocentric visual history. The framework stabilizes VLM predictions through Uncertainty-aware Temporal Regularization. A separate VLM serves as an external uncertainty estimator: it assesses whether the learned temporal prior applies to the ongoing human-object interaction, and its output determines the strength of regularization. Under high uncertainty, the framework also triggers a Context-Aware Release Safety Filter to assess whether the hand can open without causing an unintended drop. We compared five control methods in 900 trials across six manipulation tasks. On seen tasks, task-averaged first-attempt success was 91.4% for our framework, 56.1% for the imitation learning baseline, and 74.2% for Pure VLM. On unseen tasks, the corresponding rates were 84.6%, 2.6%, and 50.0%.",
+      "url": "http://arxiv.org/abs/2612.02685v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.02685v1",
+      "tldr": "The paper introduces an uncertainty-aware vision-language framework for arm-guided prosthetic hands that infers latent grasp/release intent from egocentric visual history, stabilizes predictions with temporal regularization, and applies a context-aware release safety filter under high uncertainty, achieving 91.4% and 84.6% first-attempt success on seen and unseen manipulation tasks, respectively.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Colorado School of Mines",
+        "University of Pennsylvania"
+      ],
+      "affiliations_text": "Colorado School of Mines, University of Pennsylvania",
+      "score": 3.984463738537345,
+      "score_text": "4.0"
+    },
+    {
+      "id": "2612.02622v1",
+      "rank": 5,
+      "section": "quick",
+      "paper_id": "2026/12/03/261202622v1-accelerating-complex-valued-uncertainty-estimation-via-sparsity-exploration-and-exploitation",
+      "source": "arxiv",
+      "title": "Accelerating Complex-valued Uncertainty Estimation via Sparsity Exploration and Exploitation",
+      "authors": [
+        "Zehuan Zhang",
+        "Quan Deng",
+        "Wenxi Gao",
+        "Hao Mark Chen",
+        "Andreas Wetscherek",
+        "Ce Guo",
+        "Zhiqiang Que",
+        "Wayne Luk"
+      ],
+      "authors_text": "Zehuan Zhang, Quan Deng, Wenxi Gao, Hao Mark Chen, Andreas Wetscherek, Ce Guo, Zhiqiang Que, Wayne Luk",
+      "abstract": "Magnetic resonance fingerprinting (MRF) estimates multiple tissue parameters from complex-valued signals and is increasingly explored for quantitative imaging in oncology and radiotherapy. Complex-valued neural networks (CVNNs) process these signals to predict tissue parameters while preserving the coupling between their real and imaginary parts, but their predictions are deterministic and cannot flag unreliable outputs. Bayesian complex-valued neural networks (BayesCVNN) provide uncertainty estimates at the cost of repeated stochastic inference. This work presents an algorithm-hardware co-design framework that exploits two types of sparsity in such models: Bayesian-layer sparsity, from making only a subset of layers Bayesian, and activation sparsity, from the dropout operations. A sparsity-aware exploration framework jointly searches Bayesian-layer configurations and dropout rates for real and imaginary parts. A customized FPGA accelerator employs column-wise sparse matrix-vector multiplication to turn the explored sparsity into latency reduction, with runtime-adaptable scheduling to accommodate hybrid layer types. Experiments conducted on the AMD VCK190 demonstrate the design achieves 1.09x to 3.25x speedup and 9.7x to 28.8x lower energy costs compared with GeForce RTX 3090 Ti GPU baselines, while consuming only 11.3% of the GPU's power.",
+      "url": "http://arxiv.org/abs/2612.02622v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.02622v1",
+      "tldr": "This paper presents an algorithm–hardware co-design framework that jointly explores Bayesian-layer and dropout-induced activation sparsity for complex-valued uncertainty estimation in MRF and exploits it with a custom FPGA accelerator, achieving up to 3.25× speedup and 28.8× lower energy than GPU baselines.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of Bristol",
+        "The Institute of Cancer Research",
+        "Tsinghua University",
+        "Imperial College London",
+        "The Royal Marsden Hospital"
+      ],
+      "affiliations_text": "University of Bristol, The Institute of Cancer Research, Tsinghua University, Imperial College London, The Royal Marsden Hospital",
+      "score": 3.9700850514161594,
+      "score_text": "4.0"
+    },
+    {
+      "id": "2612.02590v1",
+      "rank": 6,
+      "section": "quick",
+      "paper_id": "2026/12/03/261202590v1-weighing-the-world-how-physical-systems-can-hold-knowledge-and-know",
+      "source": "arxiv",
+      "title": "Weighing the World: How Physical Systems Can Hold Knowledge and Know",
+      "authors": [
+        "David Balduzzi"
+      ],
+      "authors_text": "David Balduzzi",
+      "abstract": "What is it for a physical system to know about the world? We propose that knowledge is tracking, and knowing is intrinsic knowledge. A system holds knowledge of the world to the extent that predictions taken from its state track, that is, move as its input does when the world is perturbed. Its intrinsic predictions are reference points fixed by its responses, the inputs it weighs each new item against; the system knows a cause insofar as one of them tracks it. In gradient descent the intrinsic prediction is the network's output, the one target for which the parameter update is zero. At inference, attention heads and gated recurrent units have intrinsic predictions built in, their centres. Training decides which centres track: a head's centre comes to track a cause when the head weighs several items of evidence about it. At the phase change where induction heads arise, a head comes to attend to a token's earlier continuations and its centre to track the continuation. Knowledge composes along causal paths: knowledge that runs through the path a cause takes is an explanation, and knowing that does is understanding. Transformers that answer two-hop questions through the intermediate statement hold an explanation; given a shortcut, they hold the same knowledge without one; when the statements repeat, the heads that hop weigh the copies, and the networks understand the chain. Trained gains are close to optimal, and when a pretrained language model answers from a document, answers that contradict it are marked by how little the document counts. Knowledge, knowing, explanation and understanding thus become derivatives measured from a system's responses.",
+      "url": "http://arxiv.org/abs/2612.02590v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.02590v1",
+      "tldr": "The paper proposes that a physical system holds knowledge when predictions from its state track causes in the world, defining knowing via intrinsic predictions and weights (frames) measured as derivatives of the system’s responses, and applies this framework to gradient descent, attention heads, transformers, explanation/understanding, and hallucination detection.",
+      "detailed_reading": null,
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 3.944872156037694,
+      "score_text": "3.9"
+    },
+    {
+      "id": "2612.02637v1",
+      "rank": 7,
+      "section": "quick",
+      "paper_id": "2026/12/03/261202637v1-efficient-algorithms-for-lifelong-representation-learning-in-linear-bandits-beyond-task-diversity",
+      "source": "arxiv",
+      "title": "Efficient Algorithms for Lifelong Representation Learning in Linear Bandits Beyond Task Diversity",
+      "authors": [
+        "Thang Duong",
+        "Zhi Wang",
+        "Chicheng Zhang"
+      ],
+      "authors_text": "Thang Duong, Zhi Wang, Chicheng Zhang",
+      "abstract": "We study lifelong learning in linear bandits, where a learner faces a sequence of tasks with a shared feature extractor. Many existing algorithms require diversity of tasks to establish meta-regret guarantees, while provable algorithms without requiring task diversity suffer from computational intractability. We establish a black-box reduction from the problem to \\textit{online subspace selection}, also known as online principal component analysis: any online subspace selection algorithm with a low competitive ratio can be used as a subroutine of our proposed algorithm, \\textit{BRESS}, to achieve low cumulative regret across tasks. As an example, we instantiate this reduction with the results from \\cite{warmuth2008randomized} and show that \\textit{BRESS} achieves a cumulative regret bound of $\\tilde{O}\\rbr{Nm \\sqrtτ+ N^{\\frac{2}{3}} τ^{\\frac{2}{3}} d + Nd^2 +τm}$. We demonstrate the computational efficiency empirically on a synthetic dataset.",
+      "url": "http://arxiv.org/abs/2612.02637v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.02637v1",
+      "tldr": "The paper proposes **BRESS**, a computationally efficient lifelong linear-bandit algorithm that removes the task-diversity assumption by reducing shared representation learning to online subspace selection/PCA, achieving provably low cumulative regret.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of Arizona",
+        "University of Wisconsin--Madison"
+      ],
+      "affiliations_text": "University of Arizona, University of Wisconsin--Madison",
+      "score": 3.885813373033151,
+      "score_text": "3.9"
+    },
+    {
+      "id": "2612.02465v1",
+      "rank": 8,
+      "section": "quick",
+      "paper_id": "2026/12/03/261202465v1-tokens-in-orbit-collaborative-large-ai-inference-across-space-aerial-and-ground-networks",
+      "source": "arxiv",
+      "title": "Tokens in Orbit: Collaborative Large AI Inference across Space, Aerial, and Ground Networks",
+      "authors": [
+        "Zifan Sha",
+        "Changle Li",
+        "Mahdi Boloursaz Mashhadi",
+        "Kaibin Huang",
+        "Rahim Tafazolli"
+      ],
+      "authors_text": "Zifan Sha, Changle Li, Mahdi Boloursaz Mashhadi, Kaibin Huang, Rahim Tafazolli",
+      "abstract": "Large AI models are drastically reshaping human lives, but their surging inference demand is rapidly straining the existing ground-centric network-cloud infrastructure. Meanwhile, satellite systems are evolving from communication relays into regenerative sensing, computing, and intelligence platforms. This article introduces space computing as a collaborative large AI inference infrastructure, where satellite orbital data centers not only process space-generated data, but also support earth AI workloads. We present SAGE-SD (Space-Air-Ground Elastic Speculative Decoding), a new framework that orchestrates terrestrial clouds, aerial/edge nodes, and compute-enabled satellites for collaborative AI inference. SAGE-SD places lightweight token drafting close to ground users, while using orbital platforms as delayed but valuable verification, expert, and cache resources. It further integrates task profiling, orbit/link prediction, adaptive partitioning, in-orbit verification, and feedback-driven policy update. Evaluations show the effectiveness of SAGE-SD to increase Token Throughput (TT) for large AI inference tasks, and reduce Time-to-First-Token (TTFT) and Time-Per-Output-Token (TPOT) metrics compared with baselines. Finally, we discuss enabling technologies and open challenges toward future integrated orbital, aerial, and terrestrial intelligence.",
+      "url": "http://arxiv.org/abs/2612.02465v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.02465v1",
+      "tldr": "The paper proposes SAGE-SD, a space-air-ground collaborative speculative-decoding framework that keeps lightweight token drafting near ground users while using compute-enabled satellites for delayed verification, expert, and cache support to improve large AI inference throughput and latency.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of Hong Kong",
+        "University of Surrey",
+        "Xidian University"
+      ],
+      "affiliations_text": "University of Hong Kong, University of Surrey, Xidian University",
+      "score": 3.824886474671758,
+      "score_text": "3.8"
+    },
+    {
+      "id": "2612.02691v1",
+      "rank": 9,
+      "section": "quick",
+      "paper_id": "2026/12/03/261202691v1-interpretable-generative-graph-attention-for-representation-learning-and-reconstruction-of-multimodal-neuroimaging-data",
+      "source": "arxiv",
+      "title": "Interpretable generative graph attention for representation learning and reconstruction of multimodal neuroimaging data",
+      "authors": [
+        "Meenu Ajith",
+        "Ishaan Batta",
+        "Vince Calhoun"
+      ],
+      "authors_text": "Meenu Ajith, Ishaan Batta, Vince Calhoun",
+      "abstract": "Deep generative architectures offer a means of learning low-dimensional representations for reconstruction and prediction from multimodal neuroimaging data. Here, we study how condition-specific information from structural and functional brain features is represented across a reconstruction architecture and visualized biologically. We develop a multimodal GATv2 framework using structural gray matter volumes and static functional network connectivity graphs. The framework systematically analyzes how condition-specific group differences and predictability evolve from input embeddings through latent representations to attention maps. To enhance interpretability, representations are aggregated across functional brain subdomains, linking model behavior to higher-order brain network interactions. Using biological sex as the target condition in a large neuroimaging cohort, the framework achieves robust multimodal reconstruction and strong sex discriminability. Overall, this work highlights the potential of deep generative architectures as interpretable tools for characterizing the effects of biological and clinical variables through relevant brain representations.",
+      "url": "http://arxiv.org/abs/2612.02691v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.02691v1",
+      "tldr": "The paper presents an interpretable multimodal generative graph attention framework (GATv2-based variational autoencoder) that fuses structural gray matter volume and functional connectivity to learn, reconstruct, and biologically interpret condition-specific brain representations, demonstrated using biological sex in a large neuroimaging cohort.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Indian Institute of Technology Roorkee",
+        "Emory University",
+        "Georgia Institute of Technology",
+        "Georgia State University"
+      ],
+      "affiliations_text": "Indian Institute of Technology Roorkee, Emory University, Georgia Institute of Technology, Georgia State University",
+      "score": 3.7559795363052153,
+      "score_text": "3.8"
+    },
+    {
+      "id": "2612.02461v1",
+      "rank": 10,
+      "section": "quick",
+      "paper_id": "2026/12/03/261202461v1-convolutional-neural-network-driven-item-response-theory-mechanisms-for-accuracy-improvement-in-computerized-adaptive-testing",
+      "source": "arxiv",
+      "title": "Convolutional Neural Network-Driven Item Response Theory: Mechanisms for Accuracy Improvement in Computerized Adaptive Testing",
+      "authors": [
+        "Wentao Zhou",
+        "Yan Deng"
+      ],
+      "authors_text": "Wentao Zhou, Yan Deng",
+      "abstract": "To address the limitations of traditional Item Response Theory (IRT) in Computerized Adaptive Testing (CAT), such as insufficient parameter estimation accuracy, poor adaptability to small-sample data, and lagging response to dynamic assessment, this study proposes a novel fusion framework integrating Convolutional Neural Networks (CNN) with IRT. This framework innovatively couples the powerful feature extraction capability of CNN with the psychometric theoretical advantages of IRT.",
+      "url": "http://arxiv.org/abs/2612.02461v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.02461v1",
+      "tldr": "This paper proposes a CNN-IRT fusion framework that leverages CNN-based feature extraction and hybrid parameter estimation to improve computerized adaptive testing accuracy, efficiency, and small-sample robustness, outperforming traditional IRT and existing deep-learning fusion methods.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Qinghai Normal University"
+      ],
+      "affiliations_text": "Qinghai Normal University",
+      "score": 3.5331078534406046,
+      "score_text": "3.5"
+    },
+    {
+      "id": "2612.02688v1",
+      "rank": 11,
+      "section": "quick",
+      "paper_id": "2026/12/03/261202688v1-predicting-multicomponent-mixture-properties-with-hierarchical-representation-learning",
+      "source": "arxiv",
+      "title": "Predicting Multicomponent Mixture Properties with Hierarchical Representation Learning",
+      "authors": [
+        "Luca Mondonico",
+        "Jacob Florian",
+        "Ryan Lam",
+        "Yi Cui",
+        "Zhenan Bao"
+      ],
+      "authors_text": "Luca Mondonico, Jacob Florian, Ryan Lam, Yi Cui, Zhenan Bao",
+      "abstract": "The properties of multicomponent mixtures, from battery electrolytes to ionic liquids and deep eutectic solvents, depend on the molecular structure of each component, the composition and the interactions among components. Machine-learning models for such mixtures often assign fixed solvent and salt roles or accept only a single salt, which limits the formulations they can represent. Here we introduce PerForm, a hierarchical model that represents a mixture from chemical moieties to molecules to the full formulation and treats all components interchangeably, so that one architecture handles variable numbers of solvents and salts, including salt-free mixtures, with predictions invariant to component order. On public benchmarks of ionic conductivity, viscosity, density and enthalpy of mixing, PerForm achieves state-of-the-art performance on four of the five tasks against seven baselines, reducing root-mean-square error by up to 26% relative to the strongest baseline, without pretraining or three-dimensional structures. Ablations attribute this performance to both the moiety-level molecular encoder and attention across components, and the model generalizes to unseen compositions. We further validate PerForm experimentally by measuring the conductivity of published electrolyte formulations excluded from its training data.",
+      "url": "http://arxiv.org/abs/2612.02688v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.02688v1",
+      "tldr": "PerForm is a hierarchical, role-agnostic representation-learning model that predicts multicomponent mixture properties by encoding chemical moieties, molecules, and full formulations interchangeably, achieving state-of-the-art performance on several public benchmarks and generalizing to unseen electrolyte compositions.",
+      "detailed_reading": null,
+      "affiliations": [
+        "SLAC National Accelerator Laboratory",
+        "Stanford University"
+      ],
+      "affiliations_text": "SLAC National Accelerator Laboratory, Stanford University",
+      "score": 3.5319818604314532,
+      "score_text": "3.5"
+    },
+    {
+      "id": "2612.02458v1",
+      "rank": 12,
+      "section": "quick",
+      "paper_id": "2026/12/03/261202458v1-bipartite-edge-recovery-in-formalized-mathematics",
+      "source": "arxiv",
+      "title": "Bipartite Edge Recovery in Formalized Mathematics",
+      "authors": [
+        "Bockman Cheung",
+        "Ryan Divan",
+        "Eli Perman",
+        "Justin M. Baker",
+        "Matthew Sottile",
+        "Andrea L. Bertozzi"
+      ],
+      "authors_text": "Bockman Cheung, Ryan Divan, Eli Perman, Justin M. Baker, Matthew Sottile, Andrea L. Bertozzi",
+      "abstract": "Several major recent breakthroughs in mathematics were enabled by machine-driven, large-scale autoformalization of mathematics, with the translation of whole papers and textbooks into machine-checked libraries. However, there remains an open problem of verifying that the two representations, a natural-language (NL) source and a formal-language (FL) library, are equivalent. We model the pairing as a bipartite knowledge graph (KG) whose cross-edges, labeled \\emph{formalizes}, link NL statement(s) to the corresponding FL declaration(s). We study the recovery and generation of these cross-edges as a link-prediction problem. Recovery predicts human-labeled cross-edges between existing NL-FL corpora; generation is autoformalization of NL that produces these cross-edges together with the formal declarations. These problems are particularly challenging as they may be sparse and many-to-many: a statement may be split into several declarations, a declaration may serve several statements, and many vertices may have no counterpart. We leverage community-developed projects with labeled \\LaTeX{} (NL) and Lean (FL) cross-edges to train a model combining gradient-boosted edge scores, a global assignment that may leave a statement unmatched, and deferral of uncertain edges to an LLM. Across six projects, our pipeline improves edge precision and $F_1$ over an LLM-only baseline at less than half of its API cost, and it transfers to improved formalization of research mathematics.",
+      "url": "http://arxiv.org/abs/2612.02458v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.02458v1",
+      "tldr": "The paper models natural-language–to–formal-language correspondence as bipartite knowledge-graph link prediction and proposes a pipeline combining gradient-boosted edge scoring, global assignment permitting unmatched statements, and LLM deferral for uncertain edges, which improves edge precision and F1 over an LLM-only baseline at less than half the API cost across six projects and transfers to research mathematics formalization.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of California, Los Angeles",
+        "Princeton University",
+        "Lawrence Livermore National Laboratory"
+      ],
+      "affiliations_text": "University of California, Los Angeles, Princeton University, Lawrence Livermore National Laboratory",
+      "score": 3.530701949200253,
+      "score_text": "3.5"
+    },
+    {
+      "id": "2612.02464v1",
+      "rank": 13,
+      "section": "quick",
+      "paper_id": "2026/12/03/261202464v1-som-gold-comparative-representation-learning-framework-for-hyperspectral-mineral-exploration",
+      "source": "arxiv",
+      "title": "SOM-Gold: Comparative Representation Learning Framework for Hyperspectral Mineral Exploration",
+      "authors": [
+        "Cheng Wang",
+        "Ayush Bansal",
+        "Ehsan Farahbakhsh",
+        "Rohitash Chandra"
+      ],
+      "authors_text": "Cheng Wang, Ayush Bansal, Ehsan Farahbakhsh, Rohitash Chandra",
+      "abstract": "Unsupervised machine learning methods have played a prominent role in hyperspectral mineral exploration, where labelled geological data are scarce and expensive to acquire. A conventional approach in this setting is to apply dimensionality reduction followed by a separate clustering step. The Self-Organising Map (SOM) provides an alternative by learning a topology-preserving representation and grouping spectrally similar observations within a single unsupervised framework. In this paper, we present a comparative representation learning framework for hyperspectral mineral exploration, comparing SOMs with selected dimensionality reduction methods combined with $k$-means clustering. The dimensionality reduction methods include principal component analysis (PCA), canonical autoencoders (CAE), and stacked autoencoders (SAE). We utilise EnMAP hyperspectral imagery covering approximately 900~km$^2$ of the Tibooburra gold district in northwestern New South Wales, Australia. Our objective is to discriminate metamorphic Kanimblan basement from surrounding sedimentary cover, where known alluvial gold workings are concentrated around basement margins. The results show that overall accuracy favours the dimentionality reduction with $k$-means approaches (0.879--0.897), largely reflecting the dominance of the Cenozoic cover. In contrast, the SOM achieves the highest balanced accuracy (0.563) and Kanimblan basement recall (0.766), compared with the dimensionality-reduction approaches. These findings demonstrate the importance of exploration-oriented evaluation for unsupervised hyperspectral mapping and highlight the potential of topology-preserving representation learning for reconnaissance mineral exploration.",
+      "url": "http://arxiv.org/abs/2612.02464v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.02464v1",
+      "tldr": "This paper presents a comparative unsupervised representation-learning framework for hyperspectral mineral exploration, showing that a Self-Organising Map outperforms PCA/autoencoder plus k-means pipelines in balanced accuracy and basement recall for discriminating gold-related metamorphic basement in EnMAP imagery, despite lower overall accuracy.",
+      "detailed_reading": null,
+      "affiliations": [
+        "ANU",
+        "Pingla Institute",
+        "UNSW Sydney"
+      ],
+      "affiliations_text": "ANU, Pingla Institute, UNSW Sydney",
+      "score": 3.443922260458629,
+      "score_text": "3.4"
+    },
+    {
+      "id": "2612.02459v1",
+      "rank": 14,
+      "section": "quick",
+      "paper_id": "2026/12/03/261202459v1-born-attention-is-linear-exact-sub-quadratic-attention-and-constant-state-inference-from-quantum-measurement",
+      "source": "arxiv",
+      "title": "Born Attention is Linear: Exact Sub-Quadratic Attention and Constant-State Inference from Quantum Measurement",
+      "authors": [
+        "Marcel Crasmaru"
+      ],
+      "authors_text": "Marcel Crasmaru",
+      "abstract": "Softmax attention costs O(T^2) in sequence length because the exponential kernel has no finite feature map, so linear-time variants approximate it. We observe that Born-rule attention, whose weights are quantum-measurement probabilities |<Q_k,K_j>|^2 over complex queries and keys, is an exact finite kernel with the rank-one density-matrix feature map rho_x = x x^dagger, since |<Q_k,K_j>|^2 = tr(rho_Q rho_K). As the complex degree-two case of polynomial-kernel linear attention, it admits an exact O(T d^2) causal recurrence and constant-state decoding, independent of T, and keeps rotary positions exactly. On an A100, constant-state decoding uses 6.4 MB per layer at 0.12 ms per token at any length, against a 3.2 GB FlashAttention-2 cache at 2.26 ms per token at 1M tokens; a fused prefill overtakes FlashAttention-2 between 16k and 32k tokens (4x at 128k). Whether the operator matches softmax is a separate modeling question, answered here at small scale: bolted into a real-valued GPT it trails softmax by 0.12 nats at 1k context and 0.77 at 16k (attention dilution, which a decay kept exactly in the state repairs), while inside a fully complex residual stream it matches softmax at 1k; gated linear attention beats both. At 128k context on PG-19, Born with a fixed decay is 0.32 nats ahead of softmax and within 0.04 of gated linear attention, which is 1.8x faster. Streamed in constant state over the PG-19 test set in 5M-byte windows, 4M-complex-parameter byte models score 1.66 (Born with decay) and 1.70 (gated) bits per byte, where a 350M-parameter hierarchical model built for that window reports 2.45.",
+      "url": "http://arxiv.org/abs/2612.02459v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.02459v1",
+      "tldr": "TLDR: The paper proves that Born-rule attention with complex queries and keys is an exact finite kernel through the rank-one density-matrix feature map, enabling sub-quadratic O(T d²) causal attention and constant-state inference independent of sequence length, while benchmarking its modeling quality against softmax and gated linear attention.",
+      "detailed_reading": null,
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 3.4148969820207236,
+      "score_text": "3.4"
+    },
+    {
+      "id": "2612.02472v1",
+      "rank": 15,
+      "section": "quick",
+      "paper_id": "2026/12/03/261202472v1-predicting-sepsis-in-low-resource-environments-a-deployable-light-mixture-of-experts-model",
+      "source": "arxiv",
+      "title": "Predicting Sepsis in Low-Resource Environments: A Deployable, Light Mixture of Experts Model",
+      "authors": [
+        "Shayan Bijad",
+        "M. Amin Khalilpour",
+        "Maryam Lotfi Shahreza",
+        "Iyad Sultan"
+      ],
+      "authors_text": "Shayan Bijad, M. Amin Khalilpour, Maryam Lotfi Shahreza, Iyad Sultan",
+      "abstract": "Background: Sepsis is a leading cause of mortality inside and outside hospital settings worldwide. Because laboratory panels require specialized equipment and introduce diagnostic delays, there is an urgent need for a deployable machine learning model capable of predicting sepsis within the first 30 minutes of patient arrival using only routine vital signs and triage chief complaints.\n  Methods: We developed a tri-modal meta-ensemble called SEER (Sepsis Early Ensemble Risk). SEER was trained on a leak-free cohort from MIMIC-IV-ED ($N = 412,258$; 1.76% sepsis prevalence, excluding patients with clinician suspicion or sepsis onset within the first 4 hours of arrival) using a strict patient-level split across Train-Base ($N = 280,898$), Train-Meta ($N = 49,570$), and Blind Internal Validation ($N = 81,790$; 1.74% prevalence). Dual external validation was performed across the Stanford MC-MED emergency department database ($N = 105,784$; 0.45% prevalence) and the multi-center eICU Collaborative Research Database ($N = 139,282$; 2.97% prevalence). SEER combines a CatBoost classifier on engineered physiological ratios, a TriageCLIP semantic expert aligning GatorTron (345M) triage-note embeddings with physiological representations via a Tabular ResNet and LightGBM, and a velocity-aware GRU-D network via derivative-free Nelder-Mead simplex optimization ($w_1 = 0.308, w_2 = 0.343, w_3 = 0.349$) and PAVA isotonic calibration.\n  Findings: On blind MIMIC-IV validation, SEER outperformed every individual expert, achieving 0.909 AUROC and 0.263 AUPRC (15.1x precision lift; Brier score 0.0146). On external validation, SEER achieved 0.697 AUROC on Stanford MC-MED (outperforming NEWS2 [0.628], SIRS [0.589], and qSOFA [0.548]) and 0.700 AUROC (0.071 AUPRC) on eICU-CRD.",
+      "url": "http://arxiv.org/abs/2612.02472v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.02472v1",
+      "tldr": "The paper presents SEER, a deployable tri-modal mixture-of-experts meta-ensemble that predicts sepsis within 30 minutes of emergency arrival using only routine vital signs and triage chief complaints, achieving strong internal and external validation performance without laboratory data.",
+      "detailed_reading": null,
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 3.2482542986669154,
+      "score_text": "3.2"
+    }
+  ],
+  "errors": []
+}
