@@ -1,0 +1,700 @@
+{
+  "mode": "standard",
+  "generated_at": "2026-12-10T02:10:06.739347",
+  "stats": {
+    "deep_selected": 10,
+    "quick_selected": 15,
+    "daily_total": 25,
+    "deep_count": 10,
+    "quick_count": 15
+  },
+  "deep_dive": [
+    {
+      "id": "2612.11725v1",
+      "rank": 1,
+      "section": "deep",
+      "paper_id": "2026/12/10/261211725v1-provably-probabilistic-safe-controller-synthesis-for-vision-based-neural-network-control-systems",
+      "source": "arxiv",
+      "title": "Provably Probabilistic Safe Controller Synthesis for Vision-Based Neural Network Control Systems",
+      "authors": [
+        "Qianlong Hu",
+        "Hanrui Zhao",
+        "Liqian Chen",
+        "Zhengfeng Yang",
+        "Banghu Yin",
+        "Ji Wang"
+      ],
+      "authors_text": "Qianlong Hu, Hanrui Zhao, Liqian Chen, Zhengfeng Yang, Banghu Yin, Ji Wang",
+      "abstract": "The prevalence of nonlinear systems in safety-critical domains calls for controllers with safety guarantees, while vision-based control relies on high-dimensional images complicates both decision-making and formal safety analysis under uncertainty. This paper proposes a provably safe controller synthesis method for vision-based neural network control systems. We first employ a conditional generative adversarial network (cGAN) to approximate the mapping from system states to visual observations and combine it with RL-based pretraining to build a verifiable closed-loop structure. A data-driven model quantifies uncertainties from environmental perturbations, while martingale theory guides the learning of a stochastic barrier certificate (SBC) to provide rigorous probabilistic safety bounds. Furthermore, counterexamples from verification are used to alternately refine both the controller and certificate networks, ultimately yielding a controller with formally provable probabilistic safety guarantees. Experimental results on widely studied benchmarks demonstrate the efficiency and effectiveness of our approach.",
+      "url": "http://arxiv.org/abs/2612.11725v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.11725v1",
+      "tldr": "The paper proposes SafePVC, a framework combining cGAN-based visual modeling, RL pretraining, data-driven disturbance estimation, and martingale-guided neural stochastic barrier certificates with counterexample-driven refinement to synthesize vision-based neural network controllers with formally provable probabilistic safety guarantees.",
+      "detailed_reading": {
+        "motivation": "视觉基神经网络控制系统广泛用于安全关键场景，但高维图像输入使控制决策与形式化安全分析都很困难。已有可达性验证方法存在过近似保守、计算开销大和多步推理误报等问题，且通常只给定性安全结论；基于控制屏障函数的视觉控制又常依赖在线优化，缺少无限时域上的全局概率安全保证。因此需要为视觉基神经网络控制系统合成兼具高性能与可证明概率安全下界的控制器。",
+        "method": "方法先用cGAN学习从系统状态和潜在环境扰动到灰度图像观测的映射，并将生成器蒸馏为带谱范数Lipschitz正则的紧凑MLP以提升可验证性，再用PPO在估计状态上预训练视觉控制器。随后通过数据驱动方式采样状态与扰动，以基准控制和扰动控制下下一状态之差估计状态扰动分布，构成可验证闭环系统。安全合成阶段以鞅理论约束的随机屏障证书SBC为核心，用神经网络SBC的复合损失惩罚期望下降条件及初始集/不安全集区域约束，并用蒙特卡洛估计期望、CROWN区间传播和Lipschitz界验证SBC各条件。验证产生的反例用于SBC与控制器交替优化，控制器损失包含期望下降最大化、Lipschitz正则和相对预训练策略的行为相似约束，迭代直至获得有效SBC及形式可证明的概率安全下界。",
+        "result": "在X-Plane11轨迹跟踪和CARLA紧急制动基准上，SafePVC成功构建可验证闭环并合成SBC。消融对比中，固定控制器只提供中等安全保证，联合更新方案在给定迭代内未收敛，而所提验证引导的交替优化以更少迭代获得更高的可验证安全下界。不同扰动强度实验进一步计算了控制器的安全概率下界，显示方法对扰动幅度变化具有鲁棒性；摘要和实验总体表明该方法在基准任务上有效且高效。",
+        "conclusion": "论文提出一种面向视觉基神经网络控制系统的可证明概率安全控制器合成框架，将强化学习预训练与随机屏障证书结合，在无界时域上给出形式化概率安全保证，并通过验证反例迭代改进控制器和证书网络。实验表明该方法能兼顾控制性能与高概率安全，适用于安全关键视觉控制场景；未来工作将探索更高分辨率图像生成和更复杂环境潜在变量，以扩展可验证的视觉控制系统性质与控制器合成范围。",
+        "key_details": "关键假设包括系统动力学已知、观测函数与控制策略未知，环境扰动经独立随机变量建模，状态空间紧且相关函数满足Lipschitz连续性。实验中cGAN在X-Plane11和CARLA的潜在变量维度分别为2和4，使用10000和400个状态-图像对并下采样，小数据下cGAN易模式崩溃，故采用MLP监督微调；PPO批大小为64、训练200k步。SBC训练采用蒙特卡洛期望估计、初始/不安全区域惩罚和Lipschitz正则，验证使用CROWN及定理3.1的Lipschitz界；优化采用SBC与策略交替更新并利用验证反例。局限在于实验中的状态扰动由人工指定均匀界近似，并非真实环境扰动经系统级网络分析得到，图像分辨率和潜在变量规模有限，且Lipschitz界与区间传播可能带来保守性。"
+      },
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 6.24810039723582,
+      "score_text": "6.2"
+    },
+    {
+      "id": "2612.11749v1",
+      "rank": 2,
+      "section": "deep",
+      "paper_id": "2026/12/10/261211749v1-opencda-marl-a-unified-benchmarking-framework-for-cooperative-autonomous-intersection-management-with-multi-agent-reinforcement-learning",
+      "source": "arxiv",
+      "title": "OpenCDA-MARL: A Unified Benchmarking Framework for Cooperative Autonomous Intersection Management with Multi-Agent Reinforcement Learning",
+      "authors": [
+        "Lihao Guo",
+        "Louis Liu",
+        "Jiahao Tang",
+        "Bo Liu",
+        "Siyang Cao"
+      ],
+      "authors_text": "Lihao Guo, Louis Liu, Jiahao Tang, Bo Liu, Siyang Cao",
+      "abstract": "Single-vehicle autonomy remains constrained by perception errors and uncoordinated maneuvers, resulting in avoidable collisions and throughput losses at intersections. Cooperative Driving Automation (CDA) offers substantial gains, yet fragmented toolchains hinder progress: industry develops closed systems, while academic studies rely on simplified simulators that lack realistic dynamics. We introduce OpenCDA-MARL, an open-source extension of OpenCDA that transforms the high-fidelity CARLA simulator into a unified benchmarking platform for autonomous intersection management (AIM). The framework provides a modular multi-agent reinforcement learning (MARL) API enabling reproducible training and comparison of cooperative policies under identical physical conditions. Key innovations include: (1) a 43-dimensional TTC-augmented observation model providing proactive collision awareness via physics-based trajectory prediction; (2) a cooperative yielding reward that incentivizes speed reduction when neighboring vehicles face collision risk; and (3) an LSTM-based multi-agent context encoder that captures spatiotemporal traffic interactions using distance-sorted agent sequences. OpenCDA-MARL includes rule-based, behavior, and vanilla agents, along with MARL baselines (MATD3, MADQN, MAPPO, MASAC) implemented under centralized training with decentralized execution. Evaluations using standardized metrics show that MASAC achieves perfect success at light traffic and maintains strong performance under heavy congestion (300 vph), substantially outperforming rule-based baselines. OpenCDA-MARL provides datasets, training scripts, and evaluation protocols to accelerate reproducible research toward safe and scalable CDA systems. Code is available at https://github.com/radar-lab/OpenCDA-MARL.",
+      "url": "http://arxiv.org/abs/2612.11749v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.11749v1",
+      "tldr": "OpenCDA-MARL is an open-source CARLA-integrated benchmarking framework that provides a unified multi-agent reinforcement learning API, TTC-augmented observations, cooperative reward shaping, and standardized baselines for reproducible cooperative autonomous intersection management, with experiments showing MASAC outperforming rule-based methods under realistic traffic.",
+      "detailed_reading": {
+        "motivation": "单车自动驾驶受感知误差与不协调机动限制，在交叉口仍会产生可避免碰撞和通行效率损失，而合作驾驶自动化有望显著改善。现有研究工具链碎片化：工业界多为封闭系统，学术界常用简化仿真器，缺乏真实动力学、感知与V2X约束，导致MARL策略难以复现和泛化。因此需要一个高保真、开源、标准化的合作式自主交叉口管理基准。",
+        "method": "OpenCDA-MARL在OpenCDA与CARLA之上构建三层架构：底层继承车辆动力学、传感器与V2X；中层MARL适配器提供标准化观测/动作空间、场景管理、智能体管理、车辆适配、观测提取与安全管理；上层实现MATD3、MADQN、MAPPO、MASAC及规则/行为/vanilla基线。观测采用43维TTC增强模型，通过基于物理的轨迹预测提供主动碰撞感知；奖励引入协作让行项，在邻车存在碰撞风险时鼓励减速；并用按距离排序邻居序列的LSTM多智能体上下文编码器捕捉时空交互。训练采用CTDE：集中式critic处理联合观测，各智能体保留独立actor，经验进入共享回放池并使用优先经验回放；执行时各车仅依据局部观测和V2X信息独立决策。",
+        "result": "在标准化成功 rate、碰撞 rate 与吞吐量等指标评估下，MASAC在轻交通中达到完美成功率，并在300 vph重拥堵下仍保持较强性能，显著优于规则基线和行为基线。实验还揭示算法权衡：在高密度交通中，鲁棒探索策略可能优于更丰富的状态表示，说明真实AIM场景中算法设计比单纯增加状态复杂度更重要。",
+        "conclusion": "OpenCDA-MARL提供了CARLA集成、可复现的MARL交叉口管理基准，统一了训练脚本、数据集、评估协议与多类基线，便于在相同物理条件下公平比较合作策略。该工作为安全、可扩展的合作驾驶自动化研究提供了开放平台，并指出当前MARL算法在真实交通密度下仍有改进空间。",
+        "key_details": "关键实现包括43维TTC增强观测、TTC风险关联的协作让行奖励、距离排序邻居的LSTM上下文编码，以及CTDE下的集中critic、分散actor、共享回放池和PER；流量由Poisson过程生成，分方向分车道投放并带±20%速度扰动，V2X通信距离35 m且支持可选延迟/丢包。主要实验为可复现性采用直接通信，未将通信非理想性纳入主评估；高保真CARLA虽提升真实性，但也带来计算与规模化约束，且基线在重拥堵下暴露当前MARL的鲁棒性局限。"
+      },
+      "affiliations": [
+        "University of Arizona"
+      ],
+      "affiliations_text": "University of Arizona",
+      "score": 6.107772214791184,
+      "score_text": "6.1"
+    },
+    {
+      "id": "2612.11772v1",
+      "rank": 3,
+      "section": "deep",
+      "paper_id": "2026/12/10/261211772v1-congestion-forecasting-actionably-revisited-limitations-of-deep-learning-and-potential-of-llm-as-data-scientist",
+      "source": "arxiv",
+      "title": "Congestion Forecasting (Actionably) Revisited: Limitations of Deep Learning and Potential of LLM-as-Data-Scientist",
+      "authors": [
+        "Dizhi Huang",
+        "Lifeng Lin",
+        "Kazuma Hatano",
+        "Noboru Koshizuka",
+        "Hangli Ge"
+      ],
+      "authors_text": "Dizhi Huang, Lifeng Lin, Kazuma Hatano, Noboru Koshizuka, Hangli Ge",
+      "abstract": "Mainstream deep learning for traffic forecasting assumes recent observations are available at inference time. Yet operators must announce holiday congestion weeks ahead, when no recent observation of the target period exists. We therefore ask whether this observation-dependent setup is actually \\emph{actionable}. Working with professional analysts at a Japanese expressway operator, we find long-horizon forecasting is geometric and calendar-driven: each past congestion event is summarized as a triangle on the time--space plane, and a few calendar-analogous past years are overlaid. Guided by this, we build a deliberately simple, tuning-free system in which a large language model reproduces this workflow under explicit geometric constraints. On Golden Week and Obon data from two expressways, it reaches a mean grid F1 of 0.56, on par with the human analyst and, on average, ahead of trained deep-learning baselines, which surpass it only on the densest, most periodic corridor. A faithful rendering of the analyst's reasoning thus matches both human and learned forecasters in the setting operations care about most, making the case for rethinking congestion forecasting around what makes a forecast actionable, not merely accurate.",
+      "url": "http://arxiv.org/abs/2612.11772v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.11772v1",
+      "tldr": "A tuning-free LLM system that reproduces analysts’ calendar-driven, geometric triangle-overlay workflow for observation-free long-horizon holiday congestion forecasting matches human analyst accuracy and outperforms deep-learning baselines on average, arguing that forecasting should be evaluated by actionability rather than accuracy alone.",
+      "detailed_reading": {
+        "motivation": "主流交通预测深度学习通常假设推理时可获得近期观测，但高速公路运营方必须提前数周发布节假日拥堵预警，此时目标时段尚无近期观测。作者因此质疑这种依赖近期观测的设定是否真正可行动，并与日本高速公路运营方专业分析员合作，重新审视长时程节假日拥堵预测应围绕可行动性还是单纯精度来设计。",
+        "method": "作者先用约两年的形成性研究总结分析员工作流：按日历相似性选取少数历史年份，将每次拥堵事件抽象为时间-空间平面上的三角形，再叠加这些三角形进行预测。系统把查询解析为目标日期、道路和方向，将历史事件按瓶颈公里桩、起峰结束时间与最大排队长度确定性映射为三角形，并由大语言模型执行聚类、合并、生成、几何约束校验四步可审计推理，可选加入走廊先验，输出JSON多边形；推理用GPT-5、解析用GPT-4o-mini，温度0并强制JSON模式。评估在2025年留出的黄金周和盂兰盆节、两条高速公路双向共四个场景进行，六个深度学习基线在同一无近期观测约束下用2014至2023年数据训练，统一栅格化后计算微池化网格F1及重大拥堵覆盖指标。",
+        "result": "系统平均网格F1为0.564，与人类分析员的0.579在统计上无显著差异（均值差-0.015，95%区间[-0.05,+0.02]），且高于最强深度学习基线STAEformer的0.504及其他基线的不超过0.448，并在四个场景中赢下三个。对212个重大拥堵事件，系统在IoU≥0.1、0.3、0.5下的覆盖率分别为71.7%、32.1%、16.5%，均优于基线，同时只输出233个预测事件，说明覆盖不是靠过度预测换来的。例外是盂兰盆节东北道这种密集且强周期走廊，Transformer等训练模型领先；消融显示纯规则几何管线使平均F1降至0.459，而仅将GPT-4o换成GPT-5便从0.49升至0.56，说明日历语义选例与跨年合并不是单纯几何所能替代。",
+        "conclusion": "结果并非排行榜式主张，而是指出问题定义的重要性：深度学习基线并非模型弱，而是被放在其设计所需的近期观测条件之外运行，而运营任务恰恰不提供该信号。忠实复现分析员几何与日历驱动推理的无调参系统，在长时程、无近期观测且运营最关心的场景中达到人类分析员水平并平均优于训练基线，同时可审计、低成本且无需重训即可迁移到新走廊。因此拥堵预测应在点精度之外按可行动性评估，并显示大语言模型可作为分析员式预测的推理引擎，而不仅是文本前端。",
+        "key_details": "关键实现包括三角形顶点由瓶颈起点、峰值排队长度和起峰结束时间确定性构造，参考年份按日历结构相似而非时间最近选取，并可用工作日-节假日匹配规则复现；所有参考年份和少样本示例均不晚于训练截止，2025年留出期不进入解析、检索或推理。推理采用四步思维链和方向一致性、非负持续时间、拓扑有效等物理约束护栏，阈值扫描不改变基线排序；主要局限是工作流证据仅来自NEXCO东日本单一运营方，深度学习基线按走廊分别训练测试，且方法优势集中在目标稀疏或新颖、无近期观测的场景，在密集强周期走廊仍可能逊于长期平稳历史训练的模型。"
+      },
+      "affiliations": [
+        "The University of Tokyo"
+      ],
+      "affiliations_text": "The University of Tokyo",
+      "score": 5.350450993612582,
+      "score_text": "5.4"
+    },
+    {
+      "id": "2612.11738v1",
+      "rank": 4,
+      "section": "deep",
+      "paper_id": "2026/12/10/261211738v1-stp-a-parameter-level-sharing-cfd-surrogate-model-for-steady-and-transient-tasks",
+      "source": "arxiv",
+      "title": "STP: A Parameter-level Sharing CFD Surrogate Model for Steady and Transient Tasks",
+      "authors": [
+        "Zhongqi Hu"
+      ],
+      "authors_text": "Zhongqi Hu",
+      "abstract": "Fluid dynamics surrogate models based on deep learning have developed rapidly, but current works focus solely on single task, either predicting steady convergent flow fields or inferring unsteady time sequences. In this paper, we propose the Steady-Transient Predictor (STP), a parameter-level sharing multi-task computational fluid dynamics (CFD) surrogate model for both steady and unsteady tasks. The STP has an architecture of two branched encoders, one shared processor, and two branched decoders. Its processor consists of multiple Transolver modules connected in series, which learn the spatial operators of the two-dimensional incompressible Navier-Stokes equations. Its decoder on the transient branch consists of multiple MeshGraphNet (MGN) modules connected in series, which learn the time-discrete integration operator. We employ a batch-level alternating training strategy, enabling it to balance performance across both tasks while avoiding catastrophic forgetting. STP uses one set of trainable parameters to simultaneously solve both steady and transient tasks. The results show that STP successfully captured flow patterns in both tasks sharing one checkpoint, but few bad cases exist. We also trained the STP on two independent processors as an ablation experiment. The results showed that the shared architecture reduced the number of parameters by 24.05%, while improving accuracy by 7.87% for steady tasks. However, in transient tasks, accuracy for single-step predictions decreased by 11.91%, and the long-term extrapolation divergence rate increased by 33.91%. The model capability of STP, including the precision of physical field prediction and the ability to resist error accumulation and pattern collapse during autoregressive rollout, requires further research and optimization.",
+      "url": "http://arxiv.org/abs/2612.11738v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.11738v1",
+      "tldr": "The paper proposes STP, a parameter-sharing multi-task CFD surrogate model with branched encoders/decoders and a shared Transolver-based processor, enabling simultaneous steady-flow prediction and transient time-sequence inference using one set of trainable parameters and an alternating training strategy.",
+      "detailed_reading": {
+        "motivation": "现有AI4CFD代理模型多只面向单一任务，要么预测稳态收敛流场，要么推演非定常时序，而工程评估常需同时获得设计工况稳态参考流场与扰动后的瞬态恢复过程。作者因此提出能否用一套可训练参数同时求解稳态预测与瞬态 rollout，并避免分阶段训练导致的灾难性遗忘。",
+        "method": "STP将非定常PDE分解为时间项与空间算子，稳态视为时间项为零的极限，因此采用“双分支编码器—共享处理器—双分支解码器”架构：稳态与瞬态编码器均为MLP，将几何坐标与物理特征映射到统一潜空间；共享处理器由多层Transolver物理切片自注意力模块串联，学习二维不可压缩N-S方程空间算子；稳态解码器用MLP直接输出收敛场，瞬态解码器用多层MeshGraphNet在网格拓扑上做消息传递并预测状态增量Δu，再由MLP输出，从而拟合时间离散积分算子。训练采用批次级交替策略，在AirfRANS稳态任务（约18万节点，720/80/200划分）与Cylinder Flow瞬态任务（约1885节点，1000/100/100划分，600步序列）间交替取批次更新共享参数；推理时稳态单次前向，瞬态以当前状态和图拓扑自回归预测增量并迭代推进。",
+        "result": "实验表明STP用一个共享checkpoint成功捕捉了两类任务的流场模式，但仍存在少量bad cases。与两个独立处理器消融相比，共享架构参数数量减少24.05%，稳态任务精度提升7.87%；但瞬态任务单步预测精度下降11.91%，长期外推发散率上升33.91%。",
+        "conclusion": "参数级共享在稳态预测与参数效率上表现出优势，说明单一代理模型同时服务稳态与瞬态任务具有可行性。然而共享架构对瞬态单步精度和长期自回归稳定性造成退化，误差累积与模式坍塌问题仍需进一步研究和优化。",
+        "key_details": "方法关键先验是二维不可压缩N-S方程可拆分空间算子与时间项，稳态对应算子零点搜索、瞬态对应空间算子时间积分；编码器沿特征维拼接空间几何属性与物理特征，输出维度对齐共享Transolver隐藏维。共享Transolver层采用PreNorm与残差连接，核心为物理切片聚合、缩放点积注意力和切片状态广播回节点；瞬态MGN重新引入局部图拓扑，进行边特征计算、节点邻域聚合、与Transolver特征残差拼接后预测Δu而非直接预测u。数据与实现上使用AirfRANS稳态翼型流场和Cylinder Flow瞬态圆柱绕流，训练采用批次级交替以平衡共享处理器梯度；可见文本未完整给出损失函数、学习率、层数、切片数等超参，且模型仍受瞬态自回归误差累积、长期发散和少量坏例限制。"
+      },
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 4.823820162446369,
+      "score_text": "4.8"
+    },
+    {
+      "id": "2612.11761v1",
+      "rank": 5,
+      "section": "deep",
+      "paper_id": "2026/12/10/261211761v1-outperforming-imperfect-demonstrator-investigating-preference-integration-in-adversarial-imitation-learning",
+      "source": "arxiv",
+      "title": "Outperforming Imperfect Demonstrator: Investigating Preference Integration in Adversarial Imitation Learning",
+      "authors": [
+        "Soham Saha",
+        "Srijita Das"
+      ],
+      "authors_text": "Soham Saha, Srijita Das",
+      "abstract": "Demonstrations and preferences offer complementary forms of supervision in settings where environmental rewards are sparse or unavailable. Demonstrations provide explicit behavioral guid- ance, while preferences offer comparative feedback over pairs of trajectories. Most prior work assumes access to optimal teachers for single or both modalities, an assumption that is unrealistic in practice. We study the joint integration of sub-optimal demonstra- tions and preferences within an Adversarial Imitation Learning (AIL) framework, investigating how and at which stages preference signals derived from a sub-optimal reward model trained online or offline can most effectively complement sub-optimal behavioral demonstrations. To this end, we propose a principled multi-level integration operating at three levels: (i) data level, where demon- stration trajectories are reweighted via a preference-derived dis- tribution; (ii) discriminator level, where discriminator updates are softly regularized toward preference model scores to reduce the in- fluence of sub-optimal demonstrations; and (iii) policy level, where the value estimator is regularized to align with preference model signals, steering policy optimization toward preferred behavior. Ex- periments across five challenging continuous-control benchmarks from MuJoCo and Meta-World demonstrate that integration across discriminator and data significantly improves policy learning over prior non-preference and partial-preference baselines, under highly sub-optimal dual supervision.",
+      "url": "http://arxiv.org/abs/2612.11761v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.11761v1",
+      "tldr": "The paper systematically integrates sub-optimal preference signals from online or offline reward models into adversarial imitation learning at the data, discriminator, and policy levels, finding that discriminator-level preference regularization—especially combined with data-level reweighting—most effectively improves policy learning from highly sub-optimal demonstrations.",
+      "detailed_reading": {
+        "motivation": "现有示范学习与偏好学习多假设可获得最优教师，但真实场景中示范与偏好往往同时次优，直接模仿会放大示范者偏差。本文研究在对抗模仿学习框架中联合利用次优示范和次优偏好信号，并系统分析偏好信号应在数据、判别器还是策略阶段注入才能最有效缓解模仿偏差。",
+        "method": "在DAC式离策略AIL/SAIL骨架上，用TD3 actor-critic学习策略，判别器匹配示范与学习者占用分布并产生模仿奖励；偏好奖励模型按Bradley-Terry模型用成对轨迹偏好训练，可离线预训练或与AIL在线联合训练，并以轨迹折扣回报Gφ作为偏好分数。数据层用softmax权重w(τ)=exp(Gφ(τ)/β)/Σexp(Gφ(τ′)/β)对示范轨迹重加权，并代入加权判别器损失以降低低质量示范影响；判别器层将判别器更新朝偏好模型分数软正则，并引入软轨迹对齐系数损失；策略层则正则化价值估计/策略优化使其与偏好信号对齐。训练时循环执行策略采样、判别器更新、TD3 critic/actor更新，在线变体同时更新偏好奖励模型，推理时仅用学习到的策略。",
+        "result": "在MuJoCo四个连续控制任务和Meta-World一个任务上，当示范与偏好模型均高度次优时，数据层与判别器层的偏好集成显著优于非偏好和部分偏好基线；判别器级偏好对齐在多数评测领域优于其他单点集成方式，策略级单独集成收益相对有限。理论上还给出偏好分数误差导致的判别器损失偏差上界，即不超过Lℓ(ψ)ΔG/(4β)，说明温度β可调节对偏好分数噪声的鲁棒性。",
+        "conclusion": "偏好信号更适合作为AIL中的正则项而非替代判别器奖励：判别器层集成是多数任务中最有效的注入点，数据层重加权也能有效抑制次优示范的负面影响，而策略层对齐需谨慎使用。该结果表明，在示范与偏好双 supervision 均不完美时，多级偏好集成可让策略学习超越次优示范者及次优偏好模型诱导的行为。",
+        "key_details": "输入包括仅在训练开始时可用的一组次优示范轨迹、成对轨迹偏好标签以及贯穿训练可访问的次优偏好奖励模型；训练中不使用真实每步奖励或轨迹回报，仅用于评估。关键实现包括Bradley-Terry交叉熵偏好损失、按轨迹偏好回报的softmax重加权、加权判别器BCE损失、TD3 critic的MSE贝尔曼损失，以及判别器和策略/价值端的偏好对齐正则；温度β控制权重集中度与噪声敏感性。软max重加权不会硬性丢弃任何示范，但性能依赖偏好分数与真实回报的相关性；偏好模型噪声、尺度不匹配及在线/离线训练差异是主要约束。局限性在于实验仅覆盖五个连续控制基准，且策略级正则并非稳定最优，偏好模型质量和任务相关性会影响集成收益。"
+      },
+      "affiliations": [
+        "University of Michigan-Dearborn"
+      ],
+      "affiliations_text": "University of Michigan-Dearborn",
+      "score": 4.812101234976019,
+      "score_text": "4.8"
+    },
+    {
+      "id": "2612.11776v1",
+      "rank": 6,
+      "section": "deep",
+      "paper_id": "2026/12/10/261211776v1-just-add-noise-renoise-denoise-is-a-universal-primitive-for-generative-control",
+      "source": "arxiv",
+      "title": "Just Add Noise: Renoise-Denoise is a Universal Primitive for Generative Control",
+      "authors": [
+        "Emile Anand",
+        "Sarah Liaw",
+        "Richard Hoffmann",
+        "Jan van den Brand",
+        "Jacob Abernethy"
+      ],
+      "authors_text": "Emile Anand, Sarah Liaw, Richard Hoffmann, Jan van den Brand, Jacob Abernethy",
+      "abstract": "Pretrained diffusion and flow models typically generate every sample from noise, even when an existing one already satisfies much of a new condition. In this work, we study $\\textit{generative control}$, the problem of updating a sample so that it meets a new condition while staying close to the original. We propose a simple training-free procedure that addresses this problem across modalities: partially corrupt the sample, then resume sampling under the new condition with the same pretrained model. Here, the amount of corruption balances accuracy to the new condition against faithfulness to the original sample. We analyze this process with tools from optimal transport and characterize the tradeoff between target accuracy and source faithfulness. We show how nested corruption channels reduce the divergence between source and target distributions, giving an explanation for the role of the noise level. Finally, our experiments, which sweep across image, video, and language generation, and robotic policy steering, show how pretrained generators can reuse existing samples across tasks and modalities, demonstrating the effectiveness of renoise-denoise for generative control.",
+      "url": "http://arxiv.org/abs/2612.11776v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.11776v1",
+      "tldr": "The paper proposes **renoise-denoise**, a training-free universal generative-control primitive that partially corrupts an existing sample and resumes conditional sampling with the same pretrained diffusion/flow model—balancing accuracy to a new condition against faithfulness to the original—with optimal-transport analysis and demonstrations across images, video, language, and robotic policy steering.",
+      "detailed_reading": {
+        "motivation": "预训练扩散与流模型通常从噪声重新生成每个样本，即使已有样本已满足新条件的大部分要求；生成控制要求更新样本以符合新条件，同时保持接近原样本。重新从噪声采样虽满足新条件，却会丢弃已有正确信息并支付完整生成成本；直接保留原样本又忽略新条件。现有 SDEdit、文本编辑和扩散规划等方法分散于不同模态，缺少统一框架，也未充分解释腐蚀强度如何权衡目标准确性与源保真度。",
+        "method": "提出免训练的 renoise-denoise 流程：给定源样本 X、目标条件 c' 和重噪强度 s，先用嵌套腐蚀通道 K_s 部分破坏样本；对图像、视频潜变量和动作序列采用高斯通道 Y=(1-s)X+sε，对应流时间 1-s，对掩码扩散语言模型采用 token 擦除通道。随后用同一预训练条件流模型从该时刻按新条件恢复采样，即求解 dx/dt=vθ(x,t,c') 至 t=1 得到 X'；s=0 返回原样本，s=1 为完全重生成。理论分析用最优传输与 KL 散度刻画源/目标中间噪声分布差异，证明嵌套腐蚀使中间 KL 随腐蚀增强而收缩，并在目标分布正则假设下给出由源目标 Wasserstein 距离约束的准确性-保真度下界；利用源条件与目标条件速度场在重噪点的期望不一致，给出无需训练选择 s 的规则。实验在 FLUX.1 文生图、LTX-Video 文生视频、LLaDA 掩码扩散语言生成和扩散策略机器人控制上扫描 s，并用任务验证器按目标满足度与源保真度选择腐蚀水平。",
+        "result": "在图像“猫改为花园中的老虎”示例中，s=0.8–0.88 时重噪样本视觉上已接近纯噪声，但去噪输出仍保留源样本的姿态和背景并满足新条件；s=1 完全重生成则丢失源信息。跨图像、视频、语言和机器人策略引导的实验表明，同一免训练过程可复用现有样本完成条件更新，且计算成本约为一次完整生成的 s 比例；腐蚀强度提供连续可调的准确性-保真度权衡，验证器可用于选择 s。理论结果给出中间 KL 随腐蚀增强而收缩，以及当源与目标分布 Wasserstein 距离较远时任何控制器都难以同时实现低准确性误差和低保真度误差的结论。",
+        "conclusion": "renoise-denoise 是跨模态通用生成控制原语，通过部分腐蚀和条件重采样将已有样本适配到新目标，无需重新训练，并统一了图像/文本编辑与扩散规划中的相关操作。其意义在于把预训练生成模型的一次性噪声到数据生成扩展为可复用的测试时变换；目标不是超越单模态专用编辑器，而是证明一个参数可解释的简单流程可广泛适用于图像、视频、语言和机器人计划。",
+        "key_details": "关键实现点包括仅需预训练模型采样器与嵌套腐蚀通道：高斯噪声适用于图像、视频潜变量和动作序列，token 掩码/擦除适用于掩码扩散语言模型；流匹配以 CFM 损失训练速度场，模型可由 xhat=x+(1-t)vθ 估计干净样本，重噪到 s 即从流时间 1-s 开始。评价指标为 law(X') 与 p_c' 的 KL 准确性误差及 E||X'-X||^2 保真度误差，主要超参是 s，可由速度场差异或任务验证器选取；计算成本约为完整生成的 s 比例。局限在于准确性-保真度权衡原则上不可避免，理论依赖目标分布正则性与嵌套腐蚀等假设，方法本身不追求单模态 SOTA，实际部署仍需可靠验证器或选择策略确定 s。"
+      },
+      "affiliations": [
+        "Georgia Tech",
+        "Google Research",
+        "Harvard University",
+        "Caltech"
+      ],
+      "affiliations_text": "Georgia Tech, Google Research, Harvard University, Caltech",
+      "score": 4.644882646773679,
+      "score_text": "4.6"
+    },
+    {
+      "id": "2612.11777v1",
+      "rank": 7,
+      "section": "deep",
+      "paper_id": "2026/12/10/261211777v1-partial-backpropagation-for-efficient-neural-network-training-and-adaptation",
+      "source": "arxiv",
+      "title": "Partial backpropagation for efficient neural network training and adaptation",
+      "authors": [
+        "Osmar Pinto Neto"
+      ],
+      "authors_text": "Osmar Pinto Neto",
+      "abstract": "Omitting gradients from early network layers can reduce computation, but the resulting time savings depend on how omitted updates affect learning. We examined how update scheduling, optimizer-state treatment, and execution conditions influenced this tradeoff across convolutional neural network (CNN) and Vision Transformer (ViT) training and adaptation. In a prespecified nine-seed CIFAR-10 ResNet-18 confirmation, loss-gated partial backpropagation with Adam moment continuation (LGPB-MC) reduced training time by 10.24% relative to full Adam, with an accuracy difference of -0.548 percentage point within the 1.0-point noninferiority margin. CNN controls favored continuing prefix motion over freezing by 0.577 point; offline rate-matched schedules remained competitive. In a 300-epoch ViT experiment, loss gating incurred a 14.705-point accuracy deficit, compared with 1.227 points for matched periodic selection at comparable time savings. During five-epoch adaptation of trained ViT checkpoints, periodic updates saved 19.69-20.84% of complete time beyond optimized bfloat16 (BF16) execution, although one of two sources exceeded the 0.30-point accuracy screen. A prespecified Oxford-IIIT Pet evaluation used an ImageNet-pretrained ResNet-18, 24 fresh adaptation seeds, and an untouched official test set. Primary periodic-r4 refreshing saved 25.83% but failed the accuracy criterion (-0.558 point). Secondary prefix freezing saved 34.96%, with an accuracy difference of -0.114 point (95% CI -0.262 to +0.035), meeting the joint quality/time criterion. Partial backpropagation therefore provided useful savings under specific conditions; its practical value depended on the update policy and the training or adaptation setting.",
+      "url": "http://arxiv.org/abs/2612.11777v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.11777v1",
+      "tldr": "Partial backpropagation can meaningfully reduce neural network training and adaptation time—for example, loss-gated partial backpropagation with Adam moment continuation saved 10.24% on CIFAR-10 ResNet-18 within a 1-point accuracy margin, and prefix freezing saved 34.96% on Oxford-IIIT Pet within a 0.30-point margin—but its practical value is highly context-dependent and can fail accuracy criteria under other update schedules and settings.",
+      "detailed_reading": {
+        "motivation": "省略网络早期层梯度虽能减少反向计算，但实际节省的时间取决于被省略更新如何影响学习，包括更新调度、优化器状态处理和执行条件。作者希望在CNN与ViT的训练和适应场景中，检验部分反向传播何时能在预设精度范围内缩短训练或适应时间。",
+        "method": "将网络参数分为早期前缀和其余后缀，后缀每次更新都计算当前梯度；核心方法LGPB-MC用前向已得损失相对指数滑动平均的损失门控决定是否省略前缀梯度，衰减系数ρ=0.95，当前一更新为完整更新且当前损失不高于旧参考时执行部分更新，且每次部分更新后必接一次完整更新。部分更新时对前缀显式传入零梯度以延续Adam一阶和二阶矩及更新计数，并与冻结前缀、位移重放、周期更新和离线速率匹配调度对照。实验覆盖CIFAR-10 ResNet-18-GN九种子确认、六块ViT 300轮从头训练、已训练ViT检查点五轮适应，以及Oxford-IIIT Pet上ImageNet预训练ResNet-18的24个新种子15轮迁移适应，报告配对精度差和实测墙钟时间。",
+        "result": "CIFAR-10九种子确认中，LGPB-MC相对完整Adam缩短训练时间10.24%，精度差为-0.548个百分点，落在1.0个百分点非劣性边界内；CNN对照中延续前缀动量比冻结平均高0.577个百分点。ViT从头训练300轮时，损失门控在相近时间节省下精度差为-14.705个百分点，而匹配周期选择仅-1.227个百分点；已训练ViT五轮适应中，周期更新在优化BF16执行之外再节省19.69%至20.84%的完整时间，但两个来源之一超过0.30个百分点精度筛查。Pet预注册评估中，周期r4节省25.83%但精度差-0.558个百分点未达标，前缀冻结节省34.96%，精度差-0.114个百分点（95% CI -0.262至+0.035），满足联合质量与时间标准。",
+        "conclusion": "部分反向传播只在特定更新策略和训练或适应设置下带来可用节省，不能视为普遍等价于完整反向传播的加速方案。其实际价值取决于前缀更新策略、优化器状态语义、架构与预训练/迁移设定，需以实测时间和预设精度边界共同评价。",
+        "key_details": "关键实现包括：ResNet-18前缀为stem和第一残差阶段，约占1.34%参数；Pet前缀为stem、layer1和layer2，占6.10%可训练参数；ViT从头训练省略前2/6块，已训练ViT适应省略3/6块。LGPB-MC使用ρ=0.95损失参考、Adam β1=0.9、β2=0.999，显式零梯度使前缀矩继续衰减并推进优化器年龄，而未定义梯度会暂停参数、矩、年龄和权重衰减；周期调度不做损失校准。实验采用配对种子、共享权重与数据流、排除预热时间的墙钟计时，执行侧使用BF16自动混合精度、FP32主参数与优化器矩、显式FP32交叉熵、fused AdamW、channels-last且无编译，RTX 5080、PyTorch 2.11.0、CUDA 12.8。局限是架构、初始化、预训练、数据集和训练预算未独立变化，无法识别单一因果因素；0.30个百分点筛查和固定前缀策略较敏感，离线速率匹配控制依赖参考省略profile，结论外推需谨慎。"
+      },
+      "affiliations": [
+        "California State University San Marcos"
+      ],
+      "affiliations_text": "California State University San Marcos",
+      "score": 4.439153255620391,
+      "score_text": "4.4"
+    },
+    {
+      "id": "2612.11741v1",
+      "rank": 8,
+      "section": "deep",
+      "paper_id": "2026/12/10/261211741v1-awomo-05-technical-report",
+      "source": "arxiv",
+      "title": "Awomo-0.5 Technical Report",
+      "authors": [
+        "Awomo-WAM Team"
+      ],
+      "authors_text": "Awomo-WAM Team",
+      "abstract": "We introduce Awomo-0.5, a world action modeling framework that adapts pretrained visual generators to robot control. Our primary model, Awomo-0.5I, represents robot actions as image-like patches and jointly generates a future image and an action chunk, reusing the image transformer's input and output patch projections. We also study Awomo-0.5V, a video-based variant that jointly generates future video and actions through a learned action interface. Both models are pretrained on over 36000 hours of real-robot trajectories, simulated demonstrations, public and in-house egocentric video, and UMI recordings, and our training data is organized around atomic skill families. A unified action representation and source-specific validity masks enable joint training across embodiments while retaining visual supervision from data without action labels. We further introduce the Real-World Atomic Skill Benchmark on Piper, designed to assess transfer from atomic-task supervision to unseen conditions and held-out skill compositions. Evaluation spans five simulation benchmarks and this real-world benchmark. Awomo-0.5I achieves a 95.9% category mean on LIBERO-Plus, 64.4% overall success on RoboCasa365, and 79.7% overall success across 69 real-world evaluation entries. With Piper adaptation using only atomic-task demonstrations, it succeeds on five of six held-out compositional entries (83.3%). These results support direct reuse of image-generation interfaces for robot action learning and demonstrate skill composition in the evaluated real-world tasks.",
+      "url": "http://arxiv.org/abs/2612.11741v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.11741v1",
+      "tldr": "Awomo-0.5 is a world-action modeling framework that adapts pretrained image/video generators to robot control by representing actions as image-like patches and jointly generating future observations and action chunks, trained on over 36,000 hours of heterogeneous embodied data to achieve strong simulation and real-world performance, including compositional skill transfer.",
+      "detailed_reading": {
+        "motivation": "机器人策略需跟随语言指令并适应对象、场景、视角与任务变化，世界动作模型借助预训练视觉生成器联合学习动作及其视觉后果。核心设计问题是动作生成能在多大程度上直接复用预训练视觉生成组件，并在异构具身数据上实现跨具身泛化与技能组合。",
+        "method": "将控制建模为对未来视觉潜变量与动作块的联合条件流生成，条件包括具身提示、当前多视角观测和机器人状态；Awomo-0.5I将每个动作向量表示为图像式patch，复用图像Transformer的输入与输出patch投影，与未来图像联合去噪生成动作块；Awomo-0.5V在共享视频-动作Transformer中通过学习到的动作编解码接口联合生成未来视频和动作。训练数据超过36000小时，涵盖真实机器人轨迹、仿真演示、公开与内部第一视角视频及UMI记录，按原子技能族组织并将长程片段分解为原子段；状态和动作映射到80维统一空间，按数据集分位数归一化后散射到固定槽位，并用来源特定有效性掩码标记可用维度，多相机视图拼接为单幅mosaic，无动作标签的第一视角视频仅提供视觉监督。推理时共享Transformer迭代去噪视觉与动作token，生成的动作块按同一索引映射收集并反归一化为原机器人命令。",
+        "result": "Awomo-0.5I在LIBERO-Plus取得95.9%类别均值，在RoboCasa365取得64.4%总体成功率，在Real-World Atomic Skill Benchmark的69个真实评测条目上总体成功率为79.7%。仅使用Piper原子任务演示适配后，模型在6个留出组合条目中成功5个，达到83.3%。评估覆盖五个仿真基准及真实世界原子技能基准。",
+        "conclusion": "结果表明可直接复用图像生成接口进行机器人动作学习，并在所评估真实任务中展现从原子技能监督到未见条件与技能组合的迁移。统一动作表示与来源有效性掩码支持跨单臂、双臂、灵巧手和移动平台的联合训练，视频变体Awomo-0.5V提供了额外架构参照。",
+        "key_details": "关键实现包括80维统一动作与状态空间、按数据集分位数归一化与固定槽位散射、来源特定有效性掩码、具身提示、多视角mosaic及共享流时间下的视觉-动作联合去噪；真实机器人轨迹和UMI记录同时监督视觉与可用动作坐标，无可靠动作标签的第一视角视频只参与视觉目标。真实基准含3921条演示、5类原子任务和69个评测条目，其中44个已见原子条目、19个留出原子条目、6个组合条目，Piper适配仅用单任务目标演示，组合指令仅用于评测。潜在限制是组合评测仅6条、真实平台主要为Piper，且预览未给出完整超参与计算复杂度，外推需谨慎。"
+      },
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 4.203748069512986,
+      "score_text": "4.2"
+    },
+    {
+      "id": "2612.11736v1",
+      "rank": 9,
+      "section": "deep",
+      "paper_id": "2026/12/10/261211736v1-continual-world-models-with-historical-distribution-regularization",
+      "source": "arxiv",
+      "title": "Continual World Models with Historical Distribution Regularization",
+      "authors": [
+        "Weizhi Nie",
+        "Weijie Wang",
+        "Hui Wang",
+        "Yuting Su"
+      ],
+      "authors_text": "Weizhi Nie, Weijie Wang, Hui Wang, Yuting Su",
+      "abstract": "A world model trained once may need to absorb later observations without access to its original training records. Doing so can alter its latent dynamics and observation model, and with them its earlier predictions. We study this setting using a shared neural state-space model that generates observations, evolves latent states, and predicts outcomes. Continual parameter integration (CPI) maintains a distribution over the global parameters and constrains each update by the preceding distribution. Feature-wise likelihoods admit changing sets of measured variables; record-specific latent states are temporary. We evaluate four learning stages on longitudinal MIMIC-IV records and static Nomao records, alongside a known-state simulator. Across five seeds, final MIMIC-IV mortality AUROC rises from 0.5704 with sequential fine-tuning to 0.5898 with CPI. Under a Nomao schema with no field common to every batch, completion RMSE falls from 0.8774 to 0.8488. The gains do not extend to every task: specialist predictors lead on several comparisons, clinical forecasting does not improve over fine-tuning, and some historical state probes worsen. Tests at each checkpoint separate final accuracy, retention, and positive backward transfer.",
+      "url": "http://arxiv.org/abs/2612.11736v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.11736v1",
+      "tldr": "The paper proposes Continual Parameter Integration (CPI), a variational continual-learning method that regularizes updates to a shared neural state-space world model against the previous global parameter distribution while using feature-wise likelihoods to handle changing measured variables, yielding modest improvements in MIMIC-IV mortality AUROC and Nomao completion RMSE but not consistent gains across all tasks.",
+      "detailed_reading": {
+        "motivation": "已训练的世界模型需要在无法访问原始训练记录的情况下吸收后续观测，但顺序更新会改变潜在动力学与观测模型，从而破坏先前预测；在患者记录中不同批次测量字段还会变化，使缺失字段和共享表示漂移问题耦合。论文因此研究以共享神经状态空间模型为载体的持续世界建模，要求每批只访问当前数据、保留预处理元数据和前一阶段全局参数分布，并对每个检查点做固定历史测试以区分最终精度、保持与正向后向迁移。",
+        "method": "每个阶段接收当前批次记录和可用特征集合，记录内按时间网格（含观测时刻和预测截断点）构造逐特征观测掩码，预处理在特征首次出现时拟合后冻结，不重放历史记录且不跨批次关联患者轨迹。模型由随机转移、共享观测解码器和结局头组成：不规则时间间隔用欧拉式随机转移 z'|z,δ ~ N(z+δ f(z), δ diag(softplus(g)+1e-5)) 组合长间隔，解码器按字段类型给高斯、伯努利或类别似然，仅对已测字段计算似然，并在截断状态上用伯努利头预测结局。全局参数用对角高斯 Q_t=N(μ_t,diag(s_t^2)) 近似并以重参数化训练，每条记录用高斯马尔可夫局部后验 r_i(Z_i) 做临时轨迹推断，局部负变分界包含观测和结局期望负对数似然与 KL(r_i||先验)，阶段目标为记录平均局部界加 β/n_t KL(Q_t||Q_{t-1})。每阶段从 Q_{t-1} 初始化并冻结前一分布，5 次局部更新交替 1 次全局更新、2 个蒙特卡洛样本，当前阶段验证选检查点；推理时固定 Q_t，仅用允许的观测和轨迹项重新推断局部状态，风险对全局与局部样本的伯努利概率取平均，预测时无未来观测，局部状态用完即弃。",
+        "result": "在五个随机种子上，MIMIC-IV 最终死亡 AUROC 从顺序微调的 0.5704 提升到 CPI 的 0.5898，AUPRC 为 0.3143 对 0.3009，并优于同架构的 L2、EWC、SI；但 GRU-D 的 0.7537 AUROC 更高，说明优势仅在匹配的世界模型比较内。Nomao 无全局公共字段的设置下，补全 RMSE 从 FT 的 0.8774 降到 CPI 的 0.8488，而在公共字段设置下分类 AUROC 为 0.7314，低于 EWC 的 0.7657 和 TransTab 的 0.9432。临床 6、12、24 小时预测 RMSE 为 0.8413、0.9659、0.8365，低于 Latent ODE 但略差于 FT；CPI 的临床风险聚合 BWT 为 0.0291，固定源 A 的 AUROC 从 0.5080 升至 0.6023，但 Nomao 源 A 分类下降且部分状态探针变差。消融中容量匹配的风险专用模型和无转移变体分别达到 0.7577 和 0.6423 AUROC，均高于 CPI 的 0.5898。",
+        "conclusion": "CPI 通过冻结前一阶段全局参数分布并对新分布施加 KL 约束，在部分临床风险排序和无公共字段的静态补全上带来比顺序微调更好的最终精度和一定正向后向迁移，但不能保证整体能力保持。结果表明增益具有任务和字段模式依赖性，且点误差改善不等于不确定性校准改善；因此持续世界模型评估应同时报告最终精度、保留率和 BWT，并与专家模型和容量匹配基线比较。",
+        "key_details": "关键实现包括 8 维潜在状态、64 单元 Tanh 隐藏层、初始全局先验为零均值标准差 0.1、全局后验为对角高斯且仅存 2P 个标量，训练最多 100 轮、每 5 轮验证且至少 20 轮，保护强度在独立开发集选择。损失上，β=1 时阶段目标等价于以前一阶段 Q_{t-1} 为近似先验的负变分界，特征级似然只累加已测条目，缺失字段虽无直接观测项仍受共享参数 KL 约束；时间与掩码被条件化而非生成，测量选择偏差无法由模型消除。数据方面，MIMIC-IV 使用 24 小时 ICU landmark 的 13321 次 ICU 住院和 2649 例死亡，Nomao 使用 33999 条记录和 89 数值、29 类别字段，四阶段划分保持患者和实体组完整且预处理首次出现后冻结。局限性包括记录局部状态在预测后丢弃、不跨批次关联患者、Nomao 补全的监督设置与部分基线不同、Nomao 中 CPI 的 NLL 远差于 EWC（95.4706 对 5.4878），且无转移和风险专用消融提示完整模型并非所有指标最优。"
+      },
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 4.190560662875767,
+      "score_text": "4.2"
+    },
+    {
+      "id": "2612.11723v1",
+      "rank": 10,
+      "section": "deep",
+      "paper_id": "2026/12/10/261211723v1-formal-analysis-of-child-fall-accidents-on-electric-bikes",
+      "source": "arxiv",
+      "title": "Formal Analysis of Child Fall Accidents on Electric Bikes",
+      "authors": [
+        "Huixing Fang"
+      ],
+      "authors_text": "Huixing Fang",
+      "abstract": "Child falls from electric bike rear seats during speed bump crossing are quantitatively analyzed using zonotope-based reachability analysis. A multi-mode hybrid automaton captures the coupled heave-pitch vehicle dynamics, nonlinear suspension forces, seat cushion filtering, and Gaussian bump geometry. A dense parameter sweep reveals a clear triangular safety frontier: slow speeds over medium-to-tall bumps trigger lateral slip while moderate-to-high speeds are unconditionally safe. Contrary to intuition, vertical ejection does not occur -- seat contact force remains strictly positive throughout all tested conditions -- and lateral slip under transient near-weightlessness is identified as the true fall mechanism. Cross-architecture validation between monolithic and decomposed implementations yields near-identical results, confirming robustness. A constrained zonotope encoding is introduced to preserve ReLU nonnegativity in the flow equations, eliminating an unphysical lower-bound artifact at negligible computational cost.",
+      "url": "http://arxiv.org/abs/2612.11723v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.11723v1",
+      "tldr": "Using zonotope-based reachability analysis of a hybrid e-bike–child model, this paper shows that child falls during speed-bump crossing are caused by lateral slip during transient near-weightlessness rather than vertical ejection, with falls occurring mainly at low speeds over medium-to-tall bumps while normal riding speeds remain safe.",
+      "detailed_reading": {
+        "motivation": "电动自行车是中国城市短途出行的重要工具，儿童常被无约束地放在后座，过减速带时跌落事故频发，但其物理机制从未被定量分析。传统多体仿真、有限元和事故统计只能给出单轨迹或相关性结果，难以覆盖大参数空间并给出形式化安全保证。因此需要把该问题建模为混合系统，用可达性分析系统识别跌倒因果机制和安全边界。",
+        "method": "论文构建6模态混合自动机，连续状态为10维，包含纵向位置与速度、车身垂向与俯仰、儿童垂向运动、滤波加速度和横向位移，耦合半车垂向-俯仰动力学、非线性悬架力、座椅坐垫滤波、儿童垂向动力学及高斯减速带几何，并加入横向滑移扩展。采用基于zonotope的BFS可达性分析：按时间步线性化流、用支撑函数检测半空间守卫、以zonoGirard做守卫交集和不变式裁剪，并进行密集12×23参数扫描覆盖减速带高度H=4–15 cm与车速v=2–13 m/s。为验证鲁棒性，分别实现单体模型与三模型分解架构并交叉比较；还引入约束zonotope的线性不等式编码，通过主动集顶点枚举以O(p)代价保持流方程中ReLU非负性。",
+        "result": "参数扫描得到清晰的三角形安全边界：低速通过中高减速带会触发横向滑移，而中高速条件在测试范围内无条件安全，正常骑行速度不属于跌倒风险区。与直觉相反，垂向弹射并未发生，座椅接触力在所有测试条件下始终为正，最低约42 N、约为静态体重的1/5（引言亦报告74 N），儿童经历瞬态近失重但未真正离座。真正的跌倒机制是近失重窗口内的横向滑移，摘要与亮点给出约87%的量化结果；单体与分解架构结果近乎一致，交叉一致性约0.9%，约束zonotope编码还以可忽略计算代价消除了非物理下界伪影。",
+        "conclusion": "儿童在电动车后座过减速带时的跌落并非由垂向弹射造成，而是低速通过中高减速带时、瞬态近失重窗口内发生的横向滑移；中高速正常骑行在测试参数范围内安全。该工作表明混合系统可达性分析能够为两轮车儿童座椅安全提供覆盖参数不确定性的形式化安全边界和因果解释，约束zonotope编码也适合在流方程中处理ReLU非负性。实际意义在于识别出低速跨越中高减速带这一高风险场景，为减速带设计、儿童约束装置和骑行建议提供依据。",
+        "key_details": "模型参数包括车体加骑手110 kg、儿童20 kg、俯仰惯量100 kg·m²、前后悬架刚度12000/10000 N/m、阻尼600/500 N·s/m、坐垫刚度3000 N/m与阻尼200 N·s/m，减速带用σ=0.067 m、有效宽度Lb=0.40 m的高斯几何。分析流程不含机器学习训练，而是形式化可达性计算：每步线性化非线性流并界线性化误差，用支撑函数分类确定/不确定/不可能守卫，不确定时做zonotope分裂与重置映射；约束zonotope以线性不等式保持横向速度非负，并用主动集顶点枚举处理支撑函数。关键约束与局限是半车两自由度简化、横向滑移为扩展模型、参数和摩擦条件有界，结果依赖模型假设，仍需实验或事故数据进一步校验。"
+      },
+      "affiliations": [
+        "Huangshan University"
+      ],
+      "affiliations_text": "Huangshan University",
+      "score": 4.083381097118279,
+      "score_text": "4.1"
+    }
+  ],
+  "quick_skim": [
+    {
+      "id": "2612.11732v1",
+      "rank": 1,
+      "section": "quick",
+      "paper_id": "2026/12/10/261211732v1-resround-improving-native-nvfp4-training-via-sparse-activation-residuals-and-activation-aware-weight-rounding",
+      "source": "arxiv",
+      "title": "ResRound: Improving Native NVFP4 Training via Sparse Activation Residuals and Activation-Aware Weight Rounding",
+      "authors": [
+        "LuHan Zhang",
+        "Xinrui Yang",
+        "Shaohuai Shi"
+      ],
+      "authors_text": "LuHan Zhang, Xinrui Yang, Shaohuai Shi",
+      "abstract": "Emerging 4-bit GEMM formats such as NVFP4 and MXFP4 provide markedly higher throughput with native hardware support, spurring efforts to close the gap between FP4 and BF16 training using methods like random Hadamard transforms and stochastic rounding. However, current approaches still show an accuracy deficit relative to BF16 when trained with the same token budget. In this paper, through controlled operand-level ablations, we analyze the source of this deficit and identify forward activation and weight quantization as key conditional contributors. In response, we introduce ResRound, which reduces quantization error to obtain better convergence than NVFP4 while maintaining NVFP4-level throughput via three new techniques. First, we leverage sparse activation residuals (SAR) by selecting large mean-centered activation outliers using a two-sided threshold and restoring them as a sparse BF16 residual, thereby reducing forward-pass computation error. Second, we propose activation-aware weight rounding (AWR), which uses sampled quantized activations to adjust specific E2M1 up/down rounding choices while keeping the native NVFP4 scaling factors unchanged. Third, we design a fused kernel that integrates residual selection, activation quantization, sparse BF16 correction, and NVFP4 GEMM into a single operation, minimizing the extra compute cost of SAR and AWR without altering the backward pass graph. On eight NVIDIA Blackwell GPUs, ResRound achieves $1.33\\times$/$1.30\\times$ the BF16 training throughput on Llama 2 7B/Llama 3.1 8B, while preserving 96.6%/96.3% of the throughput of the state-of-the-art NVFP4 implementation in Transformer Engine (TE-NVFP4). For GPT-2 345M and Llama 1.24B, ResRound recovers 30.7% and 40.0% of the final-5% mean validation-loss gap between TE-NVFP4 and BF16, respectively.",
+      "url": "http://arxiv.org/abs/2612.11732v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.11732v1",
+      "tldr": "ResRound improves native NVFP4 training by identifying forward activation and weight quantization as the main accuracy bottleneck and correcting it with sparse BF16 activation residuals and activation-aware weight rounding, fused into the NVFP4 GEMM kernel to retain near-NVFP4 throughput.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Harbin Institute of Technology, Shenzhen"
+      ],
+      "affiliations_text": "Harbin Institute of Technology, Shenzhen",
+      "score": 3.981151486875631,
+      "score_text": "4.0"
+    },
+    {
+      "id": "2612.11740v1",
+      "rank": 2,
+      "section": "quick",
+      "paper_id": "2026/12/10/261211740v1-mlp-bench-towards-end-to-end-formal-research-assistance-in-machine-learning-theory",
+      "source": "arxiv",
+      "title": "MLP-Bench: Towards End-to-End Formal Research Assistance in Machine Learning Theory",
+      "authors": [
+        "Yaowenqi Liu",
+        "Ruida Wang",
+        "Rui Pan",
+        "Yuxing Liu",
+        "Yifan Hao",
+        "Tong Zhang"
+      ],
+      "authors_text": "Yaowenqi Liu, Ruida Wang, Rui Pan, Yuxing Liu, Yifan Hao, Tong Zhang",
+      "abstract": "Large language models (LLMs) have demonstrated strong mathematical reasoning and autonomous research abilities, yet whether they can assist the rigorous construction and verification of machine learning (ML) theory remains underexplored. Since ML theory rests on precise assumptions and derivations, we ground our study in Lean, which mechanically checks every derivation against its stated assumptions. Mirroring how theory is actually developed and refereed, we frame formal ML theory research as two complementary capabilities: forward construction, which assists theory derivation, and backward verification, which assists reviewing. We instantiate this framework in the Machine Learning Lean Proof Benchmark (MLP-Bench), a 360-problem benchmark spanning 16 topics. Forward construction is realized by two tasks, formalizing natural-language (NL) theorems into Lean statements and proving given Lean statements. Backward verification is realized by a third task, judging whether a proof is correct and, if not, localizing the first erroneous step with Lean-checked evidence. Evaluating 11 models, forward construction remains challenging. Auto-formalization reaches at most a 27.5% bidirectional equivalence (BEq) pass rate against gold Lean statements, with omitted implicit assumptions a major failure mode, and specialized provers solve 0.0% of theorem-proving problems. In backward verification, models localize errors more reliably by constructing Lean-checked refutation than by attempting to prove each step. To our knowledge, MLP-Bench is the first Lean benchmark for end-to-end LLM assistance in ML theory research.",
+      "url": "http://arxiv.org/abs/2612.11740v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.11740v1",
+      "tldr": "The paper introduces MLP-Bench, a 360-problem Lean benchmark spanning 16 ML-theory topics to evaluate LLMs on forward construction (autoformalization and theorem proving) and backward verification (proof checking and first-error localization), finding that autoformalization remains a major bottleneck (best 27.5% bidirectional-equivalence pass rate), specialized provers solve 0% of theorem-proving problems, and Lean-checked refutations enable more reliable error localization.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of Illinois Urbana-Champaign"
+      ],
+      "affiliations_text": "University of Illinois Urbana-Champaign",
+      "score": 3.9464265462587873,
+      "score_text": "3.9"
+    },
+    {
+      "id": "2612.11733v1",
+      "rank": 3,
+      "section": "quick",
+      "paper_id": "2026/12/10/261211733v1-what-actually-matters-in-parameter-efficient-fine-tuning-scale-and-placement-dominate-method-and-precision-under-a-consumer-gpu-budget",
+      "source": "arxiv",
+      "title": "What Actually Matters in Parameter-Efficient Fine-Tuning? Scale and Placement Dominate Method and Precision Under a Consumer-GPU Budget",
+      "authors": [
+        "Kanak Anil Malpani"
+      ],
+      "authors_text": "Kanak Anil Malpani",
+      "abstract": "A practitioner with one consumer GPU and a specialized task faces four decisions: how large a base model to use, where to put adapters, which parameter-efficient fine-tuning (PEFT) method to use, and at what precision to hold the frozen weights. The literature answers the third at length and the others barely at all. We run the full cross-product of six PEFT methods (LoRA, QLoRA, DoRA, PiSSA, LoftQ, AdaLoRA), three base models (Qwen2.5-1.5B/7B, Llama-3-8B) and two math benchmarks (GSM8K, MATH) under one budget, three seeds per cell, with Holm-Bonferroni-corrected significance tests and matched RTX 4060/4090 profiling. The four decisions differ in value by over an order of magnitude. Ordered by effect on GSM8K accuracy: base-model scale (+12.10 points, 1.5B to 7B at fixed 4-bit precision), adapter placement (+5.80, attention-only to all-linear), adapter method (+2.20, LoRA to PiSSA), rank (+1.70, r=16 to 64) and weight precision (+0.80, 4-bit to BF16); the scale row spans 1.5B to 7B and the rest are measured at 1.5B. Normalized by the VRAM each decision costs, scale returns 3.56 points/GB against precision's 0.29, a factor of 12.5, so 4-bit quantization is better understood as the enabling step for the decision that matters most than as a memory-saving compromise. We also correct a framing error common in this area, including our own earlier report: an adapted 1.5B model does beat an unadapted 7B model (71.40 +/- 0.27 vs 68.50 +/- 0.42, p=0.001), but loses to an adapted 7B by 11.90 points and to 4-bit 7B adaptation by 9.10 points at equal memory, so adaptation substitutes for scale only when inference cost, not training memory, binds. The method ordering is identical across all models and benchmarks (Kendall's tau=1.0, p=0.003), but sub-point differences resolve only at 7B and 8B, where seed variance is tighter. Code and analysis scripts are released.",
+      "url": "http://arxiv.org/abs/2612.11733v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.11733v1",
+      "tldr": "Under a consumer-GPU budget, base-model scale and adapter placement dominate PEFT method choice, rank, and weight precision, with scale delivering about 12.5× more accuracy per GB of VRAM than precision—making 4-bit quantization primarily an enabler for using larger models rather than a mere memory-saving compromise.",
+      "detailed_reading": null,
+      "affiliations": [
+        "National Institute of Technology Tiruchirappalli"
+      ],
+      "affiliations_text": "National Institute of Technology Tiruchirappalli",
+      "score": 3.8971574231225903,
+      "score_text": "3.9"
+    },
+    {
+      "id": "2612.11720v1",
+      "rank": 4,
+      "section": "quick",
+      "paper_id": "2026/12/10/261211720v1-sopeg-short-term-orbit-prediction-and-ephemeris-generation-for-leo-satellites",
+      "source": "arxiv",
+      "title": "SOPEG: Short-Term Orbit Prediction and Ephemeris Generation for LEO Satellites",
+      "authors": [
+        "Selvan Kannan",
+        "Basher Abol",
+        "Elham Ahmadi",
+        "Fabricio S. Prol",
+        "Petri Valisuo",
+        "Heidi Kuusniemi"
+      ],
+      "authors_text": "Selvan Kannan, Basher Abol, Elham Ahmadi, Fabricio S. Prol, Petri Valisuo, Heidi Kuusniemi",
+      "abstract": "A machine-learning (ML) and deep-learning (DL) framework for high-precision satellite orbit prediction, SOPEG, is proposed. SOPEG aims at enabling autonomous onboard ephemeris generation in low Earth orbit (LEO) satellite systems. Multiple ML/DL models are trained using precise ephemeris data from the SWARM-A satellite to predict the satellite position and velocity. The models are designed to learn state offsets computed under predetermined time intervals. Comparative analysis demonstrates that a third-degree polynomial regression (PR) model under a non-recursive framework outperforms other models in terms of accuracy and robustness. Moreover, SOPEG maintains sub-millimeter level consistency with a reference precise ephemeris for approximately five hours under recursive forecasting. In this study, we also propose a compact 302-bit ephemeris message structure, which encodes the predicted states with millimeter-level precision into a transmission-ready format. The proposed approach minimizes the dependency on the ground segment updates, offering a scalable solution for orbit prediction in LEO satellite missions.",
+      "url": "http://arxiv.org/abs/2612.11720v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.11720v1",
+      "tldr": "SOPEG is a machine-learning/deep-learning framework that predicts LEO satellite orbits from precise ephemeris data and generates a compact 302-bit ephemeris message, achieving sub-millimeter consistency for about five hours under recursive forecasting while reducing reliance on ground-segment updates.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of Vaasa",
+        "Tampere University",
+        "National Land Survey"
+      ],
+      "affiliations_text": "University of Vaasa, Tampere University, National Land Survey",
+      "score": 3.8756680942996757,
+      "score_text": "3.9"
+    },
+    {
+      "id": "2612.11727v1",
+      "rank": 5,
+      "section": "quick",
+      "paper_id": "2026/12/10/261211727v1-the-statistical-complexity-of-selective-state-space-models",
+      "source": "arxiv",
+      "title": "The Statistical Complexity of Selective State-Space Models",
+      "authors": [
+        "Akmal Xodarev"
+      ],
+      "authors_text": "Akmal Xodarev",
+      "abstract": "Selective state-space models (SSMs) such as Mamba-style recurrences are a default long-sequence backbone, yet their statistical behaviour is poorly understood. The depth-$M$ recurrence is a feature map of known per-level rank $2^M$; a risk bound also needs a certified singular-value gap, which we prove, at Hurst $H=1/2$ the ceiling $1/(2M-1)!$ for every $M$ and equality certified for $3\\le M\\le14$, plus a factorial decay of the fractional-Brownian signature shell energy, two-sided for $H \\ge 1/2$, with exact constant at $H=1/2$, $e_k \\sim \\sqrt{e/π}\\,2^kk^{-1/2}/k!$ (C1). That decay gives a distribution-dependent minimax characterization (C2): near-parametric $N^{-1+o(1)}$ on the feature-matched class, bounds matching in exponent over one certified class, and logarithmic in $N$ on the worst-case Sobolev ellipsoid. At fixed state size a non-selective linear recurrence keeps a positive excess-risk floor on Levy-area targets that a selective one drives to zero (C3). Random read-outs of width $N^{o(1)}$ reach that rate, leverage regularity proved rather than assumed (C4), and for feature-saturating targets the risk-optimal depth is $M^*(N) \\sim \\log N / \\log\\log N$ (C5). A PASS/FAIL harness on exact fractional-Brownian oracles passes at small scale (C6): training reproduces the separation and selected depth tracks the schedule, but the models match neither the oracle rate nor the signature spectrum. A GPU scale-up keeps the separation, aligns the spectrum at scale, and narrows the rate gap without closing it, on suggestive, seed-noisy evidence",
+      "url": "http://arxiv.org/abs/2612.11727v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.11727v1",
+      "tldr": "This paper develops a sharp statistical theory for selective state-space models such as Mamba-style recurrences, showing that their certified effective dimension and factorial signature-energy decay yield distribution-dependent near-parametric minimax rates, a provable \\(\\log N/\\log\\log N\\) optimal depth, and a formal risk advantage over non-selective recurrences, supported by small-scale and GPU empirical tests.",
+      "detailed_reading": null,
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 3.838719512403747,
+      "score_text": "3.8"
+    },
+    {
+      "id": "2612.11729v1",
+      "rank": 6,
+      "section": "quick",
+      "paper_id": "2026/12/10/261211729v1-led-ml-causal-lens-of-layer-wise-energy-dissipation-in-llm",
+      "source": "arxiv",
+      "title": "LED-ML: Causal Lens of Layer-wise Energy Dissipation in LLM",
+      "authors": [
+        "Sudharsan Vijayaraghavan"
+      ],
+      "authors_text": "Sudharsan Vijayaraghavan",
+      "abstract": "This paper presents an observability mechanism for LLM internals that simultaneously captures forward activations and Vector-Jacobian Products (VJPs) of target output logits. It provides lightweight, hook based implementation designed to extract runtime tensors and target gradients safely across layers. A down-sampled subset of these captured tensors are rendered into text based visual maps and Graphics Interchange Format(GIF) animations. This framework provides an illustrative and intuitive interface for analyzing the internal states and semantic interpretations of deep models, enabling architecture debugging, training diagnostics, and dynamic routing.",
+      "url": "http://arxiv.org/abs/2612.11729v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.11729v1",
+      "tldr": "LED-ML is a lightweight hook-based observability toolkit that captures and visualizes LLM layer-wise forward activations and target-logit VJPs as text/GIF maps for intuitive causal debugging, training diagnostics, and internal-state analysis.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Independent Researcher"
+      ],
+      "affiliations_text": "Independent Researcher",
+      "score": 3.8321766946556535,
+      "score_text": "3.8"
+    },
+    {
+      "id": "2612.11735v1",
+      "rank": 7,
+      "section": "quick",
+      "paper_id": "2026/12/10/261211735v1-newer-is-not-always-better-the-joint-role-of-adamw-moment-histories",
+      "source": "arxiv",
+      "title": "Newer Is Not Always Better: The Joint Role of AdamW Moment Histories",
+      "authors": [
+        "Mingyu Gao",
+        "Changhong Cai",
+        "Yijun Liu",
+        "Qingfu Zhu",
+        "Wanxiang Che"
+      ],
+      "authors_text": "Mingyu Gao, Changhong Cai, Yijun Liu, Qingfu Zhu, Wanxiang Che",
+      "abstract": "Controlled AdamW moment transplants reveal a recurring asymmetry across model families and scales from 34M to 7B parameters: pairing a newer first moment with an older second moment can be far more disruptive than restoring an older, coherently paired state. We explain this pattern through history coverage: when the second moment covers the gradients represented in the first, a weighted Cauchy-Schwarz bound controls their ratio. The bound predicts how $q=β_1^2/β_2$ changes sensitivity within the covered region, supported by two controlled parameter paths and an external-model test. Equal-radius interventions in a 70M output head show that mismatch-induced directions produce much larger validation-loss responses than covered and random directions, revealing an effect that update magnitude alone cannot explain. Extended continuations reveal trajectory displacement that outlasts inherited moment differences. This leads to a coherent-moment envelope and a practical recovery policy: retain the second moment and reconstruct the first. At four native OLMo recovery states, this policy reduces checkpoint payload by one third while maintaining near-FULL late validation quality. An envelope-based reconstruction from the first moment greatly improves on zeroing the second, yet retaining its actual history gives better recovery at the same payload. The one-third saving also composes with BF16 checkpoint storage while preserving near-FULL late quality.",
+      "url": "http://arxiv.org/abs/2612.11735v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.11735v1",
+      "tldr": "This paper shows that AdamW moment histories must remain coherent—mismatching a newer first moment with an older second can be far more disruptive than restoring an older paired state—and proposes retaining the second moment while reconstructing the first, which cuts checkpoint payload by one-third while preserving near-full validation quality across model scales from 34M to 7B parameters.",
+      "detailed_reading": null,
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 3.691806840048177,
+      "score_text": "3.7"
+    },
+    {
+      "id": "2612.11737v1",
+      "rank": 8,
+      "section": "quick",
+      "paper_id": "2026/12/10/261211737v1-geometric-deformation-does-not-imply-task-relevant-information-degradation-in-neural-representations",
+      "source": "arxiv",
+      "title": "Geometric Deformation Does Not Imply Task-Relevant Information Degradation in Neural Representations",
+      "authors": [
+        "Kazuo Ishii",
+        "Bishnu Prasad Gautam",
+        "Javaid Saher"
+      ],
+      "authors_text": "Kazuo Ishii, Bishnu Prasad Gautam, Javaid Saher",
+      "abstract": "Geometric change in a neural representation is often treated as evidence that information has been altered or lost, although these are distinct properties of representation dynamics. We formalize this distinction by separating geometric deformation, $Δ_t$, from task-relevant information degradation, $δ_t$, along a recursive trajectory of observable representations. We operationalize geometric deformation using adjacent-layer centered kernel alignment (CKA), task-relevant accessibility using layer-wise linear probes, and representational dimensionality using entropy-based effective rank. In a proof-of-concept study of BERT-base on SST-2 over five random training subsamples, mean linear-probe accuracy rises from $0.733\\pm0.004$ at layer 1 to $0.831\\pm0.016$ at layer 11 before decreasing to $0.816\\pm0.006$ at layer 12, while effective rank continues to increase from 235.0 to 437.8. Adjacent-layer geometric deformation follows a different trajectory and does not systematically coincide with probe degradation. These results provide empirical evidence that geometric reorganization, effective dimensionality, and task-relevant linear accessibility can follow distinct trajectories. Representation change should therefore not be interpreted as information degradation without an explicit task-relevant preservation measure.",
+      "url": "http://arxiv.org/abs/2612.11737v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.11737v1",
+      "tldr": "In a BERT-base/SST-2 proof-of-concept study, geometric deformation, effective dimensionality, and task-relevant linear accessibility follow distinct layer-wise trajectories, showing that representational geometry changes should not be interpreted as task-relevant information degradation without an explicit task-preservation measure.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Kanazawa Gakuin University",
+        "Suwa University of Science"
+      ],
+      "affiliations_text": "Kanazawa Gakuin University, Suwa University of Science",
+      "score": 3.560479139022762,
+      "score_text": "3.6"
+    },
+    {
+      "id": "2612.11762v1",
+      "rank": 9,
+      "section": "quick",
+      "paper_id": "2026/12/10/261211762v1-accelerating-streaming-data-for-ai-with-an-intelligent-memory-fabric",
+      "source": "arxiv",
+      "title": "Accelerating Streaming Data for AI with an Intelligent Memory Fabric",
+      "authors": [
+        "John Clunan",
+        "Jim Torelli",
+        "Luca Scomparin",
+        "Benjamin Mencer",
+        "Larry Reback",
+        "Ryan Coffee"
+      ],
+      "authors_text": "John Clunan, Jim Torelli, Luca Scomparin, Benjamin Mencer, Larry Reback, Ryan Coffee",
+      "abstract": "Modern streaming AI systems used for live operation are often constrained at the data ingestion layer even before arriving at the inference layer where the computational research community has devoted substantially more attention to model-serving optimizations. We aim to address the data movement and write-path bottlenecks that determine whether the time-relevant data reaches the inference acceleration stage with sufficient throughput and determinism to be used in real-time decision support situations. We present performance results from benchmark tests of an Intelligent Memory Fabric that sustains up to 2 orders of magnitude higher image ingestion rate than the conventional baseline, achieving over 200,000 frames per second. This fabric is based on a post-quantum cryptographic (PQC) zero-trust architecture that consumes as low as 3 micro-second write latency. This alleviates the data movement bottlenecks that have constrained enterprise inference deployments and can also extend the service life of existing memory infrastructure. Collectively, these capabilities provide a foundational infrastructure for high rate data ingestion for streaming AI at enterprise scale.",
+      "url": "http://arxiv.org/abs/2612.11762v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.11762v1",
+      "tldr": "The paper presents a post-quantum, zero-trust Intelligent Memory Fabric that achieves over 200,000 frames per second and as low as 3 µs write latency—up to two orders of magnitude faster image ingestion than conventional baselines—to overcome data-movement and write-path bottlenecks for enterprise-scale streaming AI.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Leland Stanford Jr. University",
+        "Ultrata, LLC",
+        "SLAC National Accelerator Laboratory"
+      ],
+      "affiliations_text": "Leland Stanford Jr. University, Ultrata, LLC, SLAC National Accelerator Laboratory",
+      "score": 3.467764215028195,
+      "score_text": "3.5"
+    },
+    {
+      "id": "2612.11730v1",
+      "rank": 10,
+      "section": "quick",
+      "paper_id": "2026/12/10/261211730v1-atmosphere-aware-place-discovery-semantic-urban-mapping-with-multimodal-vibe-enrichment",
+      "source": "arxiv",
+      "title": "Atmosphere-Aware Place Discovery: Semantic Urban Mapping with Multimodal Vibe Enrichment",
+      "authors": [
+        "Mikhail Aizinov",
+        "Wanyun Ling",
+        "Evgenii Kniazev",
+        "Chenxi Liu",
+        "Ziyue Li"
+      ],
+      "authors_text": "Mikhail Aizinov, Wanyun Ling, Evgenii Kniazev, Chenxi Liu, Ziyue Li",
+      "abstract": "Current geographic information systems rely on rigid, categorical metadata, failing to capture the atmospheric nuances that drive urban exploration. People navigate cities not by administrative labels, but by the alignment between ephemeral intent, a specific vibe or mood, and the experiential quality of a place. To bridge this semantic gap, we present VibeMap, an urban mapping system that centers retrieval on human intent. VibeMap fuses user-generated reviews, place photographs, and geographic context into a unified vector framework. It constructs atmosphere-oriented place representations via two-level Leiden community detection, enriches these with visual attributes from a vision-language model, and optimizes neighbourhood-level coherence through contrastive spatial learning. Users explore high-dimensional embeddings via an interactive Discovery Plane with automatically derived semantic axes. Evaluated on a 320-case adversarial benchmark over a 1,333-POI London corpus, VibeMap improves neighbourhood coherence from 0.621 to 0.758 and outperforms all baselines, including BM25 with hit rate at 10 of 10.6 percent versus 8.8 percent, and state-of-the-art dense retrievers, multilingual-e5-large and BGE-M3. Visual enrichment yields selective gains for visually distinctive categories, with Forest improving by 21 percentage points in hit rate at 10, while text-assigned vibe labels remain more robust for text-rich categories, including Historical, Active, and Relax.",
+      "url": "http://arxiv.org/abs/2612.11730v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.11730v1",
+      "tldr": "**TLDR:** VibeMap is an atmosphere-aware urban mapping system that fuses reviews, place photographs, and geographic context into multimodal, vibe-enriched place representations and an interactive discovery plane to enable intent-driven POI retrieval that better captures the experiential “vibe” of urban places than categorical or text-only baselines.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Technical University of Munich",
+        "Chinese Academy of Sciences",
+        "University of Lille"
+      ],
+      "affiliations_text": "Technical University of Munich, Chinese Academy of Sciences, University of Lille",
+      "score": 3.309638608409135,
+      "score_text": "3.3"
+    },
+    {
+      "id": "2612.11739v1",
+      "rank": 11,
+      "section": "quick",
+      "paper_id": "2026/12/10/261211739v1-causal-discovery-under-endogenous-contextspredictable-ancestor-errors-and-reweighting-limits",
+      "source": "arxiv",
+      "title": "Causal Discovery under Endogenous Contexts:Predictable Ancestor Errors and Reweighting Limits",
+      "authors": [
+        "Yangming Lee"
+      ],
+      "authors_text": "Yangming Lee",
+      "abstract": "Multi-context causal discovery methods typically assume that the context variable indexing regimes is exogenous to the observed system. In selective breeding, clinical care, and closed-loop control, this assumption routinely fails because regimes are chosen in response to system variables. We show that relaxing context exogeneity breaks standard structure learning in three distinct forms: conditioning on a selected subpopulation (F1), inheriting selection-induced linkage disequilibrium across generations (F2), and treating state-dependent actions as exogenous inputs in time series (F3). Rather than degrading the graph uniformly, these errors concentrate at predictable locations---the ancestors of the variable driving context selection---either as spurious adjacencies in single-regime analyses, between-regime dependencies when data are pooled, or false intervention targets in unknown-target methods such as UT-IGSP. We extend ignorable-selection conditions from quantitative genetics to causal structure learning and establish a sharp boundary for inverse-probability weighting (IPW): under probit selection, the weights have finite variance if and only if the selection noise exceeds the selected trait's standard deviation (s > 1, or s = 1 with selection proportion p > 1/2). Where reweighting is impossible or has infinite variance, a Pearson--Aitken candidate-pool correction, which extrapolates the selected covariance from the selection variable recorded for all candidates, removes the bias under linear Gaussian dependence, including under hard truncation. We introduce paired diagnostics that localize the errors and evaluate all of this on synthetic benchmarks and on a reproducible semi-synthetic benchmark seeded with real autotetraploid alfalfa genotypes; on the public alfalfa selection panel itself, selection-induced linkage disequilibrium cannot be separated from drift.",
+      "url": "http://arxiv.org/abs/2612.11739v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.11739v1",
+      "tldr": "When context variables are endogenous—chosen in response to system variables—multi-context causal discovery errors concentrate predictably in the ancestors of the selection-driving variable; the paper derives a sharp finite-variance boundary for inverse-probability reweighting and proposes a Pearson–Aitken candidate-pool correction plus diagnostics for cases where reweighting fails.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Rochester Institute of Technology"
+      ],
+      "affiliations_text": "Rochester Institute of Technology",
+      "score": 3.180129752758191,
+      "score_text": "3.2"
+    },
+    {
+      "id": "2612.11731v1",
+      "rank": 12,
+      "section": "quick",
+      "paper_id": "2026/12/10/261211731v1-physics-informed-unit-normalized-selective-embedding-with-harmonic-loss-for-fault-identification-using-vibration-and-acoustic-signals",
+      "source": "arxiv",
+      "title": "Physics-informed unit-normalized selective embedding with harmonic loss for fault identification using vibration and acoustic signals",
+      "authors": [
+        "Mert Sehri"
+      ],
+      "authors_text": "Mert Sehri",
+      "abstract": "Induction motors generate vibration and acoustic signals from mechanical imbalance, electromagnetic forces, and structural transmission through the machine housing. Interpreting harmonic fault signatures from these responses becomes difficult when different types of sensors are used due to bandwidth and signal scaling limitations. This work investigates how physics-informed signal representation can improve fault diagnosis using industrial sensors and cell phone sensors. A unit-consistent normalization approach is introduced to allow comparison between vibration acceleration and acoustic pressure signals by converting both signals into equivalent vibration velocity representations. Based on this formulation, a structured signal processing framework named Unit-Normalized Selective Embedding with Harmonic Loss (UNSE-HL) is proposed, combining unit normalization, selective embedding, and a physics-informed harmonic loss function to improve the representation of modulation patterns during diagnosis. Experiments are conducted using the induction motor datasets collected under multiple operating conditions with structurally mounted sensors and cell phones. Envelope spectral analysis shows that rotor harmonics are observable across cell phone sensors after normalization; this observability does not by itself establish classification reliability, which is evaluated separately. Time-frequency representations combined with the proposed embedding strategy improve diagnosis accuracy and classification stability relative to conventional signal representation approaches on the datasets and devices evaluated in this study. These findings highlight the importance of signal transmission physics in condition monitoring and indicate that, for the specific smartphone sensors and operating conditions tested, appropriate preprocessing improves the usability of low-bandwidth sensors for fault diagnosis.",
+      "url": "http://arxiv.org/abs/2612.11731v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.11731v1",
+      "tldr": "The paper proposes UNSE-HL, a physics-informed framework that unit-normalizes vibration and acoustic signals into equivalent vibration velocity and uses selective embedding with harmonic loss to improve induction motor fault diagnosis and classification stability, including with low-bandwidth smartphone sensors.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of Ottawa"
+      ],
+      "affiliations_text": "University of Ottawa",
+      "score": 3.1220365388195024,
+      "score_text": "3.1"
+    },
+    {
+      "id": "2612.11754v1",
+      "rank": 13,
+      "section": "quick",
+      "paper_id": "2026/12/10/261211754v1-overlap-aware-soft-infonce-for-fine-grained-emotion-classification",
+      "source": "arxiv",
+      "title": "Overlap-Aware Soft-InfoNCE for Fine-Grained Emotion Classification",
+      "authors": [
+        "Jing Meng",
+        "Xinyu Hu"
+      ],
+      "authors_text": "Jing Meng, Xinyu Hu",
+      "abstract": "Fine-grained emotion classification (FEC), the task of distinguishing subtle distinctions among emotion categories, poses a challenging problem. Previous studies have introduced various supervised contrastive learning (SCL) methods, which can be classified into three main approaches: reweighting, cluster-guided pairs, and hard-pair set mining to optimise ambiguous boundaries. In this paper, we propose Overlap-Aware Soft-Information Noise-Contrastive Estimation, a contrastive loss that incorporates the annotation distribution to softly weight positive pairs and leverages the overlap of the raw label-set Jaccard to suppress false-negative signals in the contrastive denominator. SCL treats samples with ambiguous annotations in the GoEmotions dataset as hard negatives, while such pairs introduce potential false-negative signals and impair representation quality. Our approach mitigates this issue by utilising the dataset's raw annotation statistics as auxiliary supervisory signals, and therefore complementing extra column information to the native dataset. Finally, we evaluate our method on GoEmotions, achieving state-of-the-art (SOTA) performance.",
+      "url": "http://arxiv.org/abs/2612.11754v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.11754v1",
+      "tldr": "The paper proposes Overlap-Aware Soft-InfoNCE (OASI), a supervised contrastive loss for fine-grained emotion classification that uses raw multi-annotator label distributions to softly weight positive pairs and label-set Jaccard overlap to suppress false-negative signals, achieving state-of-the-art performance on GoEmotions.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of Southampton",
+        "McGill University"
+      ],
+      "affiliations_text": "University of Southampton, McGill University",
+      "score": 2.887008002938783,
+      "score_text": "2.9"
+    },
+    {
+      "id": "2612.11748v1",
+      "rank": 14,
+      "section": "quick",
+      "paper_id": "2026/12/10/261211748v1-a-comparative-analysis-of-few-shot-learning-models-for-text-based-diagnosis-of-crop-pests-and-diseases-in-ghana",
+      "source": "arxiv",
+      "title": "A Comparative Analysis of Few-Shot Learning Models for Text-Based Diagnosis of Crop Pests and Diseases in Ghana",
+      "authors": [
+        "Nana Benyin E. N Essel-Biney",
+        "Isaac K. Y Aboah"
+      ],
+      "authors_text": "Nana Benyin E. N Essel-Biney, Isaac K. Y Aboah",
+      "abstract": "The scarcity of agricultural extension officers and labelled data in Ghana necessitates innovative solutions for crop disease management. This paper presents the design, implementation, and evaluation of a text-based AI advisory system for diagnosing crop pests and diseases in maize, tomato, and cassava, three staple crops central to Ghanaian food security. The system is grounded in Few-Shot Learning (FSL) using the SetFit framework, which fine-tunes a pre-trained Sentence Transformer through contrastive Siamese network training, enabling generalisation from as few as eight labelled examples per class. A structured dataset of 17,045 plant clinic consultation records was curated from 17,087 raw records and used to construct a 66-class few-shot classification task. Three model paradigms were benchmarked: TF-IDF with Logistic Regression (baseline), SetFit with allMiniLM-L12-v2, and DistilBERT fine-tuned end-to end. Under strict few-shot conditions (8 samples per class), TF-IDF achieved the highest raw accuracy (65.78%) while SetFit (46.28%) demonstrated substantially superior semantic embedding quality (cosine separation Δ=0.519; Pearson \\r{ho}=0.707) and more reliable confidence calibration (ECE=0.303 vs 0.613). DistilBERT failed entirely in the few-shot regime (2.08% accuracy), confirming that full fine-tuning is inappropriate for lowresource settings. We explicitly report this finding, as a substantive empirical contribution and analyse its causes, including the constrained, template-derived vocabulary of the plant clinic records. SetFit was selected and deployed due to its semantic reasoning capabilities and superior confidence calibration, demonstrating the viability of transformer-based FSL for data-scarce agricultural AI in developing regions.",
+      "url": "http://arxiv.org/abs/2612.11748v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.11748v1",
+      "tldr": "This paper benchmarks TF-IDF, SetFit, and DistilBERT for few-shot text-based diagnosis of crop pests and diseases in Ghana using plant clinic records, finding that although TF-IDF achieves higher raw accuracy, SetFit provides stronger semantic representations and confidence calibration and is therefore deployed as a viable data-scarce agricultural advisory system.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of Ghana",
+        "Young African Research Academy (YARA)"
+      ],
+      "affiliations_text": "University of Ghana, Young African Research Academy (YARA)",
+      "score": 2.7533685729661688,
+      "score_text": "2.8"
+    },
+    {
+      "id": "2612.11751v1",
+      "rank": 15,
+      "section": "quick",
+      "paper_id": "2026/12/10/261211751v1-let-the-reranker-read-the-judgment-long-query-focused-evidence-and-a-query-adaptive-mixture-of-experts-for-legal-retrieval",
+      "source": "arxiv",
+      "title": "Let the Reranker Read the Judgment: Long Query-Focused Evidence and a Query-Adaptive Mixture of Experts for Legal Retrieval",
+      "authors": [
+        "Surya Saka"
+      ],
+      "authors_text": "Surya Saka",
+      "abstract": "Legal retrieval systems rerank the candidates of a dense retriever with a cross-encoder, but they usually show the reranker only the opening of each document or a single matching passage. Legal documents are long, and the text that decides relevance, such as the court's reasoning on the point at issue or a clause deep inside a licence, often lies far from the opening. Current rerankers read up to 32K tokens per query-document pair, so the evidence they see can be selected instead of truncated. We propose long query-focused evidence: for every candidate, an excerpt of up to 16,000 characters that keeps the document's opening, the passages most similar to the query in their original order, and the operative part of judgments. With an off-the-shelf reranker and no training, it raises macro nDCG@10 on 21 legal retrieval datasets in four languages from 79.40 to 81.30 and on judgments of the European Court of Human Rights from 55.8 to 70.9. The gain carries over to a second reranker, and of the three parts of the excerpt the query-matched passages matter most. A query-adaptive fuser, a two-expert mixture of experts gated by query-performance signals and trained across datasets, raises the 21-dataset average to 81.60. Evaluated leave-one-dataset-out, the system scores 89.26 nDCG@10 on the ten original datasets of the Massive Legal Embedding Benchmark (MLEB) and 87.18 on all twelve, against 86.38 and 81.86 for the best published single embedding models. Frozen and run once on three new datasets, its linear and mixture-of-experts variants improve over reranking with short evidence (the opening and the best passage) by 2.42 and 2.57 points (Holm-corrected p=0.0002). The median query takes 0.30-0.49 s.",
+      "url": "http://arxiv.org/abs/2612.11751v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.11751v1",
+      "tldr": "The paper shows that legal retrieval reranking can be substantially improved by giving cross-encoder rerankers long, query-focused excerpts of documents—combining the opening, query-matched passages, and operative judgment text—and then adaptively fusing first-stage and reranker scores with a query-performance-gated mixture of experts, yielding consistent gains across 21 multilingual legal datasets and MLEB benchmarks without training the reranker itself.",
+      "detailed_reading": null,
+      "affiliations": [
+        "JudicialMind"
+      ],
+      "affiliations_text": "JudicialMind",
+      "score": 2.674793612170696,
+      "score_text": "2.7"
+    }
+  ]
+}
