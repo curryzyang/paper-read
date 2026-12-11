@@ -1,0 +1,788 @@
+{
+  "label": "2026-12-11",
+  "date": "2026-12-11",
+  "generated_at": "2026-12-11T04:58:34",
+  "count": 25,
+  "papers": [
+    {
+      "id": "2612.13734v1",
+      "rank": 1,
+      "section": "deep",
+      "paper_id": "2026/12/11/261213734v1-adaptive-zone-barrier-lyapunov-for-usv-motion-constraint-with-uncertain-control-gain",
+      "source": "arxiv",
+      "title": "Adaptive Zone Barrier Lyapunov for USV Motion Constraint with Uncertain Control Gain",
+      "authors": [
+        "Xiaoling Liang",
+        "Xuanlin Chen",
+        "Dan Bao",
+        "Shuzhi Sam Ge"
+      ],
+      "authors_text": "Xiaoling Liang, Xuanlin Chen, Dan Bao, Shuzhi Sam Ge",
+      "abstract": "Uncertainty in vessel control direction poses significant challenges in maritime operations, particularly in dynamic positioning, towing, and offshore wind farm maintenance. Traditional control methods struggle to handle uncertainties in system states for maritime operations, unmodeled dynamics, and multi-body interactions. This study introduces an adaptive zone barrier Lyapunov control approach to address these challenges by ensuring vessel stability within a predefined operational zone while allowing adaptive parameter adjustments to compensate for uncertainties. The zone barrier Lyapunov function (zBLF) is employed to enforce safe operational constraints, preventing excessive deviations, while an adaptive control law dynamically estimates and adjusts system parameters. The proposed approach is validated through simulations of unmanned surface vehicle station-keeping and trajectory tracking. Results demonstrate that adaptive zone barrier Lyapunov control maintains vessel stability and maneuverability even when control direction is uncertain, outperforming conventional Lyapunov-based methods in handling constraint and robust effects. This study highlights the effectiveness of integrating zone barrier Lyapunov control with adaptive mechanisms for vessel motion control, offering a robust framework for enhancing maritime safety and operational efficiency in offshore environments.",
+      "url": "http://arxiv.org/abs/2612.13734v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.13734v1",
+      "tldr": "This paper proposes an adaptive zone barrier Lyapunov control method that keeps unmanned surface vehicles within a predefined safe operational zone while online-compensating uncertain control gain/direction, with simulations showing improved stability, robustness, and constraint handling for station-keeping and trajectory tracking.",
+      "detailed_reading": {
+        "motivation": "USV在动力定位、拖曳和海上风电运维等任务中常出现控制方向不确定，来源包括传感器航向测量误差、风浪流扰动以及多体水动力耦合。传统Lyapunov控制通常假设确定性模型或全局稳定平衡点，难以同时处理状态约束、未建模动态和输入增益不确定性，因此需要一种能在预设安全作业区内保持稳定并自适应补偿不确定性的控制框架。",
+        "method": "论文将3自由度USV运动模型改写为严格反馈形式，把未知水动力项建模为线性参数化形式，并将控制增益不确定性刻画为具有已知下界的未知输入有效性。控制设计采用分区障碍Lyapunov函数，将跟踪误差空间划分为软约束区和约束处理区，结合反步法设计虚拟控制与自适应律在线估计系统参数和输入增益相关不确定性，并引入门控策略在软区内实现能量感知的间歇控制、在接近边界时强化约束保持。文中通过Lyapunov分析给出闭环信号有界性和约束集不变性定理，并用USV站位保持与轨迹跟踪仿真验证。",
+        "result": "仿真结果表明，自适应分区障碍Lyapunov控制即使在控制方向或输入增益不确定时仍能维持USV稳定性和操纵性，在约束满足与鲁棒性方面优于传统Lyapunov方法。与始终开启的BLF基线相比，所提分区门控策略显著降低了执行器占空比和能量消耗，同时保持可容许集合内的约束满足。",
+        "conclusion": "将分区障碍Lyapunov控制与自适应机制结合，可为存在未知控制方向和运动约束的USV提供闭式、无需在线优化的鲁棒控制方案，有助于提升动力定位、拖曳和海上风电运维等场景的安全性与作业效率。",
+        "key_details": "关键实现细节包括：控制增益满足未知但具有已知正下界的假设，参考轨迹及其导数有界；未知非线性项需可线性参数化，参数范数有界且回归量可测；zBLF采用对数障碍项，障碍边界由k_b=k_c-A0构造，软区阈值c需满足0<c<k_b；自适应律在线估计参数误差并补偿输入有效性变化；方法保留闭式实现、避免在线优化。局限性在于增益下界估计过保守会降低收敛和抗扰性能，估计过于乐观则可能破坏不变性和约束保证，且全文预览主要给出仿真验证而非完整实测指标。"
+      },
+      "affiliations": [
+        "Nanjing Tech University",
+        "Zhejiang University",
+        "National University of Singapore"
+      ],
+      "affiliations_text": "Nanjing Tech University, Zhejiang University, National University of Singapore",
+      "score": 5.16216148055666,
+      "score_text": "5.2"
+    },
+    {
+      "id": "2612.13865v2",
+      "rank": 2,
+      "section": "deep",
+      "paper_id": "2026/12/11/261213865v2-harp-hindsight-reflection-autonomously-improves-robot-policies",
+      "source": "arxiv",
+      "title": "HARP: Hindsight Reflection Autonomously Improves Robot Policies",
+      "authors": [
+        "Catherine Glossop",
+        "Celine Tan",
+        "Surya Krishnapillai",
+        "Kyle Stachowicz",
+        "Sergey Levine"
+      ],
+      "authors_text": "Catherine Glossop, Celine Tan, Surya Krishnapillai, Kyle Stachowicz, Sergey Levine",
+      "abstract": "Real-world robot policies must operate in unseen settings and perform tasks beyond the support of their training data. While scaling up pretraining has enabled broadly capable robot policies, learning autonomously from experience allows policies to continually improve as they encounter new scenarios. A central challenge to achieving this is incorporating prior knowledge into the learning process, allowing robots to interpret their mistakes and determine how to improve their behavior with the benefit of hindsight. To address this, we introduce HARP, a general framework for autonomous improvement of language-conditioned robot policies through hindsight reflection. HARP uses the prior knowledge and semantic reasoning capabilities of a vision-language model to reflect on robot experience, determining which decisions led to successful outcomes, caused failures, or introduced risks even when no failure occurred. This feedback is converted into subtask-level corrections, aligned with an overall task strategy. These corrections supervise ongoing updates to a high-level policy, improving its ability to guide the language-conditioned low-level policy through subsequent interactions. To incorporate prior-knowledge guidance at inference time, we apply best-of-N using a VLM-based foresight critic, which we term FLUTE, that judges the policy's outputs and selects the most promising candidate. We instantiate HARP and FLUTE for autonomous driving. Combined, they yield an 8.5% improvement over the base policy in driving performance on a challenging subset of the Bench2Drive benchmark and a 17.5% improvement on a subset of the Fail2Drive benchmark. For code, checkpoints, and more examples, please visit our website: harp-flute.github.io",
+      "url": "http://arxiv.org/abs/2612.13865v2",
+      "pdf_url": "https://arxiv.org/pdf/2612.13865v2",
+      "tldr": "HARP is a framework that uses a vision-language model’s hindsight reflection to convert robot experience into subtask-level corrections for autonomously improving language-conditioned policies, complemented by a VLM-based foresight critic (FLUTE) at inference and demonstrated on autonomous driving.",
+      "detailed_reading": {
+        "motivation": "真实环境中的机器人策略需要在未见场景和超出训练数据分布的任务上持续工作，仅靠扩大预训练难以保证部署后的持续改进。核心难点在于如何把先验知识引入经验学习，使机器人能够借助事后视角理解错误并决定如何改进行为。HARP 旨在实现语言条件机器人策略的自主改进，让策略在交互中不断从成功、失败和潜在风险中学习。",
+        "method": "HARP 以视觉语言模型作为先验知识和语义推理模块，对机器人交互经验进行事后反思，判断哪些决策导致成功、失败或在未发生失败时引入风险。反思结果被转化为与整体任务策略对齐的子任务级纠正信号，并用于监督高层策略的持续更新，使其更好引导语言条件低层策略执行后续交互。推理阶段引入基于 VLM 的前瞻评论器 FLUTE，通过 best-of-N 候选评估选择最有希望的策略输出；作者将 HARP 与 FLUTE 实例化到自动驾驶任务中。",
+        "result": "在 Bench2Drive 的困难子集上，HARP 与 FLUTE 组合相比基础策略取得 8.5% 的驾驶性能提升；在 Fail2Drive 的子集上取得 17.5% 的提升。结果表明，利用 VLM 事后反思生成子任务级监督并更新高层策略，再结合推理时 best-of-N 前瞻筛选，能够有效改善语言条件机器人策略在挑战性场景中的表现。",
+        "conclusion": "HARP 提供了一种通过事后反思实现语言条件机器人策略自主改进的通用框架，将 VLM 的先验语义推理转化为可监督的高层策略更新信号，并在推理时利用 FLUTE 进行候选筛选。自动驾驶基准上的增益说明该思路可提升基础策略在困难与失败相关场景下的性能。该方法为机器人策略从自身经验中持续学习提供了可复现的框架，但其更广泛任务上的泛化性和部署成本仍需进一步验证。",
+        "key_details": "方法关键点包括：以 VLM 对交互轨迹进行事后语义反思，区分成功决策、失败决策和潜在风险决策；将反思反馈转成子任务级纠正，并与整体任务策略对齐；用这些纠正监督高层策略更新，低层策略保持语言条件执行；推理时用 FLUTE 对多个候选输出做前瞻评判并执行 best-of-N 选择。实现上依赖 VLM 先验与语义推理质量，best-of-N 会增加推理计算开销，且实验主要在 Bench2Drive 和 Fail2Drive 的特定子集上验证，跨任务泛化与 VLM 误判风险是潜在局限。"
+      },
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 4.740697343561674,
+      "score_text": "4.7"
+    },
+    {
+      "id": "2612.13812v1",
+      "rank": 3,
+      "section": "deep",
+      "paper_id": "2026/12/11/261213812v1-c-warp-confidence-aware-world-action-reward-prediction-for-long-range-visual-servoing-on-nonholonomic-robots",
+      "source": "arxiv",
+      "title": "C-WARP: Confidence-Aware World-Action-Reward Prediction for Long-Range Visual Servoing on Nonholonomic Robots",
+      "authors": [
+        "Sumin Hu",
+        "Yukang Cao",
+        "Rahul Moorthy Mahesh",
+        "Volkan Isler"
+      ],
+      "authors_text": "Sumin Hu, Yukang Cao, Rahul Moorthy Mahesh, Volkan Isler",
+      "abstract": "Imagine a mobile robot equipped with a camera is given a single image and must drive to the pose implicitly specified by the image. As the robot moves, the scene in the image can go out of sight, and non-holonomic motion constraints make this problem hard for classical visual servoing methods. We present C-WARP (Confidence-Aware World-Action-Reward Prediction), a long-range visual servoing method that decides when to pursue an estimated goal pose, when to seek better visual evidence, and when to stop. C-WARP localizes the goal image in a visual SLAM map, so the estimate survives visibility loss and improves as views accumulate. Early estimates can be wrong, however, and neither match count nor pose covariance tells the robot which ones to trust. We therefore learn a model that predicts the probability that an estimate lies within a given distance of the goal. The robot pursues an estimate when it is confident of the goal pose. When no estimate qualifies, the robot uses monocular depth from the goal image as a world model to predict the information-gain reward of each candidate action, and takes the most informative one. In contrast to existing methods which focus solely on the target-pose covariance, C-WARP actively seeks out poses which simultaneously improve feature quality and reduce goal-pose uncertainty. Across 1,200 start-goal pairs in two Gaussian Splatting scenes, C-WARP succeeds 15.0 percentage points (pp) (84.3% vs. 69.3%) and 16.7 pp (77.7% vs. 61.0%) more often than our baseline method. We also deploy C-WARP on a 1/5-scale car-like robot with all computation onboard and demonstrate its practical applicability.",
+      "url": "http://arxiv.org/abs/2612.13812v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.13812v1",
+      "tldr": "C-WARP is a long-range visual servoing method for nonholonomic robots that localizes a goal image in a SLAM map, learns a distance-adaptive confidence model to decide when to pursue the estimated goal pose, and otherwise uses monocular-depth-based information-gain prediction to actively seek views that improve goal-pose certainty.",
+      "detailed_reading": {
+        "motivation": "面向非完整约束的轮式机器人长距离视觉伺服，机器人仅凭一张目标图像需驶向隐含位姿；运动约束会导致目标特征离开视野，经典方法要么为保持视野而走长路径，要么在丢失视野后无法判断目标位姿估计是否可信。本文要解决的核心问题是机器人何时应追逐估计目标位姿、何时应主动寻找更好视觉证据、以及何时应停止。",
+        "method": "C-WARP在行驶中构建视觉SLAM地图，并将目标图像视为待重定位图像：每个新关键帧用RoMa与目标图稠密匹配，经ORB角点和地图点建立2D-3D对应并累积到集合中，再用PnP-RANSAC估计目标位姿及协方差，使估计在目标不可见时仍保留并随视角增加而改进。随后用小型MLP根据PnP内点数、内点空间分布和协方差半径预测目标位置误差落在十个距离区间内的概率；当P(error≤α)>0.7且α取机器人到估计的距离时进入追逐，到达后用α=0.5 m、β=0.7做停止校验，不通过则剔除该估计。若无估计可追逐，则进入主动目标定位：以目标图像的单目深度作为世界模型，用MPC对候选可行驶轨迹评分，预测各动作带来的信息增益/目标位姿协方差下降，并选择同时改善特征质量和降低不确定性的动作，同时利用负证据降低相应视野内假设的概率。整体由状态机在停止、追逐、覆盖新视角和主动定位之间切换。",
+        "result": "在两个Gaussian Splatting场景的1200组起止位姿对上，C-WARP成功率分别达到84.3%和77.7%，比基线SLING的69.3%和61.0%高15.0和16.7个百分点。其距离自适应置信分类器在未见过的Cathedral场景上比PnP协方差判断准确率高8.7个百分点；主动目标定位在Courtyard和Cathedral上分别带来10.0和5.2个百分点的成功率提升。目标位姿估计可改善到约5 cm和0.2度，且方法已在计算全机载的1/5比例车形机器人上部署验证。",
+        "conclusion": "C-WARP表明，长距离视觉伺服的关键不只是提高单帧匹配质量，而是学习目标位姿估计的距离相关置信度，并据此在追逐、探索和停止之间做自适应决策。通过将目标图像重定位到SLAM地图并主动规划降低目标位姿不确定性的视角，机器人可以在不始终保持目标可见的情况下走更短路径并提高成功率。该方法在仿真大规模评测和真实小车平台上均展示了实用性。",
+        "key_details": "实现上不依赖预建地图，目标图像不加入SLAM地图，2D-3D对应存储地图点以跟随地图修正；RoMa匹配阈值τ=0.3，目标角点取8像素内最近ORB角点，地图点重投影容差3像素，PnP-RANSAC输出位姿与协方差。置信模型为两层16单元隐藏层的小MLP，误差分箱边界为0.25、0.5、1、2、3、5、10、15、20 m，追逐阈值0.7，停止阈值0.5 m与0.7，并剔除未通过停止校验的估计。主动定位用目标图单目深度作为世界模型预测信息增益，MPC按单一目标切换探索与追逐而无需手工调权；局限包括单目深度预测误差、主要在Gaussian Splatting场景和1/5比例机器人上验证，以及依赖SLAM关键帧与匹配质量。"
+      },
+      "affiliations": [
+        "The University of Texas at Austin"
+      ],
+      "affiliations_text": "The University of Texas at Austin",
+      "score": 4.621263765535469,
+      "score_text": "4.6"
+    },
+    {
+      "id": "2612.13815v1",
+      "rank": 4,
+      "section": "deep",
+      "paper_id": "2026/12/11/261213815v1-ranking-is-not-deciding-anytime-regret-guarantees-for-robot-policy-deployment",
+      "source": "arxiv",
+      "title": "Ranking Is Not Deciding: Anytime Regret Guarantees for Robot Policy Deployment",
+      "authors": [
+        "Hamed Khosravi",
+        "Ville Kuosmanen",
+        "Felix Widmaier",
+        "Xiaoming Huo"
+      ],
+      "authors_text": "Hamed Khosravi, Ville Kuosmanen, Felix Widmaier, Xiaoming Huo",
+      "abstract": "A robotics team may have several trained policies for the same task but needs to choose one to deploy. Each policy controls the robot's actions, and choosing a poor one can lead to repeated failures. To compare them, the team can run each policy on a real robot, but these trials require robot and operator time. With limited trials, one policy may appear best even when another performs better. This raises a practical question: is there enough evidence to deploy the current choice, or should we spend more time testing? Simulation-based evaluation offers inexpensive policy estimates, but real-robot deployment still requires accounting for performance uncertainty. Sequential methods guide testing and stopping, but their estimates of the risk of a poor choice can be loose or unavailable before stopping. We seek to determine when there is enough evidence to confidently deploy a policy close to the best with minimal robot time. We introduce DRIVE (Deployment Regret Inference via Experiments), which gives a high-confidence bound on how much worse the chosen policy could perform than the best after every trial. The bound remains valid even if testing stops early. DRIVE can asymptotically minimize testing cost for a chosen performance gap. It also allows teams to start with a less strict performance requirement and tighten it as testing continues, with theoretical guarantees for both. Across all 12 ArmnetBench tasks, DRIVE selects the highest-ranked policy, yet the recorded trials certify a 10-percentage-point deployment guarantee on only one. DRIVE reduces testing time in replays of recorded trials and in simulated vision-language-action evaluations. In live SO-101 and TriFinger experiments, DRIVE adaptively selects robot trials and requires the fewest trials to certify deployment.",
+      "url": "http://arxiv.org/abs/2612.13815v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.13815v1",
+      "tldr": "DRIVE provides anytime high-confidence regret bounds after every robot trial, enabling teams to adaptively test and stop only when a deployed policy is certifiably near-best while minimizing robot time.",
+      "detailed_reading": {
+        "motivation": "机器人团队常在同一任务上训练多个策略却只能部署一个，真实机器人试验耗费机器人与操作员时间；少量试验下经验排名第一的策略未必可靠，而现有序列评估方法在停止前的错误选择风险界往往较松或不可用。论文因此要在最少机器人时间下判断何时已有足够证据，能以高置信度部署一个与最优策略性能差距不超过给定容差的策略。",
+        "method": "DRIVE将每个策略的成败或[0,1]得分视为伯努利或均值观测，按策略对维护与累计KL散度相容的候选取值对，并以Jeffreys混合惩罚构造每对在任意时刻均成立的高概率置信集，从而得到plausible world set。每轮试验后，它同时考察经验领先策略和基于独立置信区间的minimax候选，用候选对中对手相对优势的上确界计算所选策略的最坏遗憾上界，并向上取整保证数值安全；若上界不大于epsilon则停止并认证部署，否则按不确定性和单次试验成本选择下一策略，通过解采样分配优化确定目标样本数，并支持固定容差与逐步收紧容差的steering模式。",
+        "result": "在ArmnetBench全部12个任务上，DRIVE虽都选中经验排名最高策略，但记录试验仅能在1个任务上认证10个百分点部署保证，说明排名并不等于可部署决策。回放记录试验和模拟视觉-语言-动作评估中，DRIVE缩短了测试时间；在SO-101与TriFinger实机实验中，它自适应选择试验并需要最少试验次数完成认证，且实机评估累计超过90机器人小时。",
+        "conclusion": "DRIVE把机器人策略选择表述为带随时有效遗憾证书的序贯决策问题，使团队可在每次试验后获得当前部署选择的最坏遗憾界，并可在证据不足时继续测试、证据充分时提前停止。其理论保证覆盖随时有效性、给定性能差距下的渐近测试成本最优性以及容差逐步收紧；实验支持其在真实机器人部署认证中减少试验成本。",
+        "key_details": "关键实现包括：结果可为二值成功/失败或[0,1]得分，遗憾按成功率或平均得分差定义；每对策略用Bernoulli KL散度加Jeffreys混合惩罚阈值，阈值按delta/(K-1)分配以保证任意时刻联合有效性，并显式向上取整避免数值误差侵蚀证书。算法有n_init热启动，超参含epsilon、delta、steering步长h与上限bar epsilon，停止条件为rho_t不大于epsilon；它维护K个策略的两两相容集，计算与优化随K和候选对数量增长，且保证依赖有限策略菜单、可重复probe与平稳或可处理环境等假设。局限是证书保守性会导致部分任务无法认证目标差距，实验也显示12个ArmnetBench任务中仅1个能认证10个百分点保证。"
+      },
+      "affiliations": [
+        "Max Planck Institute for Intelligent Systems",
+        "Georgia Institute of Technology",
+        "Armnet"
+      ],
+      "affiliations_text": "Max Planck Institute for Intelligent Systems, Georgia Institute of Technology, Armnet",
+      "score": 4.588378117679437,
+      "score_text": "4.6"
+    },
+    {
+      "id": "2612.13857v1",
+      "rank": 5,
+      "section": "deep",
+      "paper_id": "2026/12/11/261213857v1-egoexowm-agent-environment-factorization-for-world-models",
+      "source": "arxiv",
+      "title": "EgoExoWM: Agent-Environment Factorization for World Models",
+      "authors": [
+        "Raktim Gautam Goswami",
+        "Prashanth Krishnamurthy",
+        "Mike Rabbat",
+        "Farshad Khorrami",
+        "Yann LeCun"
+      ],
+      "authors_text": "Raktim Gautam Goswami, Prashanth Krishnamurthy, Mike Rabbat, Farshad Khorrami, Yann LeCun",
+      "abstract": "World models learn system dynamics from observation, typically by training large networks to predict future states from the current state and actions. Most natural systems, however, split into an agent (ego) and the environment (exo) it acts on, such as a robot arm manipulating objects on a table. The full system may be high-dimensional and noisy, but the agent itself is low-dimensional and well defined, and its motion follows well-known deterministic equations. As such, learning the agent's dynamics from data spends capacity on a solved problem. We, therefore, propose EgoExoWM, a world model in which the agent predicts its own future states with a minimal analytical ego model, and these predictions condition a learned model that captures the agent-environment interaction. We show that this reduces the complexity of the dynamics the overall model must learn, so it needs significantly fewer parameters. In fact, on the OGBench Cube and Scene robotic tasks, EgoExoWM outperforms established baselines by 13 percentage points with roughly a third of their predictor parameters. Beyond saving compute, its ego model lets EgoExoWM adapt to changes in the agent, such as controller gains and frequencies, with minimal performance drop. Project Page: https://raktimgg.github.io/egoexowm-website/",
+      "url": "http://arxiv.org/abs/2612.13857v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.13857v1",
+      "tldr": "EgoExoWM improves world models by using a minimal analytical ego model to predict the agent’s own future states and conditioning a learned agent-environment interaction model on these predictions, reducing learnable complexity and achieving better robotic control with far fewer parameters and robustness to agent changes.",
+      "detailed_reading": {
+        "motivation": "自然系统通常可分解为低维、定义明确且运动方程已知的智能体（ego）与高维、含噪声且接触复杂的环境（exo），但现有世界模型把二者放在同一网络中联合学习，浪费容量去重新发现已解决的智能体动力学并需从数据推断其约束。将已知的智能体动力学与未知的智能体—环境交互分离，可降低整体模型需要学习的动力学复杂度。",
+        "method": "EgoExoWM以可测的智能体内部状态r_k和图像I_k为输入，先用解析ego模型把动作序列逐步积分，得到忽略接触的意图状态，并转换为关键点条件；视觉编码器将图像编码为e_k，交互预测器以s_k=e_k⊕r_k和意图关键点为输入，用残差因果Transformer预测K步后的环境与智能体状态。训练使用无奖励、无目标的play数据，采用预测损失与正则化损失，测试时以该世界模型作为MPC的转移模型，根据当前观测和目标图像搜索动作序列。",
+        "result": "在OGBench Cube和Scene机器人任务上，EgoExoWM比已建立的基线平均成功率高13个百分点，而预测器参数量约为其三分之一；其解析ego模型还使模型在控制器增益和控制频率变化时仅出现很小性能下降，并在仿真、真实机器人及BEV导航评估中展示了有效性。",
+        "conclusion": "EgoExoWM通过智能体—环境因子分解，把已解决的智能体动力学移出学习器，只学习真正未知的交互，从而显著降低学习复杂度并提升参数效率；结果表明结构化先验能让世界模型以更少参数取得更高控制成功率，并对智能体侧变化保持鲁棒。",
+        "key_details": "关键实现是ego模型按每个控制步内的n个δt子步积分，机器人采用PD控制与刚体动力学、导航采用运动学自行车模型，而学习预测器仍在K步跨度上输出；条件不用原始意图状态而用前向运动学关键点、腕部旋转和夹爪开度等并做训练集标准化，实验显示优于直接状态条件。视觉侧可选从零训练的CLS-token模型或冻结DINOv2的patch-token模型，多相机拼接patch并加视图嵌入，交互预测器为残差因果Transformer，训练含预测与SIGReg类正则化以防表征坍缩。局限是依赖智能体内部状态可测及动力学/标定已知，接触与环境交互仍靠数据学习，解析ego模型的误差可能传播，超参涉及K、n、δt及控制器增益Kp、Kv等。"
+      },
+      "affiliations": [
+        "Advanced Machine Intelligence Labs",
+        "New York University"
+      ],
+      "affiliations_text": "Advanced Machine Intelligence Labs, New York University",
+      "score": 4.566854309418129,
+      "score_text": "4.6"
+    },
+    {
+      "id": "2612.13810v1",
+      "rank": 6,
+      "section": "deep",
+      "paper_id": "2026/12/11/261213810v1-hy-embodied-apexio-10-always-on-perceptual-embodied-x-agent-for-interactive-operations",
+      "source": "arxiv",
+      "title": "Hy-Embodied-Apexio-1.0: Always-On Perceptual Embodied X-agent for Interactive Operations",
+      "authors": [
+        "Weijie Zhou",
+        "Yuyang Zhang",
+        "Zibo Zhang",
+        "Chengwei Zhu",
+        "Yufei Huang",
+        "Zeyu Huang",
+        "Yuchun Guo",
+        "Haitao Lin",
+        "Minghui Wang",
+        "Yubo Dong",
+        "Kaixuan Wang",
+        "Xingyu Zhou",
+        "Mingming Yu",
+        "Lingzhu Xiang",
+        "Ling Chen",
+        "Yajuan Zhu",
+        "Yueyu Long",
+        "Yuchen Si",
+        "Zisheng Lu",
+        "He Zhang",
+        "Zhengyou Zhang"
+      ],
+      "authors_text": "Weijie Zhou, Yuyang Zhang, Zibo Zhang, Chengwei Zhu, Yufei Huang, Zeyu Huang, Yuchun Guo, Haitao Lin, Minghui Wang, Yubo Dong, Kaixuan Wang, Xingyu Zhou, Mingming Yu, Lingzhu Xiang, Ling Chen, Yajuan Zhu, Yueyu Long, Yuchen Si, Zisheng Lu, He Zhang, Zhengyou Zhang",
+      "abstract": "Autonomous robots operating continuously in open environments must organize behavior around extrinsic and intrinsic goals, deciding when to act, wait, or re-plan. This requires an uninterrupted perception-action loop balancing cognitive capability, responsiveness, and compute cost, avoiding per-step deliberation and fixed schedules that waste idle calls or miss critical events. We present Hy-Embodied-Apexio-1.0, a stratified embodied architecture decoupling an on-demand cognition tier from an always-on perception-action (PerAction) core via top-down delegation and bottom-up escalation. Cognition-Sys2 handles deliberative planning for complex tasks and escalated events, while Cognition-Sys1 grounds routine requests and subgoals in the current scene as goal tokens cached outside the control loop. PerAction unifies three experts in a latent Mixture-of-Transformers (MoT) backbone: a goal-blind Perception Expert, a goal-conditioned Action Expert for control and progress estimation, and an action-conditioned, goal-isolated Prediction Expert forecasting physical consequences during execution and standby. Prediction discrepancies or subgoal completion wake cognition on demand to reassess and re-plan. We pre-train this model family on up to 30.6k effective hours of cross-embodiment robot and human data. In continuous real-world operation, it matches periodic polling at 95% success while cutting Cognition-Sys2's input-token rate by 74%, and detects every scene event with only 5% empty-scene standby wake-ups. Out-of-loop goal caching keeps action latency at 7.8-28.1 ms across scales, faster than all compared VLAs and WAMs. On RoboTwin 2.0, with Cognition-Sys2 guidance, our flagship model reaches 79.4% average success (71.3% Clean-to-Random) at low latency, leading all compared baselines; in real-robot manipulation, it surpasses $π_{0.5}$ by 16.6 percentage points (83.3% vs. 66.7%).",
+      "url": "http://arxiv.org/abs/2612.13810v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.13810v1",
+      "tldr": "Hy-Embodied-Apexio-1.0 is a stratified embodied architecture that decouples on-demand deliberative cognition from an always-on perception-action core—using latent Mixture-of-Transformers experts and out-of-loop goal caching—to enable continuous, low-latency robot operation with high task success and reduced computation.",
+      "detailed_reading": {
+        "motivation": "开放环境中的机器人需要围绕外部与内部目标持续组织行为，自主决定何时行动、等待或重规划，而每步都进行深思或采用固定调度会浪费空闲调用并漏掉关键事件。为此需要一种不中断的感知—动作闭环，在认知能力、响应速度和计算成本之间取得平衡。",
+        "method": "提出分层具身架构，将按需认知层与常开感知—动作核心 PerAction 解耦，通过自顶向下委派和自底向上升级协同。Cognition-Sys2 负责复杂任务与升级事件的审慎规划，Cognition-Sys1 将常规请求和子目标在当前场景中接地为 goal tokens，并缓存在控制环外。PerAction 在潜在 Mixture-of-Transformers 主干中统一三个专家：目标盲的 Perception Expert、目标条件的 Action Expert 用于控制与进度估计、动作条件且目标隔离的 Prediction Expert 在执行和待机时预测物理后果；当预测偏差或子目标完成时按需唤醒认知层重评估与重规划。模型家族在最多 30.6k 有效小时的跨具身机器人与人类数据上预训练。",
+        "result": "在连续真实世界运行中，该方法以 95% 成功率匹配周期轮询，同时将 Cognition-Sys2 的输入 token 率降低 74%，并以仅 5% 的空场景待机唤醒检测到全部场景事件。环外 goal 缓存使不同规模模型的动作延迟保持在 7.8–28.1 ms，快于所有对比的 VLA 与 WAM。RoboTwin 2.0 上，在 Cognition-Sys2 引导下旗舰模型达到 79.4% 平均成功率（Clean-to-Random 71.3%）且低延迟领先所有基线；真实机器人操作以 83.3% 对 66.7% 超过 π0.5 16.6 个百分点。",
+        "conclusion": "该工作表明，将常开感知—动作核心与按需认知层分层解耦，并以预测偏差和子目标完成驱动升级，可在保持高成功率与低事件漏检的同时显著降低认知调用和 token 成本。环外目标缓存带来的毫秒级动作延迟和跨基准领先结果，说明该架构适合持续交互式具身操作。",
+        "key_details": "关键实现点包括：用 30.6k 有效小时跨具身机器人与人类数据预训练；将 goal tokens 缓存在控制环外以压低延迟，实测 7.8–28.1 ms；以 Prediction Expert 的动作条件、目标隔离预测作为待机监测与升级触发器，实现 5% 空场景唤醒率和 74% 输入 token 率削减。方法依赖预测偏差校准与子目标完成判定，抽象未披露损失函数、具体超参和失败模式，跨场景覆盖与预测可靠性仍是主要约束。"
+      },
+      "affiliations": [
+        "Tencent Robotics X",
+        "Futian Laboratory",
+        "Tencent Hy Team"
+      ],
+      "affiliations_text": "Tencent Robotics X, Futian Laboratory, Tencent Hy Team",
+      "score": 4.522685644418637,
+      "score_text": "4.5"
+    },
+    {
+      "id": "2612.13848v1",
+      "rank": 7,
+      "section": "deep",
+      "paper_id": "2026/12/11/261213848v1-agentic-progress-estimation-for-robotic-tasks",
+      "source": "arxiv",
+      "title": "Agentic Progress Estimation for Robotic Tasks",
+      "authors": [
+        "Minha Lee",
+        "Jonghoon Lee",
+        "Byungwoo Jeon",
+        "Seong Hyeon Park",
+        "Jinwoo Shin"
+      ],
+      "authors_text": "Minha Lee, Jonghoon Lee, Byungwoo Jeon, Seong Hyeon Park, Jinwoo Shin",
+      "abstract": "Robot foundation models have achieved remarkable progress in robotic manipulation, yet they often do not verify whether their actions produce the intended effects. Agentic harnesses address this by monitoring execution with an external progress estimator and intervening upon failure. However, existing estimators infer progress from the overall appearance of the scene, which makes them unreliable when an action fails, and reduce it to a single scalar that cannot help the harness diagnose when, why, and where to resume. To address these limitations, we propose Agentic Progress Estimation (APE), a novel framework that estimates progress more accurately and extends it to a structured progress state capturing failure timing (When), type (Why), and re-entry point (Where). Our key insight is that accurate progress estimation requires verifying the physical effects of robot motion from multiple specialized perspectives, and deviations from the expected effects provide the diagnosis. Specifically, we introduce three agents, built on off-the-shelf vision-language models (VLMs), that track gripper motion, object states, and physical contact. APE then coordinates these agents and fuses their evidence, grounding both progress and diagnosis rather than merely predicting them from fragmentary observations. In our experiments on RoboCasa365, APE demonstrates significant improvements in failure diagnosis and recovery, such as up to 28.5 points in diagnosis F1 over the strongest baseline and a relative improvement of 70% in the success rate of a recent robot foundation model without any training. Furthermore, we show that APE can even curate a policy's own rollouts for training by weighting each segment with its progress gain, boosting the success rate by 37% in simulation and 60% on a real robot.",
+      "url": "http://arxiv.org/abs/2612.13848v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.13848v1",
+      "tldr": "**TLDR:** The paper proposes **Agentic Progress Estimation (APE)**, a training-free multi-agent VLM framework that verifies robot motion effects from gripper-, object-, and contact-centric perspectives to produce a structured progress state—including failure timing, type, and re-entry point—thereby improving failure diagnosis, recovery, and robot foundation model success rates.",
+      "detailed_reading": {
+        "motivation": "机器人基础模型虽在操作任务上进展显著，但通常不验证动作是否产生预期效果；现有执行监控依赖外部进度估计器，而这类估计器多从场景整体外观推断进度，动作失败后仍可能误判进度上升，且只输出单一标量，无法告诉执行框架何时、为何失败以及从哪里恢复。",
+        "method": "APE是无需训练的多智能体框架，输入任务指令、固定外视角视频与腕部相机视频，不访问机器人动作、本体感觉或仿真状态；执行前将任务分解为N个子任务，为每个子任务定义带进度值的期望物体状态序列并选择跟踪视角。执行中三个现成VLM智能体分别工作：Gripper-Centric Tracking根据初始、前一和当前帧及腕部帧跟踪夹爪运动、估计当前子任务与子任务内连续进度；Object-Centric Tracking比较初始与当前帧，按从目标态到初始态自上而下检查期望物体状态并检测掉落等异常；Ego-Centric Verification仅在需要接合证据时用腕部前后帧验证夹爪是否物理接触目标。融合时OCT给出可行进度区间并验证完成，Ego证据细化区间，GCT的连续估计被裁剪到细化区间内，并通过非对称时序滞回抑制瞬时回退；当证据与预期效果矛盾时输出包含各子任务进度、失败时间、失败类型和重入点的结构化进度状态。",
+        "result": "在RoboCasa365上以GR00T N1.5为主要评估对象，APE在When、Why、Where三类失败诊断上均取得最高F1，相对最强基线最高提升28.5点；其诊断触发恢复技能库后，使GR00T N1.5成功率相对提升70%，且无需额外训练。进一步用APE按进度增益为策略自身rollout加权以筛选训练数据，使仿真成功率提升37%、真实机器人成功率提升60%。",
+        "conclusion": "APE把进度估计从单一标量扩展为融合多视角物理效果证据的结构化进度状态，使进度、失败诊断和恢复决策共享同一证据基础。结果表明，基于现成VLM的多智能体协调可在不训练的情况下同时改善失败诊断、执行恢复和离线强化学习的数据筛选。",
+        "key_details": "关键实现包括OCT按终态到初态自上而下检查期望状态、对回退采用需连续h次估计的非对称时序滞回、将OCT区间上界设为90以保留单独完成验证、仅在需要时调用腕部接合验证，以及用GCT估计裁剪到OCT与Ego细化后的区间。局限性在于依赖VLM推理因而有延迟与成本，性能受任务分解、视角选择和期望状态定义影响，且仅使用视觉证据而不利用动作与本体感觉。"
+      },
+      "affiliations": [
+        "Ajou University",
+        "KAIST",
+        "RLWRLD"
+      ],
+      "affiliations_text": "Ajou University, KAIST, RLWRLD",
+      "score": 4.509658773097255,
+      "score_text": "4.5"
+    },
+    {
+      "id": "2612.13867v1",
+      "rank": 8,
+      "section": "deep",
+      "paper_id": "2026/12/11/261213867v1-proprioceptive-generalist-humanoid-skateboarding-trick-lines-distilled-from-reference-free-specialist-rl-trick-policies",
+      "source": "arxiv",
+      "title": "Proprioceptive Generalist Humanoid Skateboarding Trick Lines Distilled from Reference-Free Specialist RL Trick Policies",
+      "authors": [
+        "William Thibault",
+        "William Melek",
+        "Katja Mombaur"
+      ],
+      "authors_text": "William Thibault, William Melek, Katja Mombaur",
+      "abstract": "Whole-body loco-manipulation for humanoid robots is becoming more complex with the advancement of the technical skills that can be produced. Performing skateboard tricks is one case where the robot must manipulate a skateboard, which is articulated and unactuated, with the feet through a series of unilateral contacts while maintaining balance. However, complex trick like those performed by human skateboarders on humanoid robots remains an active area of study, particularly for continuous, chained trick sequences. This work develops a pipeline for performing airborne and ground-based skateboard trick sequences, otherwise known as trick lines. The pipeline consists of a reference-free approach to teaching specialist reinforcement learning (RL) policies for ollies, kickflips, pop shove-its and manuals using a state machine and contact stage rewards approach, followed by a Teacher-Student distillation stage with behaviour cloning and DAgger to distill the tricks into a proprioceptive generalist policy that facilitates riding the trick lines. The proposed causal transformer generalist is compared with a history-multilayer perceptron (history-MLP) for a variety of history windows as well as a sequenced specialist reference. Using detailed modelling and high-fidelity MuJoCo simulations, both the tricks and trick lines are demonstrated on the Unitree G1 robot.",
+      "url": "http://arxiv.org/abs/2612.13867v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.13867v1",
+      "tldr": "This paper presents a reference-free specialist reinforcement learning pipeline for humanoid skateboard tricks that is distilled via teacher-student behavior cloning and DAgger into a proprioceptive causal-transformer generalist policy capable of riding continuous skateboard trick lines in MuJoCo on the Unitree G1.",
+      "detailed_reading": {
+        "motivation": "人形机器人滑板技巧需要在无驱动、带铰接的滑板上通过一系列单侧间歇接触完成腾空与平衡控制，比常规全身 loco-manipulation 更复杂；现有工作多停留在简单滑行、上下板或单一技巧，机器人尺度参考动作和精确板态数据难以获得，连续技巧线路（trick lines）仍未被解决。",
+        "method": "提出五阶段流水线：先在MuJoCo Warp高保真仿真中用PPO为ollie、kickflip、pop shove-it和manual分别训练无参考的专家策略，奖励由状态机与接触阶段奖励构成；再将专家策略在各技巧落点数据集上微调以实现技巧间直接状态交接；随后用含板位姿、接触和阶段等特权信息的教师策略采集约7.4M样本，通过行为克隆和DAgger将349/356维教师输入蒸馏为147维机器人可测本体感知学生策略；学生采用32步历史的因果Transformer，输出29个关节目标并以50Hz PD控制执行，最终在完整trick line上迭代聚合数据训练。",
+        "result": "该流水线在Unitree G1仿真中成功产生ollie、kickflip、pop shove-it、manual及连续技巧线路，且学生策略不依赖板或仿真特权观测；在2至64步历史窗口对比中，因果Transformer优于history-MLP且参数量更少（约0.62M），说明序列建模更适合从本体感知历史中推断接触与板态并完成技巧衔接。",
+        "conclusion": "研究表明，无参考专家RL、落点微调、教师-学生蒸馏与DAgger相结合，可把人形机器人滑板技巧整合为单一本体感知通用策略并骑完整技巧线路；因果Transformer在该任务中是比history-MLP更有效的历史编码器，为复杂接触型loco-manipulation提供了一条可扩展管线。",
+        "key_details": "仿真物理步长0.625ms（1600Hz）、控制50Hz，G1为6自由度浮动基座加29个PD位置控制关节，滑板重2.08kg、6自由度浮动基座、转向架为带刚度的单自由度铰链、轮子自由转动；关键先验是手工设计的状态机/接触阶段奖励和落点微调数据，损失为关节目标的MSE行为克隆，DAgger的β按0.5→0.25→0退火；主要局限是仅在MuJoCo仿真验证，依赖高保真板模型与奖励设计，尚未展示真实机器人部署和对外部扰动的鲁棒性。"
+      },
+      "affiliations": [
+        "Karlsruhe Institute of Technology",
+        "University of Waterloo"
+      ],
+      "affiliations_text": "Karlsruhe Institute of Technology, University of Waterloo",
+      "score": 4.508649165340028,
+      "score_text": "4.5"
+    },
+    {
+      "id": "2612.13740v1",
+      "rank": 9,
+      "section": "deep",
+      "paper_id": "2026/12/11/261213740v1-uncertain-input-wiener-laguerre-models",
+      "source": "arxiv",
+      "title": "Uncertain-Input Wiener-Laguerre Models",
+      "authors": [
+        "Rahul Manavalan",
+        "Filip Tronarp"
+      ],
+      "authors_text": "Rahul Manavalan, Filip Tronarp",
+      "abstract": "We study predictive uncertainty quantification for nonlinear system identification with noisy inputs. A Gaussian- process posterior for the latent input is propagated through a Wiener-Laguerre model with a random-feature nonlinearity and Bayesian linear readout. The resulting feature moments provide closed-form predictive moments and a decomposition of uncertainty into coefficient, input, interaction, and residual terms. Numerical experiments on Wiener, Hammerstein, and parallel Wiener-Hammerstein systems show accurate estimation of both predictive mean and variance, including under structural model mismatch.",
+      "url": "http://arxiv.org/abs/2612.13740v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.13740v1",
+      "tldr": "The paper proposes an uncertain-input Wiener–Laguerre model that propagates a Gaussian-process posterior over noisy inputs through a random-feature nonlinearity with Bayesian linear readout to obtain closed-form predictive moments and an uncertainty decomposition, validated on Wiener, Hammerstein, and parallel Wiener–Hammerstein systems.",
+      "detailed_reading": {
+        "motivation": "在非线性系统辨识中，输入常由实验者设定而被视为无噪声，但动力总成控制、神经科学等场景中输入本身经测量且含噪。已有Wiener系统概率辨识多关注参数或过程扰动，或把含噪输入当作errors-in-variables问题处理，较少量化含噪外部输入如何传播为预测输出的不确定性。由于非线性映射会使潜输入后验经推演后变成非高斯且状态相关，仅用平滑后的单条输入轨迹会丢弃应传播的不确定性。",
+        "method": "论文建立不确定输入Wiener-Laguerre模型，对含噪输入和输出测量分别建模，并用高斯过程得到潜输入后验u|ũ~N(m_u,C_u)。从该后验抽取M条完整输入轨迹，逐条通过Laguerre状态递推z_{k+1}=A_λz_k+B_λu_k，再构造由常数项、状态和随机特征tanh非线性组成的特征ψ_k，并计算特征的样本均值与协方差Γ_k。随后采用贝叶斯线性读出y_k=ψ_k^T w+ε_k，先验w~N(0,τ^2I)、变分后验q(w)=N(μ,S)，由全方差公式给出预测均值和由系数、输入、交互、残差四项组成的预测方差。训练时以输出重建不确定性C_y与模型预测方差构成有效协方差，最小化高斯负对数似然加β倍KL(q||p)，并可选地用split-conformal在校准集上仅缩放预测区间。",
+        "result": "在合成Wiener系统上，提出方法的预测均值RMSE为0.1173，优于不确定输入线性基线的0.2593；方差RMSE为0.0138，显著优于基线的0.0794，平均方差0.0615接近oracle的0.0495。Hammerstein系统中提出方法均值RMSE为0.1586，优于基线的0.3450，方差RMSE为0.0153，接近校准后线性基线的0.0109但均值预测明显更好。并行Wiener-Hammerstein系统中提出方法均值RMSE为0.0962、方差RMSE为0.0125，均优于基线及校准基线，说明在中等结构失配下仍能给出较准确的状态相关预测方差。",
+        "conclusion": "结果表明，含噪输入的不确定性应通过非线性系统传播，而不是先坍缩为单条重建轨迹；所提方法在正确设定和中等结构失配下均能同时改善预测均值与方差估计。其方差精度来自概率模型本身而非仅靠conformal重标定，因为校准可修正整体尺度但不改变均值预测。未来需在更广泛非线性系统和实测数据上验证，并分析优化收敛性、超参数敏感性及更高阶矩或滤波框架的必要性。",
+        "key_details": "实现上使用高斯过程输入后验、Laguerre基线性动态、随机特征tanh非线性及贝叶斯线性读出，预测方差显式分解为ψ̄^T Sψ̄、μ^TΓμ、tr(SΓ)和σ_model^2四项。训练损失为带有效协方差C_y+diag(v)的高斯负对数似然加闭式KL正则，KL项对维持有意义的系数不确定性很重要，去掉后预测方差会系统性偏小。关键假设包括w与传播特征不确定性独立，且只用传播特征分布的前两阶矩；随机特征数、Laguerre阶数、λ、KL权重和轨迹数M需选择，实验为合成数据且提供oracle矩用于评估，尚未系统开展超参数敏感性、非高斯后验或实测数据验证。"
+      },
+      "affiliations": [
+        "Lund University"
+      ],
+      "affiliations_text": "Lund University",
+      "score": 4.50140437840682,
+      "score_text": "4.5"
+    },
+    {
+      "id": "2612.13709v1",
+      "rank": 10,
+      "section": "deep",
+      "paper_id": "2026/12/11/261213709v1-path-space-distributionally-robust-assessment-of-agc-systems-under-stochastic-excitations",
+      "source": "arxiv",
+      "title": "Path-Space Distributionally Robust Assessment of AGC Systems under Stochastic Excitations",
+      "authors": [
+        "Yiwei Qiu",
+        "Yi Zhou",
+        "Tao Wu",
+        "Yi Lu",
+        "Shi Chen",
+        "Buxiang Zhou",
+        "Kaigui Xie"
+      ],
+      "authors_text": "Yiwei Qiu, Yi Zhou, Tao Wu, Yi Lu, Shi Chen, Buxiang Zhou, Kaigui Xie",
+      "abstract": "Quantifying uncertainty in automatic generation control (AGC) in renewable power systems typically treats a prescribed stochastic input model as exact. However, model misspecification may distort renewable bias, persistence, and spatiotemporal dependence, causing conventional uncertainty quantification (UQ) to underestimate adverse outcomes. This paper develops a path-space distributionally robust UQ (DR-UQ) framework for assessing AGC performance under stochastic-process model uncertainty. An ambiguity set based on Kullback-Leibler (KL) divergence is defined over the probability laws of complete renewable power trajectories. The framework determines the worst-case expected performance, its dispersion under the same least-favorable law, and the associated adverse renewable drift. An efficient deterministic solution method is developed for linear-quadratic systems, together with an equivalent-covariance approximation for state-dependent and nonlinear diffusions. Case studies on a single-area system and the IEEE 118-bus two-area system show close agreement with Monte Carlo benchmarks. The results demonstrate that the framework can uncover and quantify model risk hidden by closely matched input statistics, providing a tractable trajectory-level stress-testing tool beyond conventional UQ.",
+      "url": "http://arxiv.org/abs/2612.13709v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.13709v1",
+      "tldr": "The paper proposes a path-space distributionally robust uncertainty quantification framework that uses a KL-divergence ambiguity set over complete renewable power trajectories to stress-test AGC performance under stochastic-process model misspecification, providing tractable worst-case expected performance and dispersion measures validated on single-area and IEEE 118-bus systems.",
+      "detailed_reading": {
+        "motivation": "可再生能源高渗透下AGC性能受时间相关随机激励影响，评估不仅依赖边缘分布还依赖完整轨迹的时空依赖；传统UQ把给定随机输入模型视为精确，模型误设会扭曲可再生功率的偏置、持续性和依赖性，从而低估不利AGC结果，因此需要面向随机过程模型不确定性的路径级评估。",
+        "method": "以Itô SDE描述可再生注入并用闭环AGC方程构造联合状态SDE，在完整轨迹概率律上建立KL散度半径ρ的路径律模糊集；利用Girsanov定理将允许的概率律变化表示为因果漂移扰动并与KL能量关联，再通过KL对偶和Feynman-Kac公式把最坏期望性能、同最小有利律下方差及不利可再生漂移的优化转为确定性求解问题；对线性二次系统给出高效确定性解法，对状态依赖和非线性扩散采用等效协方差近似，并覆盖频率、联络线偏差、ACE、调节努力及CPS1/CPS2等路径泛函评估。",
+        "result": "在单区系统和IEEE 118节点两区系统上，所提框架与蒙特卡洛基准高度一致；多维高斯和非高斯过程测试表明其能准确评估模型误设导致的AGC性能退化，并能揭示输入统计量匹配良好时传统UQ难以发现的隐藏模型风险。",
+        "conclusion": "路径空间DR-UQ能够在随机过程模型不确定下量化AGC的最坏期望性能及其离散程度，识别不利可再生漂移，提供可处理的轨迹级压力测试工具，补充并超越将输入模型视为精确的传统UQ。",
+        "key_details": "输入为先验名义路径律P0及可再生SDE的漂移μ0和扩散σ、初始状态与AGC参数；性能由运行和终端函数ℓ、g定义，关键超参包括KL半径ρ及对偶变量η和s=1/η；线性二次情形用确定性矩阵/ODE求解，非线性扩散用等效协方差近似以控制复杂度并避免时间离散导致的高维随机向量；局限性在于KL半径选择影响保守性，等效协方差近似对强非线性或状态依赖扩散可能存在误差，且评估主要针对期望、方差和指定路径泛函而非所有风险度量。"
+      },
+      "affiliations": [
+        "State Grid Sichuan Electric Power Company",
+        "Sichuan University"
+      ],
+      "affiliations_text": "State Grid Sichuan Electric Power Company, Sichuan University",
+      "score": 4.307853649124712,
+      "score_text": "4.3"
+    },
+    {
+      "id": "2612.13761v1",
+      "rank": 1,
+      "section": "quick",
+      "paper_id": "2026/12/11/261213761v1-darwinian-training-history-dependent-soft-reweighting-for-learning-with-noisy-labels",
+      "source": "arxiv",
+      "title": "Darwinian Training: History-Dependent Soft Reweighting for Learning with Noisy Labels",
+      "authors": [
+        "Mahmoud Keshavarzi"
+      ],
+      "authors_text": "Mahmoud Keshavarzi",
+      "abstract": "Deep neural networks can memorise corrupted training labels, compromising generalisation. Existing methods address label noise through sample selection, robust objectives, multi-network training, or meta-learning with clean validation data. We introduce Darwinian Training, a single-network method that estimates each sample's fitness from its training history and continuously adapts that sample's contribution to the loss. All samples remain in training with strictly positive weights, and the method requires neither clean validation data nor an additional network. We compare Darwinian Training with six baselines including standard training, an approximately mean-matched random-weight control, Co-teaching, Generalized Cross Entropy (GCE), Meta-Weight-Net (MW-Net), and tilted empirical risk minimisation (TERM). We evaluate these methods on CIFAR-10, CIFAR-100, and Fashion-MNIST under 20-60% symmetric label noise, using a common backbone, five random seeds per setting, and paired statistical tests. Darwinian Training achieves the best mean rank among the six single-network methods and the highest final-epoch accuracy among all seven methods at every tested noise level on CIFAR-100. Averaged across the nine dataset-noise settings, its accuracy is 0.31 percentage points below that of the two-network Co-teaching method. Across 45 paired comparisons with single-network baselines, Darwinian Training is significantly better in 35 and significantly worse in one after false-discovery-rate correction. The resulting adaptive weights distinguish clean from corrupted examples, with the mean weight for clean examples being 1.5-10 times that for corrupted examples, whereas the corresponding ratio remains close to one for the random control. Component ablations suggest that historical cross-entropy loss is the strongest contributor to weight separation under the evaluated conditions.",
+      "url": "http://arxiv.org/abs/2612.13761v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.13761v1",
+      "tldr": "Darwinian Training is a single-network method for learning with noisy labels that estimates each sample’s fitness from its EMA-smoothed training history—cross-entropy loss, observed-label confidence, and loss instability—and uses it to softly reweight all samples with strictly positive weights, avoiding clean validation data and a second network while outperforming several baselines on CIFAR-10, CIFAR-100, and Fashion-MNIST under symmetric label noise.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of Cambridge"
+      ],
+      "affiliations_text": "University of Cambridge",
+      "score": 4.256588144597634,
+      "score_text": "4.3"
+    },
+    {
+      "id": "2612.13760v1",
+      "rank": 2,
+      "section": "quick",
+      "paper_id": "2026/12/11/261213760v1-shape-shift-aware-preference-alignment-for-probabilistic-time-series-forecasting",
+      "source": "arxiv",
+      "title": "SHAPE: Shift-Aware Preference Alignment for Probabilistic Time Series Forecasting",
+      "authors": [
+        "Xiaoyang Li",
+        "Wei Zhang",
+        "Guodong Long",
+        "Hua Wang",
+        "Quan Z. Sheng"
+      ],
+      "authors_text": "Xiaoyang Li, Wei Zhang, Guodong Long, Hua Wang, Quan Z. Sheng",
+      "abstract": "Probabilistic time series forecasting (PTSF) is critical for risk-sensitive applications, as it aims to provide accurate predictions with reliable uncertainty estimates. However, real-world PTSF often faces distribution shift, where future temporal dynamics deviate from historical observations, making it difficult for predictive distributions to remain both accurate and calibrated. Recent conditional diffusion models address distribution shift by adapting conditioning mechanisms, denoising priors, or terminal distributions. Yet their standard supervised denoising objectives primarily specify what the model should fit and provide limited guidance on which shifted predictive modes to discourage. To address this issue, we rethink distribution shift in PTSF from a preference alignment perspective and propose SHAPE, a novel SHift-Aware PrEference alignment framework. By learning preference signals between ground-truth future time series and distribution-shifted alternatives, the framework optimizes a reference-anchored preference objective derived from direct preference optimization. It further decomposes the preference signal into patch-wise objectives to provide fine-grained guidance for mitigating temporally localized shifts. SHAPE requires only a pretrained conditional diffusion forecaster and introduces no additional candidate generation or pair construction at test time. Our extensive experiments on nine real-world multivariate forecasting benchmarks show that SHAPE achieves the best CRPS (continuous ranked probability score) on seven datasets, with particularly consistent gains under high-shift regimes.",
+      "url": "http://arxiv.org/abs/2612.13760v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.13760v1",
+      "tldr": "SHAPE is a shift-aware preference-alignment framework that post-trains a pretrained conditional diffusion forecaster with patch-wise, reference-anchored preferences between ground-truth futures and distribution-shifted alternatives, improving probabilistic time series forecasting under distribution shift without extra test-time candidate generation.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Beijing Normal-Hong Kong Baptist University",
+        "Victoria University",
+        "University of Technology Sydney",
+        "Adelaide University"
+      ],
+      "affiliations_text": "Beijing Normal-Hong Kong Baptist University, Victoria University, University of Technology Sydney, Adelaide University",
+      "score": 4.014038670177006,
+      "score_text": "4.0"
+    },
+    {
+      "id": "2612.13773v1",
+      "rank": 3,
+      "section": "quick",
+      "paper_id": "2026/12/11/261213773v1-contact-centric-intelligence-for-physical-ai-action-dependent-perception-embodied-learning-and-predictive-robotic-manipulation",
+      "source": "arxiv",
+      "title": "Contact-Centric Intelligence for Physical AI: Action-Dependent Perception, Embodied Learning, and Predictive Robotic Manipulation",
+      "authors": [
+        "Mohsen Kaboli"
+      ],
+      "authors_text": "Mohsen Kaboli",
+      "abstract": "Robots must acquire physical information through contact and use it to regulate subsequent actions. Tactile measurements of geometry, loading, deformation and friction depend on the exploratory motion, transduction mechanism and robot embodiment. This narrative review examines that dependency across active and interactive perception, multimodal representation learning, grasping and dexterous manipulation, foundation models and action-conditioned world models. We formulate tactile inference as a partially observable interaction problem and organize the literature by measurable physical quantities, learning objectives and decision making capabilities. Particular attention is given to the limits of optical tactile interfaces, distributed sensing, and the distinction between semantic transfer and prediction of physical consequences. We identify evaluation requirements for comparing sensing and learning systems under controlled interventions, sensor shifts and real-time control constraints. The resulting framework treats touch as evidence generated through action, rather than as an independent input to a general-purpose model.",
+      "url": "http://arxiv.org/abs/2612.13773v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.13773v1",
+      "tldr": "This review proposes a contact-centric framework for physical AI in which tactile perception is treated as action-dependent, embodiment-constrained evidence generated through interaction—rather than an independent input—and links this view to embodied learning, predictive robotic manipulation, and task-aware evaluation.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Eindhoven University of Technology",
+        "BMW Group"
+      ],
+      "affiliations_text": "Eindhoven University of Technology, BMW Group",
+      "score": 3.9791578352441914,
+      "score_text": "4.0"
+    },
+    {
+      "id": "2612.13751v1",
+      "rank": 4,
+      "section": "quick",
+      "paper_id": "2026/12/11/261213751v1-consistency-preserving-selectivity-in-mamba-state-space-models",
+      "source": "arxiv",
+      "title": "Consistency-Preserving Selectivity in Mamba State Space Models",
+      "authors": [
+        "Haojie Liu",
+        "Zihan Lin"
+      ],
+      "authors_text": "Haojie Liu, Zihan Lin",
+      "abstract": "Selective state space models couple continuous-time dynamics with data-dependent discretization. We show that, for a one-gate two-endpoint selective recurrence, a uniform cubic local defect holds if and only if the endpoint weight remains within \\(O(Δ)\\) of the midpoint, implying a sharp \\(O(Δ)\\) consistency--selectivity barrier. We introduce Consistency-Preserving Selective Discretization and CPS-Mamba, whose shared gate attains this maximal selectivity scale while preserving global second-order convergence. The same scalar-gated family cannot achieve uniform local error \\(O(Δ^4)\\) over a sufficiently rich forcing class. Numerical tests recover the predicted convergence orders and the law \\(p(α)=\\min\\{2,1+α\\}\\). In controlled language-modeling experiments with approximately 78M parameters and 100M training tokens, CPS-Mamba remains at practical parity with Mamba-3 and outperforms the nonselective fixed-midpoint baseline in all three seeds.",
+      "url": "http://arxiv.org/abs/2612.13751v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.13751v1",
+      "tldr": "The paper proves an \\(O(\\Delta)\\) consistency–selectivity barrier for one-gate two-endpoint selective state-space recurrences and introduces CPS-Mamba, a consistency-preserving selective discretization that attains the maximal selectivity scale while preserving second-order convergence and matching Mamba-3 in language-modeling experiments.",
+      "detailed_reading": null,
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 3.8763539898460158,
+      "score_text": "3.9"
+    },
+    {
+      "id": "2612.13722v1",
+      "rank": 5,
+      "section": "quick",
+      "paper_id": "2026/12/11/261213722v1-distributed-unscented-kalman-filter-ukf-based-navigation-for-absolute-state-estimation-in-multi-spacecraft-formation",
+      "source": "arxiv",
+      "title": "Distributed Unscented Kalman Filter (UKF) based navigation for absolute state estimation in multi-spacecraft formation",
+      "authors": [
+        "Mattia Li Vigni",
+        "Simone Servadio"
+      ],
+      "authors_text": "Mattia Li Vigni, Simone Servadio",
+      "abstract": "This paper examines navigation techniques in a satellite constellation through Unscented Kalman Filter-based (UKF) state estimation. A master-slave configuration is used, in which master satellites determine their absolute states with absolute measurement, and slaves measure their relative states with respect to masters. The UKF exploits nonlinear two-body dynamics and handles measurement nonlinearities. Monte Carlo simulations with 1,000 samples demonstrate filter consistency and convergence, yielding accurate absolute-state estimates for both master and slave spacecraft",
+      "url": "http://arxiv.org/abs/2612.13722v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.13722v1",
+      "tldr": "This paper proposes a distributed Unscented Kalman Filter navigation architecture for a master–slave satellite constellation, where masters estimate their absolute states from absolute measurements and slaves use relative measurements to estimate their absolute states, with Monte Carlo simulations validating consistent, convergent, and accurate state estimation under nonlinear two-body dynamics.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Iowa State University",
+        "Politecnico di Torino"
+      ],
+      "affiliations_text": "Iowa State University, Politecnico di Torino",
+      "score": 3.8559390056802796,
+      "score_text": "3.9"
+    },
+    {
+      "id": "2612.13759v1",
+      "rank": 6,
+      "section": "quick",
+      "paper_id": "2026/12/11/261213759v1-next-generation-eta-prediction-uncertainty-aware-probabilistic-multi-task-modeling-for-on-demand-delivery",
+      "source": "arxiv",
+      "title": "Next-Generation ETA Prediction: Uncertainty-Aware Probabilistic Multi-Task Modeling for On-Demand Delivery",
+      "authors": [
+        "Chi Zhang",
+        "Pierre Counathe",
+        "Jaydeep Thik",
+        "Jason Kim",
+        "Ziqi Jiang",
+        "Jie Qin",
+        "Wesley Cheung",
+        "Wen Ge",
+        "Bailey Kobuke",
+        "Lewis Warne",
+        "Michael Polino",
+        "Jianzhe Luo",
+        "Pradeep Varma",
+        "Sifeng Lin",
+        "Gayatri Iyengar"
+      ],
+      "authors_text": "Chi Zhang, Pierre Counathe, Jaydeep Thik, Jason Kim, Ziqi Jiang, Jie Qin, Wesley Cheung, Wen Ge, Bailey Kobuke, Lewis Warne, Michael Polino, Jianzhe Luo, Pradeep Varma, Sifeng Lin, Gayatri Iyengar",
+      "abstract": "Accurate estimated time of arrival (ETA) prediction is central to on-demand delivery platforms, yet it must operate under rapid distribution shifts, heterogeneous geographies, merchant partners, and consumers, as well as long-tailed operational edge cases. At marketplace scale, ETAs represent a promise, where even small errors can compound into substantial impacts on consumer experience and operational efficiency.\n  We present DoorDash's next-generation ETA system, built on four contributions. First, a Feature-wise Linear Modulation (FiLM) based Base Model supporting point and probabilistic output heads. Second, a multi-task architecture that jointly produces consistent ETAs across surfaces and geographies. Third, we cast consumer-facing ETA window generation as a constrained optimization problem and decompose it into a two-layer architecture that separates accuracy-focused modeling from business-aware policy. Fourth, we pair probabilistic Base Models with an uncertainty-aware Decision Layer policy.\n  The system is deployed in production at DoorDash's global marketplace scale and validated through large-scale online A/B experiments. Against our historical tree-based baseline, the deployed Base Model iterations reduce prediction mean absolute error by 34.6%, improve on-time accuracy by 19.9%, and improve ETA consistency by 37.6%, accompanied by material annual improvements in Gross Order Value. Layering the uncertainty-aware Decision Layer policy on top raises the error reduction to 35.0% and the on-time-accuracy gain to 20.9% in shadow deployment; online A/B validation of that policy is the next step in its rollout.",
+      "url": "http://arxiv.org/abs/2612.13759v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.13759v1",
+      "tldr": "DoorDash’s next-generation ETA system combines a FiLM-based probabilistic multi-task base model with an uncertainty-aware decision layer that optimizes delivery-time windows, improving MAE by 34.6%, on-time accuracy by 19.9%, and ETA consistency by 37.6% over its tree-based baseline in large-scale production A/B tests.",
+      "detailed_reading": null,
+      "affiliations": [
+        "DoorDash"
+      ],
+      "affiliations_text": "DoorDash",
+      "score": 3.8133979124711614,
+      "score_text": "3.8"
+    },
+    {
+      "id": "2612.13758v1",
+      "rank": 7,
+      "section": "quick",
+      "paper_id": "2026/12/11/261213758v1-pika-a-physics-informed-koopman-autoencoder-for-glacier-mass-balance-forecasting",
+      "source": "arxiv",
+      "title": "PIKA: A Physics-Informed Koopman Autoencoder for Glacier Mass Balance Forecasting",
+      "authors": [
+        "Hardik Iyer",
+        "Hetansh Waghela",
+        "Akshat Bhalani",
+        "Ying-Jung Chen"
+      ],
+      "authors_text": "Hardik Iyer, Hetansh Waghela, Akshat Bhalani, Ying-Jung Chen",
+      "abstract": "Anthropogenic warming is driving sustained glacier mass loss worldwide, threatening seasonal meltwater supplies and contributing to sea-level rise. Yet multi-year glacier mass-balance forecasting remains difficult because in situ observations are sparse and geographically biased. We present PIKA, a compact Physics-Informed Koopman Autoencoder that predicts five years of annual glacier mass balance from historical observations, climate variables, and glacier attributes, without satellite imagery. Across a global benchmark of 121 glaciers, PIKA achieves performance comparable to a standard LSTM while using roughly one-ninth as many parameters. It also provides conformally calibrated prediction intervals and exposes a bounded latent memory with an interpretable timescale of about 3.5 years. Seed-paired ablations do not resolve an IID accuracy advantage for any individual component. Instead, we suggest that the model's compact, structured design provides stability and interpretability without requiring a large recurrent network, while sparse in situ observations remain the main limitation on multi-year forecasting. These findings show that lightweight models trained on standard observational and climate data can provide transparent forecasts with calibrated uncertainty, offering a practical foundation for long-term water and energy planning as observational records expand.",
+      "url": "http://arxiv.org/abs/2612.13758v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.13758v1",
+      "tldr": "PIKA is a compact physics-informed Koopman autoencoder that forecasts five years of annual glacier mass balance from historical observations, climate variables, and glacier attributes without satellite imagery, matching a much larger LSTM on a 121-glacier benchmark while offering calibrated uncertainty and interpretable climate-memory timescales.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Georgia Institute of Technology",
+        "SVKM's Dwarkadas J. Sanghvi College of Engineering"
+      ],
+      "affiliations_text": "Georgia Institute of Technology, SVKM's Dwarkadas J. Sanghvi College of Engineering",
+      "score": 3.7581174922474765,
+      "score_text": "3.8"
+    },
+    {
+      "id": "2612.13771v1",
+      "rank": 8,
+      "section": "quick",
+      "paper_id": "2026/12/11/261213771v1-async-attention",
+      "source": "arxiv",
+      "title": "Async Attention",
+      "authors": [
+        "Jonas Knupp",
+        "Sohir Maskey",
+        "Philipp Scholl",
+        "Kristian Kersting"
+      ],
+      "authors_text": "Jonas Knupp, Sohir Maskey, Philipp Scholl, Kristian Kersting",
+      "abstract": "Long-context LLM decoding is slow and memory-intensive since layers wait for attention to read a growing KV cache that fills scarce GPU memory. We introduce asynchronous attention (async attention), which delays the use of attention outputs to later steps, taking attention off the critical path. During decode, async attention can run in parallel with subsequent layers, be batched across adjacent tokens to share KV-cache reads, or run as sparse attention/retrieval on CPU over an offloaded KV cache / vector database, hiding its latency while keeping GPU memory usage constant. Prefill and sequence-parallel training are not sped up. We run controlled ablations at a scale of ~12B-parameter MoEs and ~3.5T training tokens. Average accuracy drops by 0.3 percentage points. In exchange, across context lengths of 128k-10M, async attention reduces the attention decode latency by 1.9-4.9x (dense on GPU), 3.3-7.5x (sparse on GPU), and at least 52-124x (sparse on CPU).",
+      "url": "http://arxiv.org/abs/2612.13771v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.13771v1",
+      "tldr": "Async Attention delays each attention output’s use to later tokens/layers, taking attention off the decode critical path so it can overlap with subsequent layers, batch KV-cache reads, or run as sparse CPU retrieval over offloaded KV caches—reducing long-context attention-decode latency by 1.9–124× while keeping GPU memory constant at the cost of a ~0.3 percentage-point average accuracy drop.",
+      "detailed_reading": null,
+      "affiliations": [
+        "TU Darmstadt",
+        "DFKI",
+        "Lab1141",
+        "Hessian.AI",
+        "Aleph Alpha Research"
+      ],
+      "affiliations_text": "TU Darmstadt, DFKI, Lab1141, Hessian.AI, Aleph Alpha Research",
+      "score": 3.673559053008723,
+      "score_text": "3.7"
+    },
+    {
+      "id": "2612.13788v1",
+      "rank": 9,
+      "section": "quick",
+      "paper_id": "2026/12/11/261213788v1-pket-a-transformer-with-photonic-kernel-self-attention-for-rotating-machinery-fault-diagnosis",
+      "source": "arxiv",
+      "title": "PKET: A Transformer with Photonic Kernel Self-Attention for Rotating Machinery Fault Diagnosis",
+      "authors": [
+        "Ren-Xin Zhao"
+      ],
+      "authors_text": "Ren-Xin Zhao",
+      "abstract": "Rotating-machinery fault diagnosis is challenged by interference and noise that mask weak fault signatures, speed-dependent changes that increase intra-class variability, and differing operating conditions between training and test data that can induce distribution shifts. To address this problem, a Photonic Kernel Self-Attention Mechanism (PKSAM) is proposed and incorporated into a Transformer encoder to construct a Photonic Kernel Enhanced Transformer (PKET). PKSAM uses a shared query/key projection and a trainable photonic feature map. The photonic kernel self-attention score is the photonic query-key inner product, with the return-event probability defining each scalar kernel value; the pairwise values form a kernel Gram matrix that is positive semidefinite under exact kernel probabilities. PKSAM row-normalizes the kernel Gram matrix to produce nonnegative attention weights and applies them to value vectors for aggregation. Five experiments on CWRU, JNU, MFPT, SEU, and UConn comprise a parameter-matched comparison, a held-out operating-condition evaluation, a noise-robustness evaluation under additive signal noise and photonic phase perturbation, different proportions of labeled training groups, and component ablations. In the parameter-matched comparison, PKET achieves the highest average macro-F1 of $0.9284\\pm0.0689$, whereas the quantum self-attention baseline obtains a higher average macro-F1 in the held-out operating-condition evaluation, $0.6433\\pm0.2728$ versus $0.6191\\pm0.3198$ for PKET. PKET also achieves the highest macro-F1 at signal-to-noise ratios of 20 dB and 10 dB and across proportions of labeled training groups from 10\\% to 100\\%. These results demonstrate that PKSAM provides a new research and practical approach for fault diagnosis of rotating machinery.",
+      "url": "http://arxiv.org/abs/2612.13788v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.13788v1",
+      "tldr": "The paper proposes PKET, a Transformer that replaces standard self-attention with a trainable photonic-kernel self-attention mechanism based on photonic query–key inner products, enabling robust rotating-machinery fault diagnosis under noise, speed variation, and distribution shift while achieving strong macro-F1 in parameter-matched, noise-robustness, and label-limited settings.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Xiangtan University"
+      ],
+      "affiliations_text": "Xiangtan University",
+      "score": 3.5635564742480548,
+      "score_text": "3.6"
+    },
+    {
+      "id": "2612.13763v1",
+      "rank": 10,
+      "section": "quick",
+      "paper_id": "2026/12/11/261213763v1-can-ai-agents-repair-patient-world-models",
+      "source": "arxiv",
+      "title": "Can AI Agents Repair Patient World Models?",
+      "authors": [
+        "Xinye Yang",
+        "Yuli Wang",
+        "Harrison Bai"
+      ],
+      "authors_text": "Xinye Yang, Yuli Wang, Harrison Bai",
+      "abstract": "AI agents that edit a patient world model's weights, an instance of weight-space programming, can repair its drug effect on the question asked, yet leave it wrong where no one asked. In simulated intensive care units with known drug effects, Claude and Codex edited trained models, without gradients or the truth, to correct their predicted effects of doubling and halving insulin and norepinephrine. We scored every edit on the questions asked, unasked doses, and every model output. On doubled insulin, 2 of 23 submissions came within a tenth of the true effect by 95% interval, both Claude's on the first model. Even these fail where no one asked: every correction, our reference script included, fails when insulin is stopped, and 19 of the 20 insulin edits fall short when it is tripled. On unchecked outputs, 6 of the 17 submissions on other models pass the fit check yet raise total log loss beyond the spread between training seeds. Replaying the agents' estimation code shows three of the four misses on the first model had the right estimate but an edit falling short. Clinical world-model corrections should be scored with known truth, where the corrector was not asked to look.",
+      "url": "http://arxiv.org/abs/2612.13763v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.13763v1",
+      "tldr": "AI agents can sometimes edit a patient world model’s weights to correct a queried drug effect, but they leave the model wrong on unasked doses and can worsen overall outputs, so such repairs should be evaluated against known truth on questions the corrector was not asked to address.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of Colorado Anschutz School of Medicine",
+        "Johns Hopkins University School of Medicine"
+      ],
+      "affiliations_text": "University of Colorado Anschutz School of Medicine, Johns Hopkins University School of Medicine",
+      "score": 3.373990662118472,
+      "score_text": "3.4"
+    },
+    {
+      "id": "2612.13703v1",
+      "rank": 11,
+      "section": "quick",
+      "paper_id": "2026/12/11/261213703v1-from-sky-to-screen-improving-file-downlinking-over-error-prone-omni-directional-links-from-the-stratosphere",
+      "source": "arxiv",
+      "title": "From Sky to Screen - Improving File Downlinking over Error-Prone, Omni-directional Links from the Stratosphere",
+      "authors": [
+        "Emaad Paracha",
+        "Steven J. Benton",
+        "Aurelien A. Fraisse",
+        "Ajay S. Gill",
+        "John W. Hartley",
+        "Bradley Holder",
+        "William C. Jones",
+        "Lun Li",
+        "Thuy Vy T. Luu",
+        "Richard J. Massey",
+        "Jacqueline E. McCleary",
+        "Johanna M. Nagy",
+        "C. Barth Netterfield",
+        "Susan F. Redmond",
+        "Jason D. Rhodes",
+        "L. Javier Romualdez",
+        "Jurgen Schmoll",
+        "Sayan Saha",
+        "Bryce J. J. Warren",
+        "Jason Brown",
+        "Peter Bartosik",
+        "Benjamin E. Boyde",
+        "Pablo Trujillo",
+        "Philippe Voyer"
+      ],
+      "authors_text": "Emaad Paracha, Steven J. Benton, Aurelien A. Fraisse, Ajay S. Gill, John W. Hartley, Bradley Holder, William C. Jones, Lun Li, Thuy Vy T. Luu, Richard J. Massey, Jacqueline E. McCleary, Johanna M. Nagy, C. Barth Netterfield, Susan F. Redmond, Jason D. Rhodes, L. Javier Romualdez, Jurgen Schmoll, Sayan Saha, Bryce J. J. Warren, Jason Brown, Peter Bartosik, Benjamin E. Boyde, Pablo Trujillo, Philippe Voyer",
+      "abstract": "Long-duration stratospheric balloon missions must transmit large volumes of scientific and telemetry data over variable, omni-directional links that are prone to packet loss and bandwidth fluctuations. To address this, we developed a semi-autonomous file-downlink system for high-altitude astronomy missions such as SuperBIT and its successor, GigaBIT. The system comprises a payload client, a ground server, and a cleaner program capable of operating across both UDP and TCP links. The client manages a dynamic queue of data products and divides them into fixed-size chunks with metadata, enabling resumable transfers and selective retransmissions. This chunk-level approach ensures that only corrupted or missing data is resent, reducing bandwidth usage. The system increases overall throughput and substantially improves telemetry downlink on the constrained links typical of stratospheric telescope missions. This paper presents the system design and protocol behaviour in detail, situates it within SuperBIT's broader communications architecture, reports its performance during SuperBIT's final flight, and introduces parachuter, an open-source reimplementation released so that future missions can adopt and extend the approach.",
+      "url": "http://arxiv.org/abs/2612.13703v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.13703v1",
+      "tldr": "The paper presents a chunk-based, semi-autonomous file-downlink system for stratospheric balloon astronomy that tolerates lossy, bandwidth-constrained omni-directional links through resumable transfers and selective retransmission, improving data throughput and telemetry downlink and releasing an open-source implementation called *parachuter*.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Princeton University",
+        "StarSpec Technologies Inc.",
+        "California Institute of Technology",
+        "University of Toronto",
+        "Durham University",
+        "NRC Herzberg Astronomy and Astrophysics Research Centre",
+        "Case Western Reserve University",
+        "Northeastern University"
+      ],
+      "affiliations_text": "Princeton University, StarSpec Technologies Inc., California Institute of Technology, University of Toronto, Durham University, NRC Herzberg Astronomy and Astrophysics Research Centre, Case Western Reserve University, Northeastern University",
+      "score": 3.2815021261241113,
+      "score_text": "3.3"
+    },
+    {
+      "id": "2612.13786v1",
+      "rank": 12,
+      "section": "quick",
+      "paper_id": "2026/12/11/261213786v1-skewguard-lineage-guided-localization-of-silent-feature-inconsistencies-in-forecasting-pipelines",
+      "source": "arxiv",
+      "title": "SkewGuard: Lineage-Guided Localization of Silent Feature Inconsistencies in Forecasting Pipelines",
+      "authors": [
+        "Lu Yi",
+        "Kainan Zhou",
+        "Chuhong Xu",
+        "Hang Xiao",
+        "Janet Sung",
+        "Zhaoyi Li"
+      ],
+      "authors_text": "Lu Yi, Kainan Zhou, Chuhong Xu, Hang Xiao, Janet Sung, Zhaoyi Li",
+      "abstract": "An incorrect feature transformation can leave a forecasting service running while its error propagates through correct operators. SkewGuard ranks operators by the overlap between their declared dependencies and discrepant final feature columns. It then checks candidates against a trusted reference on their actual serving inputs. Unlogged values require replay of deployed code on its original snapshot and state; a check remains unverified when that evidence is unavailable. On one electricity-demand series, we test 150 controlled scenarios and assess forecasting effects with two fixed predictors; validation and testing share the graph and mutations. Four allowed checks verify all 120 single-fault roots, compared with 100 for both residual-ranked verification and lineage-topological scanning. At budget ten, mean total executions are 13.33 for SkewGuard, 15.29 for residual-ranked verification, and 11.00 for first-divergence verification with full logging. No two-fault case is completely localized within four checks. The ordering reduces work for the tested single faults under sparse logging, but offers no low-budget advantage for complete diagnosis of the tested fault pairs.",
+      "url": "http://arxiv.org/abs/2612.13786v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.13786v1",
+      "tldr": "SkewGuard is a lineage-guided fault-localization method that ranks pipeline operators by the overlap between their declared dependencies and discrepant final feature columns, then verifies candidates against a trusted reference using actual serving inputs, improving single-fault diagnosis under sparse logging but not providing a low-budget advantage for fully localizing fault pairs.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Fortinet, Inc.",
+        "Sony Corporation of America",
+        "Intuit Inc.",
+        "Google LLC"
+      ],
+      "affiliations_text": "Fortinet, Inc., Sony Corporation of America, Intuit Inc., Google LLC",
+      "score": 3.2235454821815503,
+      "score_text": "3.2"
+    },
+    {
+      "id": "2612.13795v1",
+      "rank": 13,
+      "section": "quick",
+      "paper_id": "2026/12/11/261213795v1-designing-a-rigid-panel-robot-mouth-for-animation-and-practical-effects",
+      "source": "arxiv",
+      "title": "Designing a Rigid-Panel Robot Mouth for Animation and Practical Effects",
+      "authors": [
+        "Isabel Whelchel"
+      ],
+      "authors_text": "Isabel Whelchel",
+      "abstract": "Robot characters in animation and film are often made expressive by letting their faces bend like flesh, contradicting the rigid materials they are built from. Animatronics have a similar limitation: most rely on a flexible skin stretched over their mechanisms, and without it they can show little emotion. This project presents the design, fabrication, and testing of a fully hard-surface, 3D-printable animatronic mouth capable of producing readable human visemes and expressions without the use of flexible skin or deformable materials. The solution takes inspiration from everyday machines like escalators and airport baggage carousels, where rigid panels move along a flexible base to create curved shapes without bending themselves. Applying this idea, an existing open-source animatronic mouth was redesigned to give the lips more independent movement. The design was then 3D-printed, assembled, and animated. In testing, it produced many of the basic mouth shapes needed for speech, along with clear expressions such as smiling and snarling. Some visemes, particularly those that depend on a tongue, remain difficult to reproduce and point to improvements in future work. Overall, the project shows that a robot character built only from hard parts can communicate speech and emotion convincingly without breaking the physical rules of its design. With further refinement, the same approach could bring more believable robot characters to both the screen and live performance.",
+      "url": "http://arxiv.org/abs/2612.13795v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.13795v1",
+      "tldr": "This paper presents a fully hard-surface, 3D-printable animatronic mouth that uses rigid panels sliding along a flexible base—inspired by escalators and baggage carousels—to produce readable human visemes and facial expressions without flexible skin or deformable materials, showing that an all-hard-part robot can convincingly communicate speech and emotion.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Texas A&M University"
+      ],
+      "affiliations_text": "Texas A&M University",
+      "score": 2.63908371182562,
+      "score_text": "2.6"
+    },
+    {
+      "id": "2612.13762v1",
+      "rank": 14,
+      "section": "quick",
+      "paper_id": "2026/12/11/261213762v1-continuous-quantification-of-intervertebral-disc-degeneration-on-t2-weighted-mri-using-interpretable-additive-models",
+      "source": "arxiv",
+      "title": "Continuous Quantification of Intervertebral Disc Degeneration on T2-Weighted MRI Using Interpretable Additive Models",
+      "authors": [
+        "Shichen Shangguan",
+        "Junyi Hu",
+        "Fuan Zhi",
+        "Jie Zhao",
+        "Han Qiao",
+        "Yimin Wei"
+      ],
+      "authors_text": "Shichen Shangguan, Junyi Hu, Fuan Zhi, Jie Zhao, Han Qiao, Yimin Wei",
+      "abstract": "Pfirrmann grades summarize lumbar disc degeneration in five categories. We evaluated the interpretability of a continuous score derived from sagittal T2-weighted magnetic resonance imaging and its stability under image perturbation and across data sources. This retrospective study included 774 patients and 2,322 discs from a hospital cohort and two public datasets. An additive ordinal model combined clinical measurements, radiomic features, deep features and tensor descriptors from a single sequence. Feature contributions sum to a latent score that maps to an expected Pfirrmann grade. Across five repeated patient-grouped five-fold evaluations, mean quadratic-weighted kappa was 0.870 and mean absolute grade error was 0.240. In the original analysis, the original images and eight controlled perturbations yielded intraclass correlation coefficients of 0.949 for the continuous score and 0.902 for its decoded grade; mean absolute score drift was 0.232 grade units. Leaving one source out reduced pooled accuracy to 0.519. Refitting decision cutpoints using 20 labelled target patients increased accuracy on two sources but decreased it on the hospital cohort. In retrospective selective prediction, accuracy among retained discs was 0.839 at approximately 80\\% coverage. The model linked grading to explicit feature contributions and produced a continuous score with greater perturbation stability than its decoded grade.",
+      "url": "http://arxiv.org/abs/2612.13762v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.13762v1",
+      "tldr": "This study introduces an interpretable additive ordinal model that converts single-sequence T2-weighted MRI features into a continuous, perturbation-stable Pfirrmann degeneration score with explicit feature contributions and strong agreement with reference grades across hospital and public datasets.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Shanghai Jiao Tong University School of Medicine",
+        "Fudan University"
+      ],
+      "affiliations_text": "Shanghai Jiao Tong University School of Medicine, Fudan University",
+      "score": 2.6329482063870953,
+      "score_text": "2.6"
+    },
+    {
+      "id": "2612.13757v1",
+      "rank": 15,
+      "section": "quick",
+      "paper_id": "2026/12/11/261213757v1-supervised-machine-learning-for-predicting-intimate-partner-violence-from-population-based-survey-data",
+      "source": "arxiv",
+      "title": "Supervised Machine Learning for Predicting Intimate Partner Violence from Population-Based Survey Data",
+      "authors": [
+        "Abiodun M. Ikotun",
+        "Faustin Habyarimana",
+        "Absalom E. Ezugwu"
+      ],
+      "authors_text": "Abiodun M. Ikotun, Faustin Habyarimana, Absalom E. Ezugwu",
+      "abstract": "Intimate partner violence (IPV) is one of the most pervasive forms of gender-based violence, posing significant threats to women's health, safety, and well-being across societies, including Ghana. This study develops a robust and interpretable machine learning pipeline for predicting IPV using demographic, socioeconomic, and behavioural data. Data preprocessing involved Multiple Imputation by Chained Equations (MICE) to handle missing values and the Synthetic Minority Over-sampling Technique (SMOTE) to address class imbalance. Eight classification algorithms, namely Decision Tree, Random Forest, K-Nearest Neighbours (KNN), Logistic Regression, Artificial Neural Network (ANN), XGBoost, CatBoost, and LightGBM, were trained and optimized using GridSearchCV. Model performance was evaluated using standard metrics, receiver operating characteristic (ROC) curves, and confusion matrices. SHAP and LIME were employed to enhance model interpretability and identify influential IPV predictors. The results showed that ensemble models, particularly XGBoost, LightGBM, Random Forest, and CatBoost, achieved the strongest predictive performance, with accuracy reaching 73%. Previous IPV experiences, partners' drinking habits, and women's decision-making autonomy emerged as key predictors. These findings demonstrate the potential of combining machine learning and explainable AI to generate actionable insights for targeted interventions and evidence-based policymaking aimed at preventing IPV and improving women's well-being.",
+      "url": "http://arxiv.org/abs/2612.13757v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.13757v1",
+      "tldr": "This study develops an interpretable supervised machine learning pipeline using Ghanaian survey data to predict intimate partner violence, finding that ensemble models achieve up to 73% accuracy and that prior IPV experience, partner drinking habits, and women’s decision-making autonomy are key predictors.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of KwaZulu-Natal",
+        "North-West University",
+        "Grace College"
+      ],
+      "affiliations_text": "University of KwaZulu-Natal, North-West University, Grace College",
+      "score": 2.604374001502005,
+      "score_text": "2.6"
+    }
+  ],
+  "errors": []
+}
