@@ -1,0 +1,702 @@
+{
+  "label": "2026-12-12",
+  "date": "2026-12-12",
+  "generated_at": "2026-12-12T04:04:57",
+  "count": 25,
+  "papers": [
+    {
+      "id": "2612.15629v1",
+      "rank": 1,
+      "section": "deep",
+      "paper_id": "2026/12/12/261215629v1-ood-aware-joint-prediction-and-planning-for-autonomous-driving-with-contrastive-learning-and-reconstruction-based-filtering",
+      "source": "arxiv",
+      "title": "OOD-Aware Joint Prediction and Planning for Autonomous Driving with Contrastive Learning and Reconstruction-Based Filtering",
+      "authors": [
+        "Yiran Zhang",
+        "Hui Shi",
+        "Shanhe Lou",
+        "Chen Lv"
+      ],
+      "authors_text": "Yiran Zhang, Hui Shi, Shanhe Lou, Chen Lv",
+      "abstract": "Data-driven approaches demonstrate significant potential in comprehending complex traffic scenarios and endowing driving with advanced intelligence. However, deploying agents trained exclusively on clean datasets, without sufficient exposure to critical or hazardous situations, poses significant safety risks. Collecting balanced, diverse, and safety-critical data remains prohibitively expensive in practice. Furthermore, learning-based models often struggle with out-of-distribution scenarios, leading to overconfident and unreliable predictions despite extensive training. To address these challenges, we propose a prediction and planning framework that uses Stackelberg-inspired sequential optimization and diffusion models to generate counterfactual samples. The encoder is trained on both positive and generated counterfactual samples, while the decoder is trained to reconstruct the anchors from the real dataset. During inference, joint prediction-and-planning candidates are filtered using their contrastive similarity scores and reconstruction errors, and a contingency plan is used when no candidate satisfies the filtering criteria. We trained our agent using the Argoverse 2 dataset and evaluated its performance across diverse datasets, including the Argoverse 2 test set, HighD, RounD, NGSIM, and NuScenes, under log replay, cooperative, hybrid cooperative, and adversarial environments in a closed-loop fashion. The best-performing variant achieves an overall successful-accomplishment rate of 85.3% in the aggregated evaluation results. A limitation of the current contingency mechanism is that it may respond conservatively to OOD cases and cause unnecessary stops.",
+      "url": "http://arxiv.org/abs/2612.15629v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.15629v1",
+      "tldr": "The paper proposes an OOD-aware joint prediction-and-planning framework for autonomous driving that uses Stackelberg-inspired sequential optimization and diffusion models to generate counterfactual samples, applies contrastive learning and reconstruction-based filtering to candidate plan–prediction pairs with a contingency fallback, and achieves 85.3% overall success in cross-dataset closed-loop evaluations.",
+      "detailed_reading": {
+        "motivation": "现有数据驱动预测规划方法多在干净、正常驾驶数据集上训练，缺乏对危险与安全关键场景的充分暴露，导致模型在分布外场景中过于自信且预测不可靠。同时，自车规划会改变周围交通参与者行为，预测与规划高度耦合，而碰撞等失败样本稀缺，使候选规划-预测组合的安全性难以可靠评估。",
+        "method": "论文先构建多智能体交互模型，将交互冲突边界附近且可能碰撞的联合预测-规划组合定义为不良样本，并采用Stackelberg启发式序贯优化生成强交互冲突反事实样本，再引入扩散模型提升反事实样本的多样性与类人真实性。训练时编码器同时使用真实正样本和生成的反事实负样本进行对比学习，解码器仅以真实数据集锚点轨迹为重构目标。推理时从静态与动态字典生成联合预测-规划候选，利用对比相似度分数和重构误差联合过滤候选；若没有候选满足过滤条件，则触发应急规划作为回退。",
+        "result": "模型仅在Argoverse 2上训练，却在Argoverse 2测试集、HighD、RounD、NGSIM和NuScenes上，于日志回放、协作、混合协作与对抗性交通行为下进行闭环评测。聚合评测中最佳变体取得85.3%的总体成功完成率，说明对比学习与重构误差联合过滤能够提升跨数据集和不同交互条件下的联合预测规划可靠性。",
+        "conclusion": "该工作将分布外感知引入联合预测与规划，通过反事实对比表征和锚点重构误差使系统能够区分良好与不良的规划-预测候选，并在训练分布覆盖不足时显式暴露自身局限。主要局限是当前应急机制在分布外情形下可能过于保守，导致不必要的停车。",
+        "key_details": "数据方面仅用Argoverse 2训练，评估覆盖Argoverse 2测试集、HighD、RounD、NGSIM和NuScenes；反事实生成结合Stackelberg式序贯优化与扩散模型，分别强调交互冲突和样本多样性、真实性；损失方面编码器使用正负样本对比损失，解码器使用真实锚点重构损失，推理时联合使用对比相似度与重构误差过滤静态和动态字典产生的候选；关键约束是反事实样本用于表征学习而非直接监督规划，应急回退虽提升安全性但可能造成保守停车，论文未给出过滤阈值的详细超参数与复杂度分析。"
+      },
+      "affiliations": [
+        "Nanyang Technological University"
+      ],
+      "affiliations_text": "Nanyang Technological University",
+      "score": 5.316660152538955,
+      "score_text": "5.3"
+    },
+    {
+      "id": "2612.15507v1",
+      "rank": 2,
+      "section": "deep",
+      "paper_id": "2026/12/12/261215507v1-sobolev-weak-solutions-for-a-class-of-hamilton-jacobi-bellman-equations-with-obstacles",
+      "source": "arxiv",
+      "title": "Sobolev Weak Solutions for a Class of Hamilton--Jacobi--Bellman Equations with Obstacles",
+      "authors": [
+        "Juan Li",
+        "Qingmeng Wei",
+        "Qi Zhang"
+      ],
+      "authors_text": "Juan Li, Qingmeng Wei, Qi Zhang",
+      "abstract": "We establish a Sobolev theory for a class of Hamilton--Jacobi--Bellman (HJB) obstacle equations arising from stochastic recursive control problems with reflection. Assuming that the diffusion coefficient is independent of the control variable, we formulate a Sobolev weak solution as a pair $(W,κ)$, where $W$ is a Sobolev function and $κ$ is a positive Radon measure supported on the contact set. The measure $κ$ encodes the effect of the obstacle in the Sobolev formulation.\n  Two main issues arise in establishing such a Sobolev characterization.The first is to prove the Sobolev regularity of the value function in the presence of both control optimization and eflection. The second is to identify the positive Radon measure appearing in the Sobolev formulation and to provide its probabilistic interpretation. To address the first issue, we develop a two-step approximation scheme combining penalization of the obstacle with smoothing of the penalized control problem, which yields the Sobolev regularity of the value function. We further construct the associated Radon measure as a weak limit of the penalization measures. To address the second issue, we derive a BSDE representation of the value function and its spatial gradient along stochastic flows. Under open-loop controls, the drift becomes a random field, so the stochastic-flow analysis is carried out for SDEs with random coefficients. The reflection component of the increasing process in the resulting BSDE representation provides a probabilistic characterization of $κ$, thereby identifying the correspondence between reflection in the stochastic control problem and the contact measure in the HJB obstacle equation. Finally, we prove that the solution pair $(W,κ)$ is unique within the class of Sobolev weak solutions satisfying the stochastic-flow representation.",
+      "url": "http://arxiv.org/abs/2612.15507v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.15507v1",
+      "tldr": "The paper develops a Sobolev weak-solution theory for HJB obstacle equations arising from reflected stochastic control, characterizing solutions by a Sobolev value function plus a contact Radon measure and proving regularity, probabilistic representation via BSDEs, and uniqueness.",
+      "detailed_reading": {
+        "motivation": "该类带障碍的HJB方程来源于带反射的随机递归控制问题，经典解需要过强的系数与数据正则性，而粘性解框架虽自然但缺少Sobolev弱解理论及障碍接触测度的概率刻画，因此需要建立可解释接触项的弱解理论。",
+        "method": "在扩散系数与控制变量无关的假设下，将Sobolev弱解定义为二元组(W,κ)：W为Sobolev函数，κ为支撑于接触集的正Radon测度。技术上先对障碍做惩罚并对惩罚后的控制问题做平滑，构造两步逼近以获得值函数的Sobolev正则性；再取惩罚测度的弱极限构造κ。随后沿随机流推导值函数及其空间梯度的BSDE表示；由于采用开环控制，漂移为随机场，需在随机系数SDE框架下做随机流分析，并用所得BSDE中增过程的反射分量刻画κ。",
+        "result": "论文证明了带控制优化与反射的值函数具有相应Sobolev正则性，构造出弱解对(W,κ)，其中κ是惩罚测度的弱极限且由RBSDE的反射分量给出概率表示；由此建立随机控制中的反射与HJB障碍方程中接触测度之间的对应，并在满足随机流表示的Sobolev弱解类中证明(W,κ)的唯一性。",
+        "conclusion": "该工作为带障碍的HJB方程提供了Sobolev弱解框架，把障碍项统一为接触集上的正Radon测度，并给出其反射型BSDE概率解释和唯一性，从而在经典解与粘性解之外建立了可用于随机递归控制问题的弱解理论。",
+        "key_details": "关键假设是扩散系数不依赖控制；弱解需满足Sobolev正则性且κ支撑于接触集。证明依赖障碍惩罚与惩罚问题平滑的两步逼近、惩罚测度的弱极限、开环控制下随机系数SDE的随机流分析及RBSDE表示；唯一性限制在具有随机流表示的弱解类中。该理论主要是存在唯一性与正则性结果，不提供数值误差或收敛率，且其适用范围受扩散系数控制无关及相应可积性/正则性假设约束。"
+      },
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 5.034892531669954,
+      "score_text": "5.0"
+    },
+    {
+      "id": "2612.15564v1",
+      "rank": 3,
+      "section": "deep",
+      "paper_id": "2026/12/12/261215564v1-pinn-based-aerodynamic-load-reconstruction-and-differentiable-surrogate-modeling-for-aircraft-stability-analysis",
+      "source": "arxiv",
+      "title": "PINN-Based Aerodynamic Load Reconstruction and Differentiable Surrogate Modeling for Aircraft Stability Analysis",
+      "authors": [
+        "Zhen Zhang",
+        "Shanqing Liu",
+        "Jérôme Darbon",
+        "George Em Karniadakis",
+        "Arjuna Flenner",
+        "Matt Vacanti"
+      ],
+      "authors_text": "Zhen Zhang, Shanqing Liu, Jérôme Darbon, George Em Karniadakis, Arjuna Flenner, Matt Vacanti",
+      "abstract": "Conventional aerodynamic modeling and stability assessment often rely on point-by-point flight testing, which is costly and provides only local information near selected operating conditions. This work presents a trajectory-based framework for global aerodynamic modeling and stability analysis from maneuver data. Aerodynamic forces and moments are first approximated along individual trajectories using a physics-informed neural network constrained by the six-degree-of-freedom flight-dynamics equations. These approximated loads are used to train a global neural-network surrogate model that estimates a mapping from flight states, control inputs, and atmospheric variables to aerodynamic forces and moments. We use the differentiability of the surrogate model to compute local Jacobians and perform trim and linear stability approximation over a broad range of flight conditions. We use JSBSim to demonstrate the procedure on a simulated F-16 aircraft, and validate the linearized stability predictions against independent nonlinear free-response simulations, which confirm the recovered phugoid frequency and damping within the training envelope. Compared with recently explored Gaussian process models for accelerated flight testing, the neural-network surrogate delivers higher accuracy and superior scalability. The results highlight the potential of trajectory-based aerodynamic reconstruction and differentiable surrogate modeling as an efficient complement to traditional flight-test methodologies.",
+      "url": "http://arxiv.org/abs/2612.15564v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.15564v1",
+      "tldr": "This paper presents a trajectory-based framework that uses a physics-informed neural network to reconstruct aerodynamic loads from maneuver data, trains a differentiable neural-network surrogate for global force/moment prediction, and exploits its Jacobians to perform trim and linear stability analysis across flight conditions, demonstrated on a simulated F-16.",
+      "detailed_reading": {
+        "motivation": "传统气动建模与稳定性评估依赖逐点飞行试验，成本高且只在选定工作点附近提供局部信息；随着状态、控制和大气变量维度增加，构建全包线局部模型负担显著。本文旨在利用机动轨迹数据实现全局气动建模，并复用可微代理模型进行稳定性分析。",
+        "method": "以JSBSim F-16机动数据为输入，记录位置、速度、姿态、角速率、舵面控制和密度；先对每条轨迹用受六自由度飞行动力学方程约束的PINN反演隐藏的气动力/力矩时间历程，利用完整时序（含非平衡与瞬态段）而非仅配平点。再将重建载荷作为监督，训练全局神经网络代理，学习从约化状态z=[u,v,w,p,q,r]、控制uc=[δe,δa,δr]和密度ρ到六个气动系数(CX,CY,CZ,Cl,Cm,Cn)（进而得到力/力矩）的映射。随后把该可微代理嵌入飞行器运动方程，在配平点（平飞与协调转弯）用自动微分求局部Jacobian，对姿态增广的九状态ξ=(ν,ω,Φ)线性化并做特征值/模态分析。最后用独立非线性自由响应仿真校验线性化稳定性预测。",
+        "result": "在JSBSim F-16算例中，该流程能在平飞和协调转弯等广泛条件下完成配平与局部稳定性近似，识别局部稳定/不稳定模态；线性化预测与独立非线性自由响应仿真对比，在训练包线内复现了长周期模态的频率与阻尼。与近期用于加速飞行试验的高斯过程模型相比，神经网络代理取得更高精度和更好可扩展性。",
+        "conclusion": "结果表明，基于轨迹的PINN气动载荷重建与可微神经网络代理可形成端到端框架，从机动数据获得全局力/力矩模型并直接用于配平与线性稳定性分析。该方法可作为传统逐点飞行试验方法的高效、可扩展补充，尤其适合在较大飞行包线内快速筛选稳定性特征。",
+        "key_details": "关键实现是把气动响应对惯性位置和姿态的依赖消去，仅用约化状态、舵面和密度作为代理输入；气动力/力矩通过动压、参考面积、翼展和平均气动弦长由六个系数无量纲化。PINN以六自由度Newton-Euler方程残差为物理约束反演潜载荷，代理模型则用重建载荷监督训练，并依靠自动微分提供Jacobian，无需有限差分。局限包括未建模风、仅保留大气密度作为环境变量、Euler角运动学要求cosθ≠0，且验证限于JSBSim仿真F-16及训练包线内；文摘未给出具体损失权重、网络超参数和复杂度数值。"
+      },
+      "affiliations": [
+        "Brown University",
+        "GE Aerospace"
+      ],
+      "affiliations_text": "Brown University, GE Aerospace",
+      "score": 4.820844741234261,
+      "score_text": "4.8"
+    },
+    {
+      "id": "2612.15544v1",
+      "rank": 4,
+      "section": "deep",
+      "paper_id": "2026/12/12/261215544v1-value-estimation-of-a-pursuit-evasion-differential-game",
+      "source": "arxiv",
+      "title": "Value Estimation of a Pursuit-Evasion Differential Game",
+      "authors": [
+        "Jamilu Adamu",
+        "Abbas Ja'afaru Badakaya",
+        "Mehdi Salimi"
+      ],
+      "authors_text": "Jamilu Adamu, Abbas Ja'afaru Badakaya, Mehdi Salimi",
+      "abstract": "In this paper, we analyze a pursuit-evasion scenario within the framework of differential games, where the movements of the autonomous agents are governed by a system of ordinary differential equations. The optimal-time admissible control functions for each agent are defined, and the interaction is formulated as a two-player zero-sum differential game. The value of the game is characterized through a payoff functional that reflects distance maximization or minimization. The game model considered in this paper arises naturally in several real-life systems in which one agent (the pursuer) must react quickly while the other agent (the evader) must manage limited resources over time. We provide sufficient conditions under which evasion is possible and under which pursuit is completed. Consequently, the optimal-time strategies of the agents are constructed, and the value of the game is determined explicitly.",
+      "url": "http://arxiv.org/abs/2612.15544v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.15544v1",
+      "tldr": "This paper analyzes an \\(m\\)-pursuer, one-evader differential game in \\(\\ell_2\\) with geometric speed constraints on the pursuers and an integral energy constraint on the evader, deriving sufficient conditions for capture and evasion, constructing optimal-time strategies, and explicitly determining the value of the game.",
+      "detailed_reading": {
+        "motivation": "追逃微分博弈在导弹制导、防空拦截和机器人对抗等场景中具有直接应用价值，其核心难点在于追捕者受瞬时机动能力限制而逃逸者受长期能量资源限制时，如何判定捕获/逃逸并显式给出博弈值。已有工作多分别研究几何约束或积分约束，缺少对追捕者几何速度约束与逃逸者积分能量约束混合情形下统一而可显式求解的分析，本文针对该缺口建立并求解相应追逃模型。",
+        "method": "在 l2 空间建立 m 个追捕者与单个逃逸者的简单运动 ODE：dp_j/dτ=a_j、de/dτ=b，其中追捕者满足逐点几何约束 ||a_j||≤α_j，逃逸者满足积分能量约束 ∫0^θ||b||²dτ≤β²；先利用积分估计与 Cauchy-Schwarz 不等式刻画可达域 H(p_j0,α_jθ) 和 H(e0,β√θ)，并定义集合 Q 以描述捕获可容许性。随后对单追捕者构造依赖逃逸控制积分 w(θ)=∫0^θ b(s)ds 的显式策略 a(τ)=(e0-p0)/θ+w(θ)/θ，证明当 e(θ)∈Q 时该策略满足 a∈A(α) 且使 p(θ)=e(θ)，再对称构造逃逸策略并据此求零和追逃博弈的值。",
+        "result": "核心结论是：在单追捕者情形，若初始间距 d=||e0-p0|| 与参数满足 d+β√θ≤αθ（即 d≤αθ−β√θ，或更一般地逃逸终端位置落入集合 Q），追捕者可用显式策略在 (0,θ] 内完成捕获；若该条件不满足，则追捕者无法保证在该时域内捕获，逃逸者可最大化终端距离。论文进一步给出捕获与逃逸的充分条件、最优时间策略，并显式确定博弈值；固定时域下终端距离的极小极大值可写成 max(0,d+β√θ−αθ) 的形式，若以最短捕获时间表述，则临界时间 T 满足 αT−β√T≥d。",
+        "conclusion": "该研究表明，混合几何/积分约束下的追逃博弈可通过可达域分析和显式策略构造得到完整求解，捕获阈值本质上由追捕者速度优势 αθ 与逃逸者能量可达位移 β√θ 的竞争决定。所得策略和值估计为带约束追逃微分博弈提供了可复用的理论框架，并可指导拦截器速度配置与逃逸器有限能量分配；但结论依赖简单运动与完美信息等理想化假设。",
+        "key_details": "本文为纯理论分析，无实测数据；状态、初值和控制均取 l2 空间，追捕者控制 Borel 可测且满足 ||a_j(τ)||≤α_j，逃逸者满足 ∫0^θ||b(τ)||²dτ≤β²。关键技巧是用 Cauchy-Schwarz 得到 ||∫b||²≤θ∫||b||²≤θβ²，从而将能量约束转化为位移半径 β√θ，并用集合 Q 的不等式证明追捕策略的可容许性；策略依赖逃逸者的完整控制函数 b(·) 或其积分 w(θ)，属于完美信息、确定性连续时间设定。主要局限是忽略加速度/转向约束、噪声与部分可观测性，未提供数值算例，实际部署需引入鲁棒化和离散化处理。"
+      },
+      "affiliations": [
+        "Bayero University Kano",
+        "Federal University Gashua",
+        "Kwantlen Polytechnics University"
+      ],
+      "affiliations_text": "Bayero University Kano, Federal University Gashua, Kwantlen Polytechnics University",
+      "score": 4.700215090352283,
+      "score_text": "4.7"
+    },
+    {
+      "id": "2612.15520v1",
+      "rank": 5,
+      "section": "deep",
+      "paper_id": "2026/12/12/261215520v1-dynamics-shaped-ellipsoidal-tubes-for-chance-constrained-mpc-error-prediction-and-the-region-of-attraction",
+      "source": "arxiv",
+      "title": "Dynamics-Shaped Ellipsoidal Tubes for Chance-Constrained MPC: Error Prediction and the Region of Attraction",
+      "authors": [
+        "Bongsob Song"
+      ],
+      "authors_text": "Bongsob Song",
+      "abstract": "Tube-based stochastic model predictive control tightens chance constraints by a back-off from a probabilistic reachable set (PRS). The PRS propagates a Gaussian-mixture disturbance model through the error dynamics, so the tube is a superlevel set of a barrier read off that density, not of a family fitted to error trajectories. The covariance is propagated, not estimated, reducing the excess of predicted over true reach. The barrier scores a whole trajectory, so one order statistic on its worst step certifies the whole path. The density supports two members, a moment-matched ellipsoid and a union of ellipsoids, both with closed-form support functions. Since the level is an order statistic of measured error, a mis-specified mixture degrades tightness rather than coverage, which holds at confidence $1-α$ for any trajectory law meeting the sampling assumptions, over the transient and without input saturation. The region of attraction (ROA) the tightening leaves separates the two: the ellipsoid is sharper and carries the bulk of it, while the union, not sharper, admits initial states the ellipsoid refuses. Since the member is chosen from the initial condition alone, both are calibrated at a shared budget and their ROAs certified together, recovering, in the constrained cases tested, all but 0.5% of what a tightening given the true reach profile admits. On the i.i.d. marginal of four years of wind at six stations a moment-matched Gaussian quantile misses the level in all eighteen cells, as does a per-facet empirical one; the distribution-free joint level holds.",
+      "url": "http://arxiv.org/abs/2612.15520v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.15520v1",
+      "tldr": "The paper proposes dynamics-shaped ellipsoidal tubes for chance-constrained MPC that propagate a Gaussian-mixture disturbance model through the error dynamics and calibrate a single distribution-free order-statistic level, yielding tighter probabilistic reachable sets with guaranteed coverage and jointly certified regions of attraction for a moment-matched ellipsoid and a union-of-ellipsoids tube.",
+      "detailed_reading": {
+        "motivation": "管状随机模型预测控制依赖概率可达集对机会约束做回退收紧，但经典方法通常假定扰动分布已知或采用固定形状的校准族，面对学习残差、阵风等未知、无界、单侧偏斜扰动时，对称椭球会在良性侧保留不必要余量，既损失状态空间又可能使机动不可行；现有分布自由方法多解决覆盖而少解决管的形状。",
+        "method": "论文对未知扰动建立高斯混合模型，并沿已知误差递归 e_{k+1}=A_K e_k+w_k 用高斯和时间和矩匹配约简逐层传播，得到每一步误差密度的混合表示；管的构造取该密度的校准超水平集，形成两个成员：矩匹配高斯对应的椭球，以及最大加权对数混合分量对应的椭球并集，二者均有任意方向闭式支撑函数。水平由实测误差轨迹最坏步的顺序统计量给出，一个标量认证整条路径；离线流程还用标准化坐标处理通道尺度，并由初始条件选择成员，在共享置信预算下联合认证两个成员留下的吸引域。",
+        "result": "椭球成员更尖锐并承担吸引域主体，并集成员并不更尖锐但可接纳椭球拒绝的初始状态；由于成员仅由初始条件选择，二者可在同一预算下联合认证，在测试的约束情形中恢复真实可达剖面收紧所允许初始状态的全部但0.5%。在韩国六站四年逐时风数据的i.i.d.边际测试中，矩匹配高斯分位数和逐面经验分位数在全部十八个单元均未达水平，而本文的无分布联合水平保持覆盖。",
+        "conclusion": "论文表明，将扰动密度而非仅矩通过动力学传播，并用实测误差顺序统计量校准路径级水平，可在未知偏斜重尾扰动下保持覆盖保证，同时使混合模型误设主要损害紧致性而非覆盖性；动力学塑形还提供可联合认证的管族和吸引域，弥补单一对称椭球的保守性。保证范围主要限于瞬态且不处理输入饱和，扰动有记忆时以状态增广恢复传播但稳态规律为周期而非平稳。",
+        "key_details": "校准数据为N条跨轨迹独立的实测扰动轨迹，允许轨迹内相关，不假设矩、支撑或单峰；跨步独立只进入密度推前并影响形状，不影响水平。覆盖是采样假设下以概率1-α达到至少1-η的容差区域型保证，水平由最坏步顺序统计量确定；输入约束按概率处理且不饱和，需双侧输入回退。实现上采用高斯和传播与矩匹配约简、闭式支撑函数、标准化坐标映射，共享预算下按初始条件选成员并认证ROA；复杂度与约束来自离线传播和校准，局限包括仅瞬态K′保证、稳态周期性、风数据重采样与按序驱动记录的差异，以及混合误设会降低紧致性。"
+      },
+      "affiliations": [
+        "Ajou University"
+      ],
+      "affiliations_text": "Ajou University",
+      "score": 4.590613725910337,
+      "score_text": "4.6"
+    },
+    {
+      "id": "2612.15570v1",
+      "rank": 6,
+      "section": "deep",
+      "paper_id": "2026/12/12/261215570v1-a-trustworthy-fuzzy-state-space-framework-for-explainable-data-driven-system-identification",
+      "source": "arxiv",
+      "title": "A Trustworthy Fuzzy State-Space Framework for Explainable Data-Driven System Identification",
+      "authors": [
+        "Ertuğrul Keçeci",
+        "Tufan Kumbasar"
+      ],
+      "authors_text": "Ertuğrul Keçeci, Tufan Kumbasar",
+      "abstract": "Data-driven System Identification (SysID) requires models that are not only accurate but also stable, interpretable, and reliably trainable. This work proposes \\emph{explainable fuzzy state-space (xFSS)} models for trustworthy nonlinear SysID. xFSS employs an additive fuzzy state-space structure that preserves interpretability while providing stability-by-design consequent parameterization for stable state-transition dynamics. To capture coupled dynamics, xFSS employs a generalized fuzzy mapping that decouples the antecedent and consequent spaces, thereby increasing the model's representational capacity. The attention-based scheduler jointly governs the state-transition and output equation of the dynamic model, enabling flexible state--input scheduling and scheduling-dependent output dynamics while preserving rule-level interpretability. The proposed xFSS model admits a quasi-linear parameter-varying state-space representation, providing a control-oriented interpretation of the learned dynamics. An efficient end-to-end learning method is further developed to improve training reliability while preserving the fuzzy partitions. Experiments on SysID benchmarks demonstrate that xFSS achieves performance comparable to or better than state-of-the-art SysID models, while additionally providing stability guarantees, rule-level interpretability, and a control-oriented interpretation. These results establish xFSS as a promising approach to trustworthy data-driven SysID.",
+      "url": "http://arxiv.org/abs/2612.15570v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.15570v1",
+      "tldr": "The paper proposes xFSS, an explainable fuzzy state-space framework for trustworthy data-driven nonlinear system identification that combines additive rule-level interpretability, stability-by-design parameterization, attention-based scheduling for coupled dynamics, and a quasi-LPV control-oriented representation with reliable end-to-end training, achieving competitive or superior accuracy while providing stability and interpretability guarantees.",
+      "detailed_reading": {
+        "motivation": "数据驱动系统辨识不仅要求预测精度，还需要动态稳定性、可解释性和训练可靠性；NODE/NSS 等神经模型精度强但控制视角下难以解释且稳定与训练可靠性缺乏保证，而 xFODE 虽具可解释性却存在稳定性不足、难以捕捉耦合动态以及增量状态表示受限的问题。因此本文旨在构建同时兼顾精度、稳定性、可解释性与可靠训练的模糊状态空间框架。",
+        "method": "面向部分可观测非线性系统，以离散状态更新建模状态转移与输出映射，采用加性模糊状态空间将动力学分解为可解释模糊规则；对每条规则使用三角隶属函数并保持 Ruspini 划分，规则后件以仿射形式参数化并嵌入稳定性约束以实现稳定状态转移，同时用广义模糊映射解耦前件与后件空间以提升表达能力。模型引入注意力调度器生成仅用于前件的调度变量，联合控制状态转移方程和输出方程，并将学习到的动力学表述为准 LPV 状态空间；训练采用保持模糊划分的端到端学习方法估计状态与参数。",
+        "result": "在 SysID 基准实验中，xFSS 的辨识与预测性能与现有先进神经及模糊 SysID 模型相当或更优，并额外提供设计稳定性保证、规则级可解释性和控制导向的 qLPV 解释。摘要未给出具体误差数值，但可复现的核心结论是：在不牺牲辨识精度的前提下获得稳定性、可解释性与训练可靠性等可信属性。",
+        "conclusion": "xFSS 为可信数据驱动系统辨识提供了一个统一框架，将高辨识性能与动态稳定性、规则级可解释性、可靠端到端训练及控制导向解释结合起来，适合支撑后续分析、监控与控制设计。",
+        "key_details": "关键实现包括离散欧拉式状态更新、部分可观测状态估计、单输入模糊系统加性分解、三角隶属函数左右端点与中心耦合以保持 Ruspini 划分、后件仿射参数化及稳定性约束、前件-后件空间解耦、注意力调度器、qLPV 表示和保持模糊划分的端到端训练。局限性在于原始 xFODE 的增量状态实现约束状态表示且独立模糊系统难以捕捉耦合动态，xFSS 仍需在可解释划分、稳定性约束与表达能力之间权衡，复杂度随规则数和状态维数增长；可用文本未列出具体损失、超参数和实验数值。"
+      },
+      "affiliations": [
+        "Istanbul Technical University"
+      ],
+      "affiliations_text": "Istanbul Technical University",
+      "score": 4.573646816938927,
+      "score_text": "4.6"
+    },
+    {
+      "id": "2612.15504v1",
+      "rank": 7,
+      "section": "deep",
+      "paper_id": "2026/12/12/261215504v1-cable-constraint-fusion-for-gnss-denied-multi-vessel-towing-distributed-load-pose-estimation-and-the-price-of-staleness",
+      "source": "arxiv",
+      "title": "Cable-Constraint Fusion for GNSS-Denied Multi-Vessel Towing: Distributed Load-Pose Estimation and the Price of Staleness",
+      "authors": [
+        "Hadi Hajieghrary"
+      ],
+      "authors_text": "Hadi Hajieghrary",
+      "abstract": "Autonomous vessels towing a shared load through a confined harbor cannot measure the load pose: quay walls block satellite positioning, and no vessel sees the load. The towing cables supply that measurement: a taut cable turns a vessel's odometry into the load's motion through a locally computable map, and a distributed filter fuses $τ$-stale packets from neighbors into the estimate. Two results follow. The residual ambiguity is exactly one global $SE(2)$ gauge no fusion rule can remove, so one absolute fix at one vessel corrects the whole fleet through packet exchange alone. More surprising: delayed fusion pays a first-order price for staleness, not the smooth, second-order cost expected, set by the transport mismatch the lag commits between reconstructions---steepest at the lags assumed safe. We derive this exactly, prove the first-order expansion under stated conditions, and confirm it event by event on two numerically independent plants. The remedy, three extra scalars per packet, provably halves the leading coefficient under smooth motion and empirically removes $45$--$71\\%$ of the excess on the reduced plant, $15$--$27\\%$ on the multibody plant. The coefficients are architecture-specific and simulation-only; the estimator assumes co-located attachments while the multibody plant retains $3.24$--$\\SI{4.00}{\\meter}$ offsets.",
+      "url": "http://arxiv.org/abs/2612.15504v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.15504v1",
+      "tldr": "A distributed filter using taut-cable constraints enables GNSS-denied multi-vessel towing fleets to estimate a shared load’s pose up to a single global \\(SE(2)\\) gauge correctable by one absolute fix, while delayed neighbor packets incur an unexpected first-order staleness cost that a three-scalar-per-packet correction can substantially reduce.",
+      "detailed_reading": {
+        "motivation": "在受限港口中，多艘自主船共同拖曳同一重载时，岸壁遮挡卫星定位且没有船只能直接看到负载，因此负载位姿不可测；论文旨在利用拖缆约束和船间延迟数据包，在GNSS拒止下实现分布式负载位姿估计，并量化通信延迟（陈旧性）的代价。",
+        "method": "方法将张紧拖缆视为约束：由单船自身里程计与可观测的缆向通过局部可计算映射把船体运动转换为负载运动，再用分布式滤波器融合邻居发来的τ步陈旧数据包，形成DIEKF-Σ估计；分析上把残余不确定性刻画为一个全局SE(2)规范自由度，并推导延迟融合的陈旧性代价及其一阶展开。并提出每包仅增加三个标量的补偿方案，用于降低陈旧性主导误差。",
+        "result": "残余模糊性恰为一个全局SE(2)规范，任何融合规则都不能消除，因此一艘船获得一次绝对定位（位置与航向同时）即可通过数据包交换校正整个船队；延迟融合的陈旧性代价是一阶而非预期的二阶平滑代价，且在被视为安全的滞后附近最陡。三标量补偿在平滑运动下可证明将主导系数减半，在缩减平台上实证去除45%–71%的超额误差，在多体平台上去除15%–27%，并在两个数值独立平台上逐事件验证。",
+        "conclusion": "拖缆本身可以提供负载位姿信息，船间仅交换普通延迟数据包即可维持相互一致的估计；通信延迟存在可量化的一阶代价，可通过每包三个额外标量显著缓解，但系数依赖架构且仅来自仿真。方法未闭环控制，假设缆绳保持张紧、评估配置中连接点共位，多体平台仍有3.24–4.00 m偏移，需在实际集成前补充作业精度要求与验证。",
+        "key_details": "关键实现细节包括：输入为各船里程计、缆向观测和带时间戳的邻居数据包，需把时间戳对齐到共享时基（容差见附录配置）；无需船间测距；绝对修正必须同时提供位置和航向，仅有位置不能消除航向规范分量。分析给出陈旧性代价的精确表达式和一阶展开条件，并用两个数值独立平台逐事件复核；补偿仅需每包三个标量。局限为系数架构特定、仅仿真、假设拖缆张紧与共位连接，多体平台连接偏移3.24–4.00 m，且估计未接入控制器。"
+      },
+      "affiliations": [
+        "Georgia Institute of Technology"
+      ],
+      "affiliations_text": "Georgia Institute of Technology",
+      "score": 4.552430158882117,
+      "score_text": "4.6"
+    },
+    {
+      "id": "2612.15527v1",
+      "rank": 8,
+      "section": "deep",
+      "paper_id": "2026/12/12/261215527v1-beyond-099-practical-discount-factor-selection-in-production-control",
+      "source": "arxiv",
+      "title": "Beyond 0.99: Practical Discount Factor Selection in Production Control",
+      "authors": [
+        "Tobias Bosse",
+        "Darius Kiabi",
+        "Christophe Senger",
+        "Andrej Gisbrecht"
+      ],
+      "authors_text": "Tobias Bosse, Darius Kiabi, Christophe Senger, Andrej Gisbrecht",
+      "abstract": "In discounted Markov Decision Processes, selecting the discount factor is a practical bottleneck when the objective is steady-state production performance. Exact threshold results show that sufficiently large discount factors yield average- and Blackwell-optimal policies, but these results do not provide an operational selection rule for industrial models with large state spaces. This paper addresses that gap for a reentrant-flow production control problem. We combine policy iteration with a guided search over the discount factor and evaluate each resulting policy by steady-state throughput. We connect this search strategy to Blackwell-optimality theory and show the runtime-accuracy trade-off near a discount factor of one.",
+      "url": "http://arxiv.org/abs/2612.15527v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.15527v1",
+      "tldr": "The paper proposes a guided discount-factor search combined with policy iteration for reentrant-flow production control, linking it to Blackwell-optimality theory and evaluating policies by steady-state throughput to balance accuracy and runtime near γ = 1.",
+      "detailed_reading": {
+        "motivation": "在折扣马尔可夫决策过程中，当目标是稳态生产性能时，折扣因子的选择是一个实际瓶颈。精确阈值理论表明足够大的折扣因子可得到平均最优和Blackwell最优策略，但没有为状态空间很大的工业模型提供可操作的选取规则。常规取γ=0.99可能使稳态吞吐低于可达水平，而把γ推到接近1又会显著增加策略迭代成本，因此需要兼顾稳态性能与计算代价的折扣因子选择方法。",
+        "method": "论文研究两机器再入流生产系统M1→M2→M1，含有限缓冲区B1和B2、离散时间、确定性加工时长1、2、1，以及几何故障与修复过程，MTTF=100步、MTTR=10步，对应每步故障概率0.01和修复概率0.1；状态为(b1,b2,α1,α2,ip)，N=12时得到1252个可行状态，交付奖励为1、否则为0，稳态吞吐按TP(π)=Σ_s μ^π(s)w(s)计算。基线是对预设折扣因子网格逐点运行折扣策略迭代，记录折扣最优策略π_γ、其稳态吞吐TP(π_γ)和运行时间。引导搜索从γ=0.99向1推进，采用热启动策略迭代：在新网格点先用前一γ的最优策略初始化，执行一次策略评估和一次贪心改进以低成本检测策略是否变化；若策略变化则运行热启动策略迭代、计算TP并更新膝点统计，否则跳过该点。膝点定义为TP(π_γ)对γ二阶导数最负的网格点，即以每单位γ增加的边际吞吐下降最剧烈处；当后续P个网格点的二阶导数不再更负时停止并返回目前最优策略。为验证该方法，论文还在[0.99,1)上用二分法估计Blackwell折扣因子：对每个测试γ计算折扣最优策略和吞吐差距ΔTP(γ)=TP(π*)-TP(π_γ)，若ΔTP(γ)=0则判为位于Blackwell侧，二分直至区间宽度不超过10^-12，取最终右端点为γ_BW*估计。",
+        "result": "实验显示稳态吞吐TP(π_γ)随γ总体单调不降：较低γ处出现较大台阶式提升，随后进入改善很小或没有改善的平台段，再逐渐逼近最佳观测值；靠近γ=1时进入Blackwell最优区域，进一步提高γ不再改善稳态吞吐。策略转移点表明折扣最优策略随γ接近1而改变，且较大改进倾向于出现在较低γ处，高γ处增益通常更小。热启动降低了策略迭代计算成本，引导搜索通过膝点停止规则在不必扫完整网格的情况下找到兼顾吞吐与运行时的折扣因子，并与二分估计的Blackwell阈值及达到指定最优性差距目标的折扣因子进行对比。",
+        "conclusion": "论文把Blackwell最优性理论应用到生产控制MDP，表明折扣优化与稳态吞吐之间的联系在有限生产MDP中可利用，γ=0.99并非普遍足够，接近1的Blackwell阈值又可能计算代价过高。提出的引导搜索以热启动策略迭代、膝点检测和耐心停止规则在实际运行时间与稳态性能之间取得平衡，可作为生产MDP中折扣因子选择的实用启发式。该方法依赖吞吐随γ单调增加这一经验规律，且不提供最坏情况下的最优性差距保证，因此适合作为可复现的工程选择规则而非精确阈值替代。",
+        "key_details": "关键实现包括有限MDP建模、稀疏转移矩阵与稀疏线性求解稳态分布、二元交付奖励、用策略迭代求折扣最优策略并把优化目标与评估指标分离；引导搜索使用从γ=0.99向1的预定义网格、前一γ策略热启动、单步策略评估加贪心改进检测平坦区、二阶导数膝点与耐心参数P停止；Blackwell阈值验证用[0.99,1)二分，吞吐差距ΔTP=0判据，终止容差10^-12。复杂度约束来自策略迭代随1/(1-γ)增长（至多模型规模因子），因此大γ成本高；方法局限是膝点停止为启发式、无最优性差距最坏保证、单调性并非所有有限MDP成立，且结果依赖所研究生产模型结构与参数。实验环境为16核Intel Core Ultra 7 165H、32 GB RAM、Python 3.13、NumPy和SciPy。"
+      },
+      "affiliations": [
+        "Robert Bosch GmbH",
+        "Karlsruhe Institute of Technology"
+      ],
+      "affiliations_text": "Robert Bosch GmbH, Karlsruhe Institute of Technology",
+      "score": 4.448535159215923,
+      "score_text": "4.4"
+    },
+    {
+      "id": "2612.15538v1",
+      "rank": 9,
+      "section": "deep",
+      "paper_id": "2026/12/12/261215538v1-optimal-accuracy-dependence-for-markovian-fixed-point-computation-in-banach-spaces",
+      "source": "arxiv",
+      "title": "Optimal Accuracy Dependence for Markovian Fixed-Point Computation in Banach Spaces",
+      "authors": [
+        "Dhruv Sarkar",
+        "Vaneet Aggarwal"
+      ],
+      "authors_text": "Dhruv Sarkar, Vaneet Aggarwal",
+      "abstract": "We study approximate fixed-point computation for a non-expansive operator on an arbitrary Banach space from one continuing finite-state Markov chain. In the exact-state oracle model, the mean operator is the stationary mixture $Tx=\\sum_sπ(s)H(x,s)$, and observing state $s$ allows exact evaluation of the deterministic component map $H(\\cdot,s)$ at chosen query points. We propose a two-phase method that estimates the stationary law, reconstructs the empirical operator through support-cover blocks, and runs a Tikhonov-regularized recursion whose successive displacements contract in the original norm. The method attains $\\widetilde O(\\eps^{-2})$ transition complexity in expectation and with high probability, including in nonsmooth sup and block-sup geometries. Matching $Ω(\\eps^{-2})$ lower bounds hold for arbitrary adaptive randomized algorithms, both for target-$\\eps$ expected residual and at any fixed failure probability $\\del<3/8$. Thus the optimal accuracy exponent is $2$ for finite observable state spaces with exact conditional component maps.",
+      "url": "http://arxiv.org/abs/2612.15538v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.15538v1",
+      "tldr": "For approximate fixed-point computation of a non-expansive operator on a Banach space observed through a finite-state Markov chain, the paper proposes a two-phase method—estimating the stationary law, reconstructing the empirical operator, and applying a Tikhonov-regularized recursion—that achieves the optimal \\(\\widetilde O(\\varepsilon^{-2})\\) transition complexity, matching lower bounds.",
+      "detailed_reading": {
+        "motivation": "研究在一条持续有限状态马尔可夫链观察下，任意 Banach 空间中非扩张算子的近似不动点计算，目标是在原范数下使残差不超过 ε。已有最接近的 Markovian PAGE-Halborn 类方法在一般有限维 Banach 几何（包括非光滑 sup 与 block-sup）只给出 Õ(ε^-3) 转移复杂度，因此核心问题是三次幂是否是非光滑 Banach 几何中不可避免的代价，还是持续维护随机算子估计造成的伪影。",
+        "method": "方法采用两阶段方案：先用初始轨迹段估计平稳分布 q，形成经验算子 T_q x = Σ_s q(s)H(x,s)；再通过 support-cover 块推进同一条链，使经验支撑中每个状态在检查点被观察到，从而精确评估有限和 T_q。随后运行带锚点 x0 的 Tikhonov 正则递归 G_q(x)=(T_q x+λx0)/(1+λ)，并利用标量 Poisson 方程控制经验平稳律、加权 Cauchy-Schwarz 将标量误差转化为逐点与差分扰动，在 Lχ_π(q,π)<λ 时使相邻位移在原范数下收缩。",
+        "result": "该两阶段方法在期望和高概率下均达到 Õ(ε^-2) 转移复杂度，覆盖非光滑 sup 与 block-sup 几何；对任意自适应随机算法，在目标 ε 期望残差和任意固定失败概率 δ<3/8 下均证明匹配的 Ω(ε^-2) 下界。因此，在有限可观察状态空间且条件分量映射可精确评估的模型中，最优精度指数为 2，相较最接近的一般 Banach Markovian 保证将主导指数从 3 改进到 2。",
+        "conclusion": "三次幂并非该有限状态精确状态 oracle 模型的内在限制，而是持续传播向量值随机算子误差所导致的次优结果。论文通过将统计估计与 Banach 几何递归分离，先学习平稳混合权重再确定性求解经验算子，从而在保持单条持续轨迹的同时获得阶数最优的 ε^-2 依赖。",
+        "key_details": "关键假设包括非扩张均值算子且有不动点、锚点到某不动点距离 R、有限不可约非周期外生马尔可夫链满足几何混合参数 C_mix、ρ 与最小平稳质量 π_min；信息模型允许同状态多点查询并精确评估 H(·,s)。误差控制使用加权卡方距离 χ_π(q,π)、标量 Poisson 集中和 Tikhonov 参数 λ 超过 Lχ_π(q,π)，复杂度还依赖状态数上界 m、Poisson 常数 U、覆盖检查点间距 t_cov 与支撑存储。局限性在于结论依赖有限可观察状态、条件分量精确可评估以及实例相关混合常数和最小平稳概率，support-cover 的存储与状态空间依赖仍是额外代价。"
+      },
+      "affiliations": [
+        "Purdue University",
+        "Massachusetts Institute of Technology"
+      ],
+      "affiliations_text": "Purdue University, Massachusetts Institute of Technology",
+      "score": 4.424949911231118,
+      "score_text": "4.4"
+    },
+    {
+      "id": "2612.15523v1",
+      "rank": 10,
+      "section": "deep",
+      "paper_id": "2026/12/12/261215523v1-constraint-induced-estimation-sheaves-for-decentralized-load-pose-estimation-in-gnss-denied-multi-vessel-towing",
+      "source": "arxiv",
+      "title": "Constraint-Induced Estimation Sheaves for Decentralized Load-Pose Estimation in GNSS-Denied Multi-Vessel Towing",
+      "authors": [
+        "Hadi Hajieghrary"
+      ],
+      "authors_text": "Hadi Hajieghrary",
+      "abstract": "A fleet towing a load through taut cables in a GNSS-denied harbor has no absolute frame or fusion center: each agent has drifting odometry and senses only its own cable direction. We treat the cable constraint as organizing joint estimation rather than as a disturbance. It trivializes the agent-frame bundle over the shape torus, and its induced adjoints are locally computable restriction maps of a cellular estimation sheaf. This sheaf is isomorphic to the constant $\\se$ sheaf through a mechanics-supplied vertex-wise transformation, enabling load beliefs to be compared without an absolute frame. Its static fusion kernel encodes exactly one global $\\SE$ gauge: a full-pose anchor removes it, whereas a position-only anchor leaves one rotation about the pinned point. The metric sets the fusion rate: under a pullback metric, the sheaf Laplacian is similar to the graph Laplacian and fusion matches the graph rate, whereas a shape-blind Euclidean metric incurs a closed-form worst-case slowdown reaching a factor of $146$ at deployment cable lengths. A distributed invariant filter realizes the construction; its frozen fixed-gain surrogate contracts on a declared subspace transverse to the gauge, under a coercivity condition that fails on the shape block pointwise and along the own-heading direction, which no cable channel observes. Under frozen shapes, composing lagged transports without restriction maps can make traversal order matter. For a two-agent round trip, the defect is a bounded, periodic pure translation with exact closed-form amplitude; interleaving the maps removes it at every order. We verify predictions on the reduced plant, with selected robustness claims evaluated on an independent, non-reduced plant.",
+      "url": "http://arxiv.org/abs/2612.15523v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.15523v1",
+      "tldr": "The paper models taut-cable constraints in GNSS-denied multi-vessel towing as a cellular estimation sheaf isomorphic to the constant SE(2) sheaf, enabling decentralized, anchor-free load-pose fusion and yielding a distributed invariant filter whose gauge structure, metric-dependent convergence rate, and message-ordering effects are characterized and numerically validated.",
+      "detailed_reading": {
+        "motivation": "在GNSS拒止的港口中，多船通过绷紧缆绳拖曳负载，系统既没有绝对参考系也没有融合中心，各智能体只有漂移的里程计，并且只能感知自身缆绳方向。本文的出发点是不再把缆绳约束当作扰动，而把它作为组织联合估计的结构性先验，以便在无绝对框架条件下实现去中心化的负载位姿估计。",
+        "method": "把缆绳约束用于构建胞腔估计层：在形状环面上，智能体坐标系丛被平凡化，约束诱导的伴随映射成为可局部计算的限制映射；再借助力学给出的逐顶点变换证明该层与常值 se(2) 层同构，使各智能体的负载信念无需绝对参考系即可比较。静态融合核恰好编码一个全局 SE(2) 规范自由度：全位姿锚点可消除它，仅位置锚点则残留绕锚定点的旋转。在拉回度量下，层拉普拉斯与图拉普拉斯相似，融合速率与图速率一致；用分布式不变滤波器实现该构造，并以冻结增益的替代系统在横截于规范自由度的子空间上证明收缩性。",
+        "result": "理论预测在降阶被控对象上得到验证：拉回度量下层拉普拉斯与图拉普拉斯相似，融合速率与图速率相同；而忽略形状的欧氏度量会带来闭式最坏情形减速，在部署缆长下达到 146 倍。收缩性所依赖的强制性条件在形状块上逐点失效，并沿未被任何缆绳通道观测的自航向方向失效。冻结形状下若不加限制映射而直接复合滞后传输，遍历顺序会影响结果；对两智能体往返，该缺陷是有界周期纯平移且幅度有闭式表达，交错施加映射可在任意阶消除它；部分鲁棒性结论在独立的非降阶被控对象上评估。",
+        "conclusion": "缆绳约束可以作为去中心化估计的组织原则，由此构造的估计层在无绝对框架、无融合中心的GNSS拒止拖曳场景中给出规范自由度明确、融合速率可分析的负载位姿融合方案。度量选择决定融合速率，锚点类型决定残留规范自由度，传输顺序需用交错映射处理。结论主要建立在降阶模型验证与选择性非降阶鲁棒性检验之上，推向工程部署仍需更全面的实尺度验证。",
+        "key_details": "输入为各智能体的漂移里程计与自身缆绳方向观测，状态在形状环面上参数化，待估量取值于 SE(2)，融合核的零空间维数对应规范自由度。关键先验是缆绳约束诱导的限制映射与力学给出的逐顶点变换；关键量包括拉回度量与形状无关的欧氏度量对比、层拉普拉斯与图拉普拉斯的相似性、固定增益冻结替代系统的收缩性与强制性条件。限制映射可局部计算、无需融合中心；局限包括形状块上强制性逐点失效、自航向不可观测、仅位置锚点残留旋转，以及滞后传输下的顺序依赖。"
+      },
+      "affiliations": [
+        "Georgia Institute of Technology"
+      ],
+      "affiliations_text": "Georgia Institute of Technology",
+      "score": 4.414534267262224,
+      "score_text": "4.4"
+    },
+    {
+      "id": "2612.15537v1",
+      "rank": 1,
+      "section": "quick",
+      "paper_id": "2026/12/12/261215537v1-air-ground-cooperative-mobile-rotatable-antenna-arrays-for-reliable-post-disaster-uav-delivery",
+      "source": "arxiv",
+      "title": "Air-Ground Cooperative Mobile Rotatable Antenna Arrays for Reliable Post-Disaster UAV Delivery",
+      "authors": [
+        "Ping Huang",
+        "Bin Duo",
+        "Junsong Luo",
+        "Hengqi Hu",
+        "Jin Ning",
+        "Xiaojun Yuan"
+      ],
+      "authors_text": "Ping Huang, Bin Duo, Junsong Luo, Hengqi Hu, Jin Ning, Xiaojun Yuan",
+      "abstract": "We consider an unmanned aerial vehicle (UAV)-enabled post-disaster emergency supply delivery scenario, where damaged terrestrial infrastructure and obstructed radio propagation make it difficult to maintain reliable command-and-control (C2) connectivity for delivery UAVs (D-UAVs). To address this challenge, we propose an air-ground cooperative mobile rotatable antenna array (RAA) system. The system comprises an RAA-equipped unmanned ground vehicle (UGV) that performs delivery tasks and provides C2 support for the D-UAVs, and an RAA-equipped UAV base station (UAV-BS) that provides complementary C2 support for the D-UAVs. To balance C2 assurance and delivery performance in post-disaster, we optimize UGV/D-UAV delivery task assignment and visit sequencing, D-UAVs/UGV/UAV-BS trajectories, RAA-element assignment and array orientation of UGV and UAV-BS, accounting for the minimum signal-to-noise ratio (SNR) across all C2 links, mission completion time, task lateness, and propulsion energy. To handle combinatorial delivery planning and trajectory--RAA orientation coupling, we propose a C2-aware feasibility-driven genetic algorithm--alternating optimization (CF-GAAO) solution. Under a severe fade margin representative of challenging post-disaster propagation environments, it maintains a mean minimum C2 SNR of $16.82$ dB with only $0.023\\%$ outage, outperforming the benchmark schemes.",
+      "url": "http://arxiv.org/abs/2612.15537v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.15537v1",
+      "tldr": "This paper proposes an air-ground cooperative mobile rotatable antenna array system—using an RAA-equipped UGV and UAV base station to support delivery UAVs’ command-and-control links—and jointly optimizes task assignment, trajectories, and antenna orientations via a CF-GAAO algorithm to maintain reliable C2 connectivity and timely post-disaster delivery under severe fading.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of Electronic Science and Technology of China",
+        "Chengdu University of Technology"
+      ],
+      "affiliations_text": "University of Electronic Science and Technology of China, Chengdu University of Technology",
+      "score": 4.3290835820522515,
+      "score_text": "4.3"
+    },
+    {
+      "id": "2612.15541v1",
+      "rank": 2,
+      "section": "quick",
+      "paper_id": "2026/12/12/261215541v1-hq-pidt-a-hybrid-quantum-physics-informed-decision-transformer-for-resilient-distribution-system-restoration-under-uncertainty",
+      "source": "arxiv",
+      "title": "HQ-PIDT: A Hybrid Quantum Physics-Informed Decision Transformer for Resilient Distribution System Restoration Under Uncertainty",
+      "authors": [
+        "Hong Zhao",
+        "Jin Wei-Kocsis",
+        "Irfan Ullah",
+        "Karen L Butler-Purry"
+      ],
+      "authors_text": "Hong Zhao, Jin Wei-Kocsis, Irfan Ullah, Karen L Butler-Purry",
+      "abstract": "Distribution system restoration (DSR) requires sequential switching decisions that restore loads while satisfying physical and operational constraints. Deep reinforcement learning (DRL)-based methods have shown promise for DSR, but their data-intensive training process and limited long-horizon reasoning capability can restrict their effectiveness in large-scale and complex distribution systems. Decision transformer (DT)-based methods provide an alternative by modeling restoration as a trajectory-conditioned sequence prediction problem. However, conventional transformer attention mechanisms still face challenges in extracting stable and informative trajectory representations from noisy and time-varying system observations. To address this challenge, this paper proposes a hybrid quantum physics-informed decision transformer (HQ-PIDT) for DSR under dynamic and uncertain operational conditions. The key innovation of HQ-PIDT is a hybrid quantum fidelity-based multi-head self-attention mechanism that embeds parameterized quantum circuits into query-key-value projection and uses quantum-state fidelity to compute attention similarity. This design enables restoration contexts to be represented and compared through quantum-state-overlap-based representations while preserving the autoregressive structure of causal transformers. Evaluations on three distribution-system test feeders show that HQ-PIDT achieves more reliable optimal or near-optimal restoration outcomes than a physics-informed DT baseline and two DRL baselines under constrained, dynamic, and noisy-input scenarios.",
+      "url": "http://arxiv.org/abs/2612.15541v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.15541v1",
+      "tldr": "The paper proposes HQ-PIDT, a hybrid quantum physics-informed decision transformer that uses parameterized quantum circuits and quantum-state fidelity in multi-head self-attention to enable resilient distribution system restoration under uncertainty, outperforming physics-informed DT and DRL baselines on multiple test feeders.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Texas A&M University",
+        "Purdue University"
+      ],
+      "affiliations_text": "Texas A&M University, Purdue University",
+      "score": 4.251197134279704,
+      "score_text": "4.3"
+    },
+    {
+      "id": "2612.15533v1",
+      "rank": 3,
+      "section": "quick",
+      "paper_id": "2026/12/12/261215533v1-algorithms-for-parking-and-dispatching-electric-buses",
+      "source": "arxiv",
+      "title": "Algorithms for Parking and Dispatching Electric Buses",
+      "authors": [
+        "Michelle Döring",
+        "Lara Kursawe",
+        "Jurek Sander",
+        "George Skretas"
+      ],
+      "authors_text": "Michelle Döring, Lara Kursawe, Jurek Sander, George Skretas",
+      "abstract": "Efficient depot management is essential for reliable public transport operations. It requires the assignment of arriving vehicles to parking positions in real time so that they can later be dispatched to scheduled trips. The transition to electric bus fleets introduces additional operational challenges, as parking decisions must also account for charging infrastructure, battery state of charge, and charging time. Existing approaches address these constraints only partially and have mostly been evaluated only on artificial or relatively small datasets. In this paper, we study the Electric Bus Dispatching Problem (EBDP), whose objective is to minimise the number of scheduled departures that cannot be served by a suitable vehicle. We develop a modular heuristic framework, along with an integer linear programming formulation, to provide benchmark solutions for evaluating heuristic performance. Our algorithms are assessed using real-world operational data from a German public transport company. The proposed heuristics consistently produce optimal or near-optimal solutions. Furthermore, a small number of failures persist even when key resource constraints, such as depot parking capacity and charging rates, are substantially relaxed. Our analysis shows that these failures arise primarily from structural mismatches between vehicle arrivals and departure requirements rather than from physical depot limitations. These findings demonstrate that efficient real-time dispatching algorithms can maintain high service levels in electric bus depots while also providing new insights into the operational factors that limit depot performance.",
+      "url": "http://arxiv.org/abs/2612.15533v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.15533v1",
+      "tldr": "The paper formulates the Electric Bus Dispatching Problem, develops modular heuristic algorithms plus an ILP benchmark, and shows on real German depot data that these methods achieve optimal or near-optimal real-time parking and dispatching, with remaining failures driven mainly by arrival–departure mismatches rather than charging or parking capacity limits.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of Potsdam"
+      ],
+      "affiliations_text": "University of Potsdam",
+      "score": 3.8264316494218864,
+      "score_text": "3.8"
+    },
+    {
+      "id": "2612.15553v1",
+      "rank": 4,
+      "section": "quick",
+      "paper_id": "2026/12/12/261215553v1-a-data-efficient-physics-informed-reduced-order-thermal-model-for-an-electronic-control-unit-of-an-electromechanical-brake-system",
+      "source": "arxiv",
+      "title": "A Data-Efficient Physics-Informed Reduced Order Thermal Model for an Electronic Control Unit of an Electromechanical Brake System",
+      "authors": [
+        "Neelakantan Padmanabhan",
+        "John Neely"
+      ],
+      "authors_text": "Neelakantan Padmanabhan, John Neely",
+      "abstract": "A physics-informed reduced-order thermal model (ROM) for the electronic control unit (ECU) of an electromechanical braking (EMB) system is developed. The model predicts the case temperatures of the inverter MOSFETs as well as the surface temperatures of the printed circuit board assembly (PCBA). The proposed ROM is based on the Lumped Parameter Linear Superposition (LPLSP) methodology. Previous implementations of the LPLSP framework were primarily developed for simulation-based systems exhibiting linear or piecewise-linear behavior. In contrast, the present work extends the methodology to experimentally measured systems in which both the inputs and outputs are affected by inherent nonlinearities, including sensor noise, switching-induced power fluctuations, motor dithering, and other operational effects. A physics-informed power dissipation model and a single-shot parameter estimation framework are introduced to enable direct model development from transient experimental measurements. The resulting ROM predicts temperatures with mean absolute percentages errors below 6.1 % of measured test data across a wide range of operating conditions. The time required for model development is on the order of $O(10^1)$ s, while temperature prediction for previously unseen operating profiles requires only $O(10^0)$ s. The proposed approach provides a computationally efficient and accurate thermal modeling framework for experimentally measured systems and is well suited for reliability assessment, durability studies, life-cycle analysis, and accelerated product development.",
+      "url": "http://arxiv.org/abs/2612.15553v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.15553v1",
+      "tldr": "The paper develops a data-efficient, physics-informed lumped-parameter linear-superposition reduced-order thermal model that uses a physics-based MOSFET power-loss model and single-shot parameter estimation from transient experimental data to accurately and rapidly predict inverter MOSFET and PCBA temperatures in an electromechanical brake ECU, achieving mean absolute percentage errors below 6.1%.",
+      "detailed_reading": null,
+      "affiliations": [
+        "ZF"
+      ],
+      "affiliations_text": "ZF",
+      "score": 3.803205620614283,
+      "score_text": "3.8"
+    },
+    {
+      "id": "2612.15559v1",
+      "rank": 5,
+      "section": "quick",
+      "paper_id": "2026/12/12/261215559v1-a-selection-principle-for-submodular-potential-mean-field-games",
+      "source": "arxiv",
+      "title": "A selection principle for submodular potential mean field games",
+      "authors": [
+        "Samuel Daudin",
+        "Joe Jackson",
+        "Benjamin Seeger"
+      ],
+      "authors_text": "Samuel Daudin, Joe Jackson, Benjamin Seeger",
+      "abstract": "We study a general class of mean field games (MFGs) with idiosyncratic noise. It is well-known that, if the cost functionals are not monotone, then the MFG may admit multiple equilibria, even if equilibria for the corresponding finite-player games are unique. This leads to a natural question: do the equilibria for the finite player games have a limit as the number of players tends to infinity, and, if so, which MFG equilibrium is selected in the limit? While a general answer to this question seems difficult to obtain, it is tempting to conjecture for potential MFGs, that is, MFGs whose equilibria are the critical points of a corresponding mean field control (MFC) problem, that only the minimizers of the MFC problem arise in the limit. In this paper, we verify the conjecture for a class of submodular potential MFGs, at least for a generic set of initial conditions.",
+      "url": "http://arxiv.org/abs/2612.15559v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.15559v1",
+      "tldr": "This paper proves, for a class of submodular potential mean field games with idiosyncratic noise and for a generic set of initial conditions, the conjecture that the mean field game equilibria selected in the finite-player limit are precisely the minimizers of the associated mean field control problem.",
+      "detailed_reading": null,
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 3.7525515107155822,
+      "score_text": "3.8"
+    },
+    {
+      "id": "2612.15519v1",
+      "rank": 6,
+      "section": "quick",
+      "paper_id": "2026/12/12/261215519v1-model-free-osp-by-encoding-spectral-sensitivity-and-modal-assurance-redundancy-as-a-quadratic-unconstrained-binary-optimisation-problem",
+      "source": "arxiv",
+      "title": "Model-Free OSP by Encoding Spectral Sensitivity and Modal Assurance Redundancy as a Quadratic Unconstrained Binary Optimisation Problem",
+      "authors": [
+        "Pranjal Tamuly",
+        "Enrique Garcia Macias",
+        "Filippo Ubertini",
+        "Stefano Ubertini"
+      ],
+      "authors_text": "Pranjal Tamuly, Enrique Garcia Macias, Filippo Ubertini, Stefano Ubertini",
+      "abstract": "Optimal sensor placement (OSP) for structural health monitoring requires selecting a small subset of measurement locations from a large candidate pool, yielding a combinatorial task whose number of possible configurations grows exponentially with pool size. Many established methods rely on greedy, non-backtracking selection strategies that may converge to local optima and may require a calibrated finite-element model. To alleviate these limitations, this paper formulates OSP as a Quadratic Unconstrained Binary Optimisation (QUBO) problem encoding two complementary data-driven objectives into a single symmetric matrix: spectral sensitivity, quantified by the integrated Welch power spectral density, and spectral redundancy, measured via a Spectral Modal Assurance Criterion (SMAC). The resulting QUBO is solved by classical Simulated Annealing (SA) with swap-based cardinality enforcement. The framework is tested on a planar truss, a three-dimensional shear building, and experimental data from a grandstand testbed. The results show that the proposed QUBO+SA matches the exhaustive optimum on the two benchmarks where brute-force verification is feasible and attains the lowest QUBO cost among all competing methods on the shear building, where exhaustive search is intractable. Furthermore, the proposed formulation is successfully validated using non-synchronous roving measurements, relaxing the need for a fully simultaneous sensor acquisition array, which is often impractical in large-scale civil structures. Overall, the proposed framework eliminates the need for finite-element models and mode-shape extraction, offering a unified data-driven methodology for identifying high-quality sensor configurations across large candidate sensor pools.",
+      "url": "http://arxiv.org/abs/2612.15519v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.15519v1",
+      "tldr": "The paper proposes a model-free, data-driven optimal sensor placement framework that encodes spectral sensitivity (integrated Welch PSD) and spectral redundancy (Spectral Modal Assurance Criterion) into a single QUBO solved by simulated annealing, eliminating finite-element models and mode-shape extraction while matching exhaustive optima on benchmark cases.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of Granada",
+        "University of Tuscia",
+        "University of Perugia"
+      ],
+      "affiliations_text": "University of Granada, University of Tuscia, University of Perugia",
+      "score": 3.711914851242839,
+      "score_text": "3.7"
+    },
+    {
+      "id": "2612.15563v1",
+      "rank": 7,
+      "section": "quick",
+      "paper_id": "2026/12/12/261215563v1-fractional-orienteering-problem-ant-colony-heuristic-and-application-to-tourist-trip-desig",
+      "source": "arxiv",
+      "title": "Fractional Orienteering Problem: Ant Colony Heuristic and Application to Tourist Trip Desig",
+      "authors": [
+        "Ondřej Sokol",
+        "Vladimír Holý"
+      ],
+      "authors_text": "Ondřej Sokol, Vladimír Holý",
+      "abstract": "We consider a variant of the orienteering problem that seeks to maximize the ratio of the total time spent at visited nodes to the total travel time. Since the objective function is expressed as a ratio of two linear functions, the problem can be formulated as an integer linear fractional program and subsequently linearized using the Charnes--Cooper transformation. To address larger instances, we develop an algorithm based on the ant colony metaheuristic, which can be applied in practice to efficiently solve the problem. The pheromone-based learning mechanism allows the algorithm to identify beneficial combinations of nodes that may not appear attractive when considered individually, making it particularly well suited to the structure of the problem. Finally, we illustrate the applicability of the model through a real-life example of tourist trip design.",
+      "url": "http://arxiv.org/abs/2612.15563v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.15563v1",
+      "tldr": "The paper introduces a fractional orienteering problem that maximizes the ratio of time spent at visited nodes to travel time, formulates it as an integer linear fractional program solvable via the Charnes–Cooper transformation, and develops an ant colony heuristic for larger instances with an application to tourist trip design.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Prague University of Economics and Business"
+      ],
+      "affiliations_text": "Prague University of Economics and Business",
+      "score": 3.7100342132912454,
+      "score_text": "3.7"
+    },
+    {
+      "id": "2612.15567v1",
+      "rank": 8,
+      "section": "quick",
+      "paper_id": "2026/12/12/261215567v1-beyond-the-virtual-battery-analogy-networked-workload-inventory-and-the-duration-dependent-grid-value-of-spatiotemporal-data-centre-flexibility",
+      "source": "arxiv",
+      "title": "Beyond the virtual-battery analogy: Networked workload inventory and the duration-dependent grid value of spatiotemporal data-centre flexibility",
+      "authors": [
+        "Fei Li",
+        "Hong Liu",
+        "Hailiang Luo",
+        "Ziyong Li",
+        "Li Zhu",
+        "Haichao Liu",
+        "Yuqi Shi"
+      ],
+      "authors_text": "Fei Li, Hong Liu, Hailiang Luo, Ziyong Li, Li Zhu, Haichao Liu, Yuqi Shi",
+      "abstract": "Computing queues are often treated as virtual batteries, although unfinished work is a service obligation rather than conserved electrical energy. We formulate migratable data-centre load as a networked inventory with cumulative admission-completion constraints, dynamic power usage effectiveness, migration friction and co-optimized regional dispatch. In 100 controlled realizations, joint spatiotemporal scheduling reduces grid operating cost by 7.00% (bootstrap 95% interval 6.94-7.05%), emissions by 6.09%, and curtailment by 53.0%. A trace-informed replay using Alibaba workloads and RTS-GMLC profiles across 52 non-overlapping windows reduces the operating objective by 0.85% (0.71-0.99%) and curtailment by 19.0%, while the facility-energy interval crosses zero. At 90% empirical coverage, ex-ante upward capacity declines from 14.69 MW at 1 h to 4.53 MW at 24 h, whereas downward firm capacity is zero. A separate diagnostic shows that selecting events after observing the response inflates apparent 1-h capacity by 32.56 MW upward and 203.77 MW downward. Moreover, a scalar-queue commitment overstates controlled 12-h capacity by 6.65 MW, with 13.6% nondeliverable energy; the state-of-charge abstraction also incurs 6.53% mean absolute energy drift. These results show that flexibility value is governed jointly by service stock, grid conditions and causal eligibility, and that impressive ex-post responses can disappear under reliability-oriented accreditation. Computing flexibility must therefore be accredited by direction, duration, location, baseline and recovery, not by a single battery rating.",
+      "url": "http://arxiv.org/abs/2612.15567v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.15567v1",
+      "tldr": "The paper argues that data-centre flexibility should be modeled and accredited as a deadline-constrained networked workload inventory—not a virtual battery—because its grid value depends jointly on direction, duration, location, baseline, and recovery, and ex-post responses can substantially overstate firm deliverable capacity.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Beijing University of Posts and Telecommunications",
+        "China Mobile Group Design Institute Co., Ltd."
+      ],
+      "affiliations_text": "Beijing University of Posts and Telecommunications, China Mobile Group Design Institute Co., Ltd.",
+      "score": 3.5449543254230176,
+      "score_text": "3.5"
+    },
+    {
+      "id": "2612.15503v1",
+      "rank": 9,
+      "section": "quick",
+      "paper_id": "2026/12/12/261215503v1-adaptive-estimation-architecture-for-behind-the-meter-pv-thermal-ev-and-battery-resources-using-physics-regularized-and-activity-aware-multi-task-disaggregation",
+      "source": "arxiv",
+      "title": "Adaptive Estimation Architecture for Behind-the-Meter PV, Thermal, EV, and Battery Resources using Physics-Regularized and Activity-Aware Multi-Task Disaggregation",
+      "authors": [
+        "Md Fazley Rafy",
+        "Anurag K. Srivastava"
+      ],
+      "authors_text": "Md Fazley Rafy, Anurag K. Srivastava",
+      "abstract": "Residential and commercial buildings within Power distribution system increasingly host rooftop photovoltaic (PV) generation, electric-vehicle (EV), and battery storage operating behind-the-meter (BTM). Electric utilities typically do not have direct visibility into the individual BTM resources, that impacts feeder loading, hosting capacity, voltage, and cold load pickup (CLPU). Existing BTM disaggregation methods separate at most two or three BTM resources, and the aggregate power-balance penalties commonly used to inject physics does not address component presence errors, and meter reconstruction may conceal inaccurate resource estimates. This paper proposes a physics-regularized, activity-aware multi-task framework that disaggregates 15-minute residential net-meter measurements into five possible BTM components: PV generation, thermal load, nonthermal load, EV charging, and battery power. Resource-level physical system information helps the PV estimate bounded by a solar-geometry clear-sky ceiling, the thermal estimate is conditioned on degree-hour and comfort-deadband priors, the battery estimate is coupled across time through a differentiable state-of-charge recurrence with efficiency and complementarity constraints, and sparse EV charging is reformulated as charging-event detection followed by conditional rate regression. A validation-frozen selector assigns the statistical or physics-structured source to each component, and a proposed cancellation-ratio diagnostic separates component fidelity from meter measurement consistency. Using data from Austin, TX, the developed algorithms reduces mean component MAE by 3.7%, PV MAE by 14.8%, and EV active-period MAE by 55.3%, raising charging-event F1 to 0.553 and lowering the EV energy error to 5.9%. Additionally, zero-shot evaluation using data from New York confirms that the PV and EV results are consistent.",
+      "url": "http://arxiv.org/abs/2612.15503v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.15503v1",
+      "tldr": "The paper proposes a physics-regularized, activity-aware multi-task framework that disaggregates 15-minute residential net-meter measurements into PV, thermal, nonthermal, EV, and battery power using resource-specific physical priors and a validation-frozen selector, improving component-level estimation accuracy—especially for PV and EV—over existing behind-the-meter disaggregation methods.",
+      "detailed_reading": null,
+      "affiliations": [
+        "West Virginia University"
+      ],
+      "affiliations_text": "West Virginia University",
+      "score": 3.480838742931722,
+      "score_text": "3.5"
+    },
+    {
+      "id": "2612.15603v1",
+      "rank": 10,
+      "section": "quick",
+      "paper_id": "2026/12/12/261215603v1-f-differential-privacy-auditing-without-distributional-assumptions",
+      "source": "arxiv",
+      "title": "$f$-Differential Privacy Auditing without Distributional Assumptions",
+      "authors": [
+        "Antti Koskela"
+      ],
+      "authors_text": "Antti Koskela",
+      "abstract": "Empirical auditing of differential privacy guarantees is commonly carried out by reducing a mechanism's output to a one-dimensional score and sweeping a threshold to infer whether a sample was used in training. Such a sweep is able to recover the full trade-off curve only if the score distributions have a monotone likelihood ratio. Notably, this is a property of the chosen score and not of the mechanism, and arbitrary post-processing does not generally preserve this property. Moreover, fitting a parametric trade-off curve to test points can produce invalid privacy lower bounds. Due to these reasons, most of the existing auditing methods may either lead to pessimistic lower bounds or give false lower bounds. We propose an auditing method that assumes neither monotonicity nor smoothness nor a parametric trade-off family, is able to accurately approximate the trade-off function and comes with high-confidence guarantees. On toy problems with non-monotone likelihood ratios and in black-box auditing of DP-SGD, it gives considerably tighter high-confidence bounds than threshold-based audits, whereas baselines without confidence guarantees can overstate the privacy loss.",
+      "url": "http://arxiv.org/abs/2612.15603v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.15603v1",
+      "tldr": "The paper proposes a high-confidence $f$-differential privacy auditing method that avoids monotonicity, smoothness, and parametric trade-off assumptions, yielding tighter valid privacy lower bounds than threshold-based and non-guaranteed baselines, especially when likelihood ratios are non-monotone.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Nokia Bell Labs"
+      ],
+      "affiliations_text": "Nokia Bell Labs",
+      "score": 3.2956618309934527,
+      "score_text": "3.3"
+    },
+    {
+      "id": "2612.15566v1",
+      "rank": 11,
+      "section": "quick",
+      "paper_id": "2026/12/12/261215566v1-efficient-panelization-of-non-convex-pcb-modules-based-on-a-nested-bi-level-optimization-method",
+      "source": "arxiv",
+      "title": "Efficient Panelization of Non-convex PCB Modules Based on a Nested Bi-level Optimization Method",
+      "authors": [
+        "Yuhang Liu",
+        "Ning Xu",
+        "Yu Chen"
+      ],
+      "authors_text": "Yuhang Liu, Ning Xu, Yu Chen",
+      "abstract": "The panelization of printed circuit board (PCB) is a variant of the classical two-dimensional irregular packing problem, where multiple PCBs are to be arranged in a \\emph{PANEL} to maximize the space utilization rate. To address this challenge efficiently, this paper proposes a heuristic-assisted differential evolution algorithm with double level constraint iterated local search (DE-DCILS), where a nested bi-level optimization scheme is deployed to optimizing both the orientations and the panelization mode of PCB modules, and a heuristic search process is further deployed to improve the space utilization rate. It is validated that the DE-DCILS outperforms the compared algorithms on the selected benchmark problems deriving from industrial cases, and numerical results also demonstrate that it can accommodate various \\emph{PANEL} settings to get the optimized panelizaiton results within a short runtime. The experimental results demonstrate that DE-DCILS exhibits superior performance in various scenarios of PCB panelization, thereby meeting the primary requirement of automated PCB panelization optimization in industry.",
+      "url": "http://arxiv.org/abs/2612.15566v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.15566v1",
+      "tldr": "The paper proposes DE-DCILS, a nested bi-level optimization method that combines differential evolution for PCB orientation search with double-level constraint iterated local search and dynamic maximal-space heuristics to efficiently maximize space utilization when panelizing non-convex PCB modules.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Wuhan University of Technology"
+      ],
+      "affiliations_text": "Wuhan University of Technology",
+      "score": 3.150669905390565,
+      "score_text": "3.2"
+    },
+    {
+      "id": "2612.15558v1",
+      "rank": 12,
+      "section": "quick",
+      "paper_id": "2026/12/12/261215558v1-predictive-thermal-management-for-liquid-cooled-bess-via-data-driven-modeling-and-ems-integration",
+      "source": "arxiv",
+      "title": "Predictive Thermal Management for Liquid-Cooled BESS via Data-Driven Modeling and EMS Integration",
+      "authors": [
+        "Bing Li",
+        "Ding Wang",
+        "Ke Wang"
+      ],
+      "authors_text": "Bing Li, Ding Wang, Ke Wang",
+      "abstract": "Battery Energy Storage Systems (BESS) require effective thermal management to ensure performance, safety, and longevity. This paper presents a practical AI-based thermal management framework that combines Energy Management System (EMS)-based battery thermal load prediction with data driven modeling of the cooling system. An AI model of the Liquid Cooling Unit (LCU) is developed to characterize its cooling capacity and power consumption under different operating states, environmental conditions, and control set-points. A supervisory control strategy, aware of battery State-of-Health (SOH), optimizes the cooling unit's operating modes and temperature set-points to minimize energy consumption and battery degradation. The framework features a high-level controller that uses the EMS dispatch plan to anticipate heat generation and proactively adjust LCU operation. The proposed approach aims to maintain battery temperature within the optimal range while reducing cooling power usage and slowing battery aging. Experimental results from a 5.11 MWh liquid-cooled BESS show up to 25 percent cooling energy reduction and 3 degree lower battery temperature compared with threshold-based control.",
+      "url": "http://arxiv.org/abs/2612.15558v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.15558v1",
+      "tldr": "The paper proposes an AI-based predictive thermal management framework for liquid-cooled BESS that integrates EMS-derived thermal-load forecasting, data-driven liquid-cooling-unit modeling, and SOH-aware supervisory optimization to proactively control cooling, achieving up to 25% cooling energy reduction and 3°C lower battery temperature versus threshold-based control in a 5.11 MWh system.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Midea Group"
+      ],
+      "affiliations_text": "Midea Group",
+      "score": 3.0350378337151924,
+      "score_text": "3.0"
+    },
+    {
+      "id": "2612.15628v1",
+      "rank": 13,
+      "section": "quick",
+      "paper_id": "2026/12/12/261215628v1-reasoning-about-the-wrong-request-chain-of-thought-and-harm-recognition-in-low-resource-african-languages",
+      "source": "arxiv",
+      "title": "Reasoning About the wrong Request: Chain-of-Thought and Harm Recognition in Low-Resource African Languages",
+      "authors": [
+        "Godwill Nkwain Nyong",
+        "Jema David Ndibwile"
+      ],
+      "authors_text": "Godwill Nkwain Nyong, Jema David Ndibwile",
+      "abstract": "Reading a model's chain-of-thought (CoT) is a promising way to oversee a model's behavior, but the evidence for it comes almost entirely from English. We asked whether CoT oversight still works when a user writes in a low-resource language like in Swahili or Kinyarwanda. Using 100 harmful and 100 matched harmless JailbreakBench requests in English, Swahili and Kinyarwanda, we study three small open models from two developers: two reasoning models (Qwen3-4B and Qwen3.5-4B) and one non-reasoning model that we prompt to reason (Tiny Aya Earth) and label each reasoning trace for whether it identifies the request and recognizes the harm. In both languages, models often misread a harmful request before they start reasoning, so their chain-of-thought reasons about the wrong request. A monitor that reads only the reasoning flags 85-89% of harmful English requests, but 47-67% of the same requests in Swahili and 45-60% in Kinyarwanda, while false-alarm rates stay low in all three languages. The gap depends on how well the model understands the language: the same model, Tiny Aya, understands 79% of the Swahili requests but none of the Kinyarwanda ones, and the monitor's gap grows from 18 to 42 points. Analysis shows that the misread word is usually the one that makes the request harmful, and that errors drift toward harmless meanings, such as malware read as antivirus software. The reasoning in these cases is not hiding anything: it is a faithful account of a misread request. We call this an unaware reframe and argue that CoT monitors should check before trusting what it says about harm.",
+      "url": "http://arxiv.org/abs/2612.15628v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.15628v1",
+      "tldr": "This paper shows that chain-of-thought monitors catch far fewer harmful requests in low-resource African languages like Swahili and Kinyarwanda than in English because models often misread the request and then faithfully reason about a harmless misinterpretation—a failure mode the authors call the “unaware reframe.”",
+      "detailed_reading": null,
+      "affiliations": [
+        "Carnegie Mellon University Africa"
+      ],
+      "affiliations_text": "Carnegie Mellon University Africa",
+      "score": 2.913621227467256,
+      "score_text": "2.9"
+    },
+    {
+      "id": "2612.15610v1",
+      "rank": 14,
+      "section": "quick",
+      "paper_id": "2026/12/12/261215610v1-safedecontam-risk-controlled-benchmark-decontamination",
+      "source": "arxiv",
+      "title": "SafeDecontam: Risk-Controlled Benchmark Decontamination",
+      "authors": [
+        "Chuhong Xu",
+        "Hang Xiao",
+        "Zhaoyi Li"
+      ],
+      "authors_text": "Chuhong Xu, Hang Xiao, Zhaoyi Li",
+      "abstract": "Benchmark corpus filtering requires an explicit operating point: permissive rules leave leakage in place, whereas aggressive rules delete legitimate related material. SafeDecontam is a source-level deletion rule applied after an upstream retriever returns candidate documents for known benchmark items. Its evidence adapter combines lexical similarity, constraint agreement, answer support, chronology, and page-level pooling; the scorer is fixed before calibration. For each source item, calibration applies an exact one-sided tolerance procedure to the largest score among retain-labeled candidates, and the method abstains when the clean calibration reservoir cannot support the requested collateral-deletion budget. We evaluate SafeDecontam on constructed pairs from public benchmark artifacts and on raw web-search evidence; in a blinded and adjudicated Massive Multitask Language Understanding (MMLU) audit, it achieves 81.71 percent recall, 100 percent precision, and 0.9894 area under the receiver operating characteristic curve (AUROC), with no clean removals among 71 items (one-sided 95 percent exact upper bound 4.13 percent). Recall drops on external benchmark families and a cross-lingual probe, so evidence coverage and calibration data must be established for each family. SafeDecontam is thus a corpus-deletion policy for retrieved candidates with an explicit damage budget and abstention condition; it does not establish model training exposure or score inflation.",
+      "url": "http://arxiv.org/abs/2612.15610v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.15610v1",
+      "tldr": "SafeDecontam is a risk-controlled, source-level benchmark decontamination policy that uses a fixed evidence scorer plus clean-only calibration to delete retrieved candidate documents under an explicit collateral-deletion budget—abstaining when calibration support is insufficient—and achieves 81.71% recall and 100% precision in a blinded MMLU audit, though it requires family-specific calibration and does not establish model training exposure or score inflation.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Sony Corporate of America",
+        "Intuit Inc.",
+        "Fortinet, Inc."
+      ],
+      "affiliations_text": "Sony Corporate of America, Intuit Inc., Fortinet, Inc.",
+      "score": 2.85362789614821,
+      "score_text": "2.9"
+    },
+    {
+      "id": "2612.15552v1",
+      "rank": 15,
+      "section": "quick",
+      "paper_id": "2026/12/12/261215552v1-pace-2026-solver-description-cherrypicker-a-heuristic-solver-for-the-maximum-agreement-forest-problem",
+      "source": "arxiv",
+      "title": "PACE 2026 Solver Description: CherryPicker, a Heuristic Solver for the Maximum Agreement Forest Problem",
+      "authors": [
+        "Jakub Dziura",
+        "Tomáš Masařík"
+      ],
+      "authors_text": "Jakub Dziura, Tomáš Masařík",
+      "abstract": "This document contains a short description of the solver CherryPicker for the Maximum Agreement Forest (MAF) problem, submitted to the heuristic and lower-bound tracks of the PACE Challenge 2026. The solver placed second in the lower-bound track and fourth in the heuristic track. The heuristic solver combines a small set of standard reduction rules---singleton elimination, common-cherry reduction, and a forced-pendant-cut rule---with an iterated local search (ILS). For the lower-bound track, the solver uses a column generation method.",
+      "url": "http://arxiv.org/abs/2612.15552v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.15552v1",
+      "tldr": "CherryPicker is a Maximum Agreement Forest solver that combines reduction rules with iterated local search for heuristic solutions and column generation for lower-bound certificates, placing second in the lower-bound track and fourth in the heuristic track at PACE 2026.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of Warsaw"
+      ],
+      "affiliations_text": "University of Warsaw",
+      "score": 2.7606702983895093,
+      "score_text": "2.8"
+    }
+  ],
+  "errors": []
+}
