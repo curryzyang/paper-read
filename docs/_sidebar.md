@@ -1,5 +1,7 @@
 - [首页](/README)
 
+- 2026-12-15
+  - [日报](/2026/12/15/README)
 - 2026-12-12
   - [日报](/2026/12/12/README)
   - [精读 · OOD-Aware Joint Prediction and Planning for Autonomous Driving with Contrastive Learning and Reconstruction-Based Filtering](/2026/12/12/261215629v1-ood-aware-joint-prediction-and-planning-for-autonomous-driving-with-contrastive-learning-and-reconstruction-based-filtering)
