@@ -1,0 +1,15 @@
+# GaussW: Momentum with Per-Weight Step Sizes from the Weight Distribution
+
+- 区域：速读区
+- 排名：7
+- 匹配度：3.8/10
+- 来源：arxiv
+- 作者：Muhammad Irfan
+- 机构：Unknown affiliation
+- 链接：[arXiv / Source](http://arxiv.org/abs/2612.23077v1) · [PDF](https://arxiv.org/pdf/2612.23077v1)
+
+## TLDR
+GaussW, which sets per-weight step sizes from each weight’s z-score in its tensor plus normalized momentum, shows promising exploratory results and beats SGD with half of AdamW’s optimizer state, but preregistered confirmation tests find no consistent overall advantage over AdamW across GPT, CIFAR-10, SST-2, and single-pass language modeling.
+
+## Abstract
+Adaptive optimizers set each weight's step size from a second-moment estimate of its gradient. We study a different signal: the weight's own position in its tensor. GaussW keeps a single momentum buffer, normalises the momentum to unit root-mean-square per tensor or per row, and multiplies each coordinate's step by a Gaussian of the weight's z-score, exp(-z^2/2tau^2), applied only to steps that move the weight away from the tensor mean. Without the Gaussian it reduces to normalised momentum SGD, which gives a direct ablation. In exploratory runs, GaussW reaches a lower validation loss than tuned AdamW on a small character-level GPT (1.448 against 1.496). A confirmation fixed in advance, with settings chosen on held-out data and 8 fresh seeds, does not reproduce an advantage: the 95% intervals of the paired difference to AdamW include zero on GPT, CIFAR-10 and SST-2, while GaussW beats SGD with momentum on all three and keeps half of AdamW's optimizer state. Removing the Gaussian makes GaussW worse on both from-scratch tasks. On a language model trained in a single pass over its data, where overfitting cannot help, AdamW is better than GaussW (test loss difference +0.044, interval [+0.036, +0.052]). A variant with gradient pre-normalisation and median-based z-scores, tested under a second pre-registration on 8 further seeds, is better than AdamW on CIFAR-10 (+0.59 points) but worse on the GPT and the language model, and tied on SST-2; on those seeds GaussW itself is also behind AdamW on the GPT and SST-2. No version of GaussW we tested is better than AdamW overall. All results are from small models.
