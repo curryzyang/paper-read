@@ -1,0 +1,15 @@
+# Tokenomics 1: The Arithmetic of Large Language Model Inference -- Roofline Limits, KV-Cache Economics, and What API Prices Reveal about Model Size
+
+- 区域：速读区
+- 排名：4
+- 匹配度：3.6/10
+- 来源：arxiv
+- 作者：Rajat Sainju
+- 机构：Argonne National Laboratory
+- 链接：[arXiv / Source](http://arxiv.org/abs/2612.19087v1) · [PDF](https://arxiv.org/pdf/2612.19087v1)
+
+## TLDR
+This paper derives a first-principles roofline framework for LLM inference—covering weight and KV-cache fetch, arithmetic, parallelism, and KV-cache limits—and inverts it to show that API prices constrain closed-weight model sizes only to an order-of-magnitude bracket rather than a precise parameter count.
+
+## Abstract
+We derive, from first principles, the framework that sets the cost and speed of serving large language models, then invert it to ask what API prices reveal about closed-weight models. A roofline decomposition of decoding into weight fetch, KV-cache fetch, and arithmetic yields the latency and cost-per-token curves of every serving regime; a critical batch size of about 300 S for a mixture-of-experts model of sparsity S; a context length beyond which decoding cannot be compute-bound at any batch size; and a memory-capacity limit that often binds first. We treat tensor, expert, and pipeline parallelism, showing that the training pipeline bubble vanishes in steady-state decode but reappears as latency and required concurrency. From the roofline we derive a ceiling on KV-cache bytes per token, 2N_act/(L R), about 3.3 kB at 100B active parameters and 200K context, and show that five released full- or latent-attention models exceed their own ceilings at 128K context by 24-170x, while a hybrid linear-attention design comes within about 5x. Inverting the framework, direct conversion of price to parameter count errs by 2.5-12x on models with disclosed sizes; calibration against an open-weight anchor is more robust but remains an order-of-magnitude bracket. At prices current in November 2026 it gives about 70B (Claude Sonnet 5.5, GPT-6.1 Sol) to 350B (GPT-6 Astra) active parameters. We read cache-hit discounts, long-context surcharges, and fast-mode premiums through the same framework, show that tokens per second depends on batch size and context length, and argue that reasoning-effort controls allocate inference tokens rather than change architecture.
