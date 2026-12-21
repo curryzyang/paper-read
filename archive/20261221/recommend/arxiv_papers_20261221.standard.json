@@ -1,0 +1,774 @@
+{
+  "mode": "standard",
+  "generated_at": "2026-12-21T20:09:58.657732",
+  "stats": {
+    "deep_selected": 10,
+    "quick_selected": 15,
+    "daily_total": 25,
+    "deep_count": 10,
+    "quick_count": 15
+  },
+  "deep_dive": [
+    {
+      "id": "2612.29472v1",
+      "rank": 1,
+      "section": "deep",
+      "paper_id": "2026/12/21/261229472v1-action-informed-operator-learning-for-optimal-control-of-tracers-in-steady-vortical-flow",
+      "source": "arxiv",
+      "title": "Action-Informed Operator Learning for Optimal Control of Tracers in Steady Vortical Flow",
+      "authors": [
+        "Qian Serena Hou",
+        "Zecheng Gan"
+      ],
+      "authors_text": "Qian Serena Hou, Zecheng Gan",
+      "abstract": "Optimal control of passive tracers in steady vortical flow poses a challenging nonconvex optimization problem, making repeated numerical solutions very costly. We develop an action-informed operator-learning method to solve this optimal control problem for varying initial and terminal positions at a prescribed travel time T. We first construct a forward operator using attention and random Fourier features, and train it to predict trajectories by minimizing the control action. For more challenging long-time optimal control problems, we develop a hybrid solver that stitches and refines predictions from sequentially trained forward and reverse operators. Numerical experiments in a two-dimensional Stuart flow over T$\\in$[0.01,64] show that the forward operator predicts trajectories in only a few milliseconds. The hybrid solver refines these predictions in a few seconds, yet reduces mean online runtime by a factor of 8.2-11.4 compared with a multistart numerical baseline with candidate screening. A short-time expansion predicts the initial quadratic increase in path length between neighboring vortex centers, in agreement with the numerical results. Unexpectedly, the fraction of total control cost spent along streamlines varies nonmonotonically with T, suggesting a changing balance between crossing streamlines and adjusting speed to meet the prescribed arrival time.",
+      "url": "http://arxiv.org/abs/2612.29472v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.29472v1",
+      "tldr": "This paper develops an action-informed operator-learning method—using an attention- and random-Fourier-feature-based forward operator plus a forward–reverse hybrid refinement solver—to rapidly solve nonconvex minimum-action optimal control of passive tracers in steady vortical flow across varying endpoints and travel times, achieving millisecond predictions and 8.2–11.4× faster mean online runtime than a multistart numerical baseline.",
+      "detailed_reading": {
+        "motivation": "稳态涡流中被动示踪剂的最优控制是非凸优化问题，长时情形存在绕涡多次的多重局部极小，重复数值求解成本很高。作者希望针对给定旅行时间和变化的初始、终端位置，学习可快速查询的最优控制轨迹算子。",
+        "method": "将控制作用定义为示踪剂速度与背景流速度之差的平方时间积分，并在均匀时间网格上用中点漂移差分构造离散作用量。前向算子以初始位置、终端位置和归一化时间s为输入，采用随机傅里叶特征编码时间、双端点编码器、多头注意力和前馈块，并通过在直线路径上叠加4s(s-1)修正项精确满足端点约束；训练直接最小化离散作用量。长时问题采用前向-反向混合求解：反向算子从最佳前向检查点初始化，交换端点并以反向漂移训练；推理时在相邻涡间鞍点附近拼接前向与反向预测，选取离散作用量最低的候选，再用Adam和L-BFGS固定端点优化内点。",
+        "result": "在二维Stuart流且T∈[0.01,64]的对称与非对称端点实验中，前向算子仅需几毫秒预测轨迹，混合求解器需几秒完成细化，但平均在线运行时间相较带候选筛选的多起点数值基线降低8.2至11.4倍。短时展开预测相邻涡心间路径长度先呈二次增长，与数值结果一致；沿流线的控制成本占总成本比例随T非单调变化。",
+        "conclusion": "作用量信息驱动的算子学习能够高效近似重复最优控制查询，前向-反向拼接与局部细化可在长时多极小情形下获得低作用量轨迹并显著加速在线求解。成本分量随T的非单调变化表明，穿越流线与调整速度以满足到达时间之间的平衡会随旅行时间改变。",
+        "key_details": "关键实现包括二维稳态Stuart流、T∈[0.01,64]、每个T单独训练模型；均匀时间网格离散作用量同时用于训练、候选筛选、局部细化和最终评价；随机傅里叶特征频率一次采样后固定并由σ_RFF控制展宽；端点通过4s(s-1)修正精确满足而不使用边界惩罚；反向训练利用L_T[R X;-b]=L_T[X;b]的时间反演恒等式；混合候选在鞍点(π,0)附近拼接并重采样，选最低离散作用量后用Adam加L-BFGS和强Wolfe线搜索优化内点；基线为多起点数值优化加候选筛选。局限在于模型依赖固定T且长时需混合拼接与细化，RFF核宽、检查点选择和拼接策略会影响结果。"
+      },
+      "affiliations": [
+        "The Hong Kong University of Science and Technology",
+        "The Hong Kong University of Science and Technology (Guangzhou)"
+      ],
+      "affiliations_text": "The Hong Kong University of Science and Technology, The Hong Kong University of Science and Technology (Guangzhou)",
+      "score": 5.210396769304363,
+      "score_text": "5.2"
+    },
+    {
+      "id": "2612.29497v1",
+      "rank": 2,
+      "section": "deep",
+      "paper_id": "2026/12/21/261229497v1-targeted-reinforcement-learning-via-agentic-programmatic-exploration",
+      "source": "arxiv",
+      "title": "Targeted Reinforcement Learning via Agentic Programmatic Exploration",
+      "authors": [
+        "Bowen Li",
+        "Ziyong Ma",
+        "Matteo Merler",
+        "Yichao Liang",
+        "Yifan Lin",
+        "Qianwei Wang",
+        "Sebastian Scherer",
+        "Ruwan Wickramarachchi",
+        "Jonathan Francis",
+        "Tom Silver"
+      ],
+      "authors_text": "Bowen Li, Ziyong Ma, Matteo Merler, Yichao Liang, Yifan Lin, Qianwei Wang, Sebastian Scherer, Ruwan Wickramarachchi, Jonathan Francis, Tom Silver",
+      "abstract": "Long-horizon robot tasks demand diverse skills. Equipping LLM-based coding agents with deep reinforcement learning (RL) could enable hybrid skill libraries that combine modular programs with end-to-end learned policies. However, we observe that agents can overestimate the effectiveness and necessity of RL, invoking it prematurely for overly difficult or trivial tasks, resulting in prolonged training. We present EdgeRunner, an agentic system that uses programmatic exploration to inform task decomposition and RL allocation. Our key insight is that synthesizing and testing programmatic skills reveals task structure that helps agents revise their initial judgments before committing to RL. EdgeRunner first constructs a graph of candidate sub-MDPs through programmatic exploration. If no complete solution emerges within budget, the agent ranks unresolved gaps and generates RL training environments to learn end-to-end bridge policies. The resulting skills are composed to execute the full task. We evaluate EdgeRunner on two simulated tasks across a tabletop arm and a Unitree G1 humanoid, where it achieves performance comparable to or better than that achieved by a human expert. Our experiments show that programmatic exploration guides agents toward targeted RL subproblems. We further demonstrate sim-to-real transfer of the learned skills in a long-horizon whole-body loco-manipulation task.",
+      "url": "http://arxiv.org/abs/2612.29497v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.29497v1",
+      "tldr": "EdgeRunner uses programmatic exploration to reveal task structure and target deep reinforcement learning only at unresolved gaps, enabling hybrid skill libraries that match or exceed human-expert performance and transfer from simulation to real long-horizon robot tasks.",
+      "detailed_reading": {
+        "motivation": "长时程机器人任务需要多样化技能，将LLM编码智能体与深度强化学习结合可形成模块化程序与端到端策略互补的混合技能库。但作者观察到，编码智能体常高估RL的有效性与必要性，在未测试现有原语能力前就过早把过难或过简单的子问题交给RL，导致训练时间显著延长。因此核心研究问题是：如何利用程序化技能开发的执行证据，改进智能体对哪些子任务应分配给深度RL的决策。",
+        "method": "EdgeRunner将任务建模为完全可观测、有限时域、目标导向的MDP，以状态区域为节点、成功技能为有向边构建MDP图，初始仅含初始与目标区域。第一阶段进行双向程序化图探索：受RRT-Connect启发，智能体在初始侧或目标侧提出新区域并选择前沿区域，编写并测试程序化技能以连接源区域与目标区域，成功则加入节点与边，并更新可达的初始侧/目标侧集合，直至找到完整路径或耗尽探索预算。若预算内无完整路径，智能体依据图结构与失败执行历史对未解决的桥接缺口排序，为选中的桥接子MDP生成RL训练环境并调用深度RL求解器训练端到端策略，成功一条桥接边即加入图中并停止。最后重构智能体对混合技能库去冗余、补充失败恢复行为并生成程序化高层规划器，评估时冻结技能且不再调用LLM。",
+        "result": "在桌面UR机械臂加Robotiq夹爪和Unitree G1人形两个模拟长时程操作任务上，EdgeRunner取得了与人类专家相当或更好的任务表现，并优于直接分配RL的智能体及可与手工定义子MDP的方案相比。实验显示程序化探索能识别可达中间区域，从而把RL聚焦到更窄、更可学的桥接子问题上，提升学习效率与鲁棒性。作者还在Unitree G1的长时程全身移动操作任务中展示了所学混合技能的sim-to-real迁移。",
+        "conclusion": "程序化探索不仅是获取可执行技能的途径，其失败与成功历史还能作为执行依据，帮助编码智能体在提交RL之前修正初始判断并定向分配RL子问题。这表明基于执行证据的程序化探索是將深度RL principled地整合进智能体机器人技能合成的有效机制，可构建兼具模块化程序与端到端学习策略的混合技能库。",
+        "key_details": "任务定义中初始与目标区域由程序化分类器给出，回合从初始区域均匀采样，首次在H步内到达目标得+1奖励，否则为0；学习受输出token成本与墙钟时间双重预算约束，训练在Isaac Lab、评估在MuJoCo或真机，以检验跨模拟器和真实迁移。图节点为状态区域子集，边记录经测试的技能转移，双向扩展维护初始侧可达集与目标侧可达集；桥接候选排序利用图拓扑和程序化探索的失败证据，RL仅针对选中的桥接子MDP生成训练环境，成功即break以避免无谓训练。局限包括依赖模拟器源码访问与可用程序化工具、任务规模仅为两个模拟任务加一个真机演示，且仿真环境构建（如Real2Sim）被视为互补工作而非本文解决。"
+      },
+      "affiliations": [
+        "Carnegie Mellon University",
+        "University of Cambridge",
+        "Fondazione Bruno Kessler",
+        "Princeton University",
+        "University of Tübingen",
+        "University of Toronto",
+        "Bosch Center for AI"
+      ],
+      "affiliations_text": "Carnegie Mellon University, University of Cambridge, Fondazione Bruno Kessler, Princeton University, University of Tübingen, University of Toronto, Bosch Center for AI",
+      "score": 4.907422359352238,
+      "score_text": "4.9"
+    },
+    {
+      "id": "2612.29520v1",
+      "rank": 3,
+      "section": "deep",
+      "paper_id": "2026/12/21/261229520v1-post-training-world-models-for-control",
+      "source": "arxiv",
+      "title": "Post-training World Models for Control",
+      "authors": [
+        "Francesco Capuano",
+        "Tanish Baranwal",
+        "James Harvey",
+        "Alex Goldie",
+        "Uljad Berdica",
+        "Lucas Maes",
+        "Bidipta Sarkar",
+        "Mattie Fellows",
+        "Ingmar Posner",
+        "Joao F Henriques",
+        "Jakob N Foerster"
+      ],
+      "authors_text": "Francesco Capuano, Tanish Baranwal, James Harvey, Alex Goldie, Uljad Berdica, Lucas Maes, Bidipta Sarkar, Mattie Fellows, Ingmar Posner, Joao F Henriques, Jakob N Foerster",
+      "abstract": "The premise of Joint Embedding Predictive Architecture World Models (JEPA WMs) is to enable planning by predicting dynamics in latent space. Yet JEPA WMs are never trained for planning itself, so prior works focusing on downstream performance rely on hand-engineered modifications deemed useful for control, such as using expert demonstrations, auxiliary loss terms, or more sophisticated planners. In contrast, we present a recipe to directly train WMs for planning: first, learn environmental dynamics from offline data via a standard JEPA objective; then, post-train for downstream performance using zeroth-order optimization. On new, challenging control tasks, post-training raises the average success rate across four simulated environments from 67\\% to 88\\% under the reference planning budget, and from 28\\% to 55\\% under \\(30\\times\\) more restricted planning. In both settings, post-trained WMs outperform many methods that rely on hand-engineered heuristics: a Bitter Lesson for training world models for control.",
+      "url": "http://arxiv.org/abs/2612.29520v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.29520v1",
+      "tldr": "This paper shows that JEPA world models can be directly post-trained for non-differentiable planning performance via zeroth-order optimization, raising average control success from 67% to 88% without hand-engineered control heuristics or an external policy module.",
+      "detailed_reading": {
+        "motivation": "JEPA世界模型的核心前提是在潜空间中预测动力学以支持规划，但现有JEPA WM只训练潜空间动力学预测，从未针对规划本身优化；下游规划性能不可微，因此已有工作多依赖专家演示、辅助损失或更复杂规划器等手工启发式。作者希望直接把下游控制性能纳入世界模型训练，而不依赖外部策略模块或任务特定启发式。",
+        "method": "方法采用两阶段配方：首先利用离线、非专家、无奖励数据，以标准LeJEPA目标训练JEPA世界模型，即最小化下一潜状态预测的MSE并加入SIGReg防坍缩正则；随后固定一个非参数规划器（如CEM），从起始观测编码得到起始潜变量，采样候选动作序列并由世界模型预测终点潜变量，按预测终点与目标潜变量的成本选择动作执行；环境仅返回最终稀疏距离奖励或成功率，作者用零阶优化（Evolutionary Strategies类方法，并结合低秩扰动以支持大规模模型和种群）直接更新世界模型参数，使规划性能最大化。",
+        "result": "在四个模拟控制环境中，后训练将参考规划预算下的平均成功率从67%提升到88%，并在规划预算收紧30倍时从28%提升到55%；两种设置下，后训练后的世界模型均优于多种依赖手工启发式的方法。",
+        "conclusion": "JEPA预训练加零阶后训练构成一种简单、通用的世界模型控制训练配方：它不训练外部策略模块，而是直接改进世界模型本身，使固定规划器能够以更少搜索获得更高成功率。结果表明，针对不可微的下游规划指标直接后训练世界模型，比依赖任务特定启发式更有效，体现了控制世界模型训练中的“苦涩教训”。",
+        "key_details": "关键实现细节包括：预训练使用离线任务无关、无奖励数据，损失为下一潜变量MSE加λ倍SIGReg防坍缩正则；后训练通过在线环境交互获得稀疏的最终距离奖励/成功率，规划器采用CEM类采样搜索并最小化目标潜变量与预测终点潜变量之间的成本；不引入可学习策略模块，避免策略与模型参数的混合更新及策略补偿世界模型缺陷的问题；零阶优化天然适配不可微目标，低秩扰动缓解朴素ES在高维参数和大种群下的内存与计算瓶颈；局限性在于后训练需要在线交互和稀疏奖励，实验仅覆盖四个模拟环境，且规划预算、超参数与计算成本仍影响可复现性。"
+      },
+      "affiliations": [
+        "Université de Montréal",
+        "University of Oxford",
+        "Mila"
+      ],
+      "affiliations_text": "Université de Montréal, University of Oxford, Mila",
+      "score": 4.690789006881434,
+      "score_text": "4.7"
+    },
+    {
+      "id": "2612.29585v1",
+      "rank": 4,
+      "section": "deep",
+      "paper_id": "2026/12/21/261229585v1-measuring-the-model-not-the-drive-how-well-do-open-loop-metrics-predict-closed-loop-driving-robustness-under-visual-degradations",
+      "source": "arxiv",
+      "title": "Measuring the Model, Not the Drive: How Well Do Open-Loop Metrics Predict Closed-Loop Driving Robustness under Visual Degradations?",
+      "authors": [
+        "Shayok Bagchi",
+        "Abrar Majeedi",
+        "Yin Li"
+      ],
+      "authors_text": "Shayok Bagchi, Abrar Majeedi, Yin Li",
+      "abstract": "Robustness of driving policies to camera corruption is usually reported open loop: corrupt a frame and measure how far the prediction moves. Closed-loop evaluation is mature but expensive, and to our knowledge the two have not been compared for the same policy under the same corruptions. We make that comparison for DriveMoE, a mixture-of-experts vision-language-action (VLA) model. We execute 130 closed-loop Bench2Drive runs in CARLA, covering ten routes under a clean condition and four camera corruptions at three severities, and replay the frames captured on the clean runs through the same model open loop with identical per-frame corruption seeds (6,298 frame evaluations). The open-loop quantity, the displacement of the predicted waypoints from the model's own clean prediction, measures sensitivity and not task error. It increases with severity in every corruption family, but it is small in physical terms: 0.7 to 5.2 cm on average and up to 15.2 cm at the 95th percentile. Closed loop, the paired change in Driving Score against each route's clean run lies between -3.85 and +10.73 points across the twelve corrupted conditions, and every 95% confidence interval contains zero. With one run per cell the design resolves only mean changes of about 23 points, and the clean runs of one route span 64 points, so the result bounds the effect of corruption and does not establish that the policy is robust. TCP, whose predictions move by 0.47 to 1.22 m under the same corruptions, scores below DriveMoE on matched cells and loses Driving Score at the highest severity. An open-loop corruption score should therefore be reported in physical units and read as a measure of the model. A claim about closed-loop driving requires closed-loop runs with repeated seeds.",
+      "url": "http://arxiv.org/abs/2612.29585v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.29585v1",
+      "tldr": "This paper compares open-loop and closed-loop corruption robustness for the DriveMoE driving policy and finds that open-loop waypoint displacement, though severity-ordered, is physically small and does not predict closed-loop Driving Score changes, so open-loop corruption scores measure model sensitivity rather than driving robustness.",
+      "detailed_reading": {
+        "motivation": "驾驶策略对相机退化的鲁棒性通常以开环方式报告，即对单帧施加扰动并测量预测偏移，而闭环评测成熟但代价高昂；据作者所知，此前尚无研究在同一策略、同一退化实现下把两者放在一起对比。作者此前在水下视觉导航中的初步实验显示，逐帧检测率对任务成功预测很差，16个条件下r=0.78，去掉一个灾难性条件后降至0.27，秩相关近乎为零，这提示驾驶任务中感知误差可能以不同方式影响任务结果。因此本文追问：逐帧开环退化响应能否预测闭环行驶结果的变化。",
+        "method": "在CARLA 0.9.15上使用未修改的Bench2Drive评测框架对DriveMoE（稀疏混合专家VLA模型）执行130次闭环运行，覆盖10条路线、1个干净条件和4类相机退化（高斯噪声、运动模糊、雾、亮度）各3个ImageNet-C严重度（1/3/5），共13个条件；退化注入在智能体封装内、CARLA渲染之后、模型读取之前，仅作用于相机BGR通道，BEV输入与车辆状态、目标路径点保持干净，物理、控制、场景与评分均不变。为保证配对比较严格，逐帧退化由sha256(corruption, severity, route_id, frame_idx)确定性播种，闭环与开环共享同一退化实现。开环侧把干净闭环运行中采集的帧在相同种子下重放通过同一模型（共6298次帧评估），以预测路径点相对模型自身干净预测的位移作为开环量；另在22个匹配（路线、退化、严重度）单元上评测预测偏移大得多的TCP基线作为对照。",
+        "result": "开环位移在每个退化族内都随严重度单调增大，最低到最高严重度间放大2.1到6.5倍，但物理尺度很小，均值为0.7至5.2厘米，95百分位最高仅15.2厘米；该量度刻画的是输出移动幅度而非输出是否变差。闭路上，相对各路线干净运行的Driving Score配对变化在12个退化条件下介于-3.85到+10.73分之间，所有95%置信区间都包含零；单单元仅一次运行的设计只能分辨约23分的均值变化，而同一路线干净运行间跨度达64分，路线身份解释了61%的方差。作为对照，TCP在相同退化下预测偏移0.47至1.22米，约为DriveMoE最大条件均值的九倍，在三条静态路线上最高严重度下有3/4的退化类型DS下降，且在22个匹配单元中有21个DriveMoE得分不低于TCP。",
+        "conclusion": "逐帧开环退化分数是一个定义良好的模型测量，应当以物理单位报告并关注其绝对尺度，而不只是一致性排序，但它不能支撑关于闭环行驶鲁棒性的结论；唯一可检测的开环退化效应与路线身份带来的巨大方差相比微不足道，本文结果界定的是退化的效应上界而非证明策略鲁棒。要对闭环驾驶做出主张，必须使用带重复种子的闭环实验，开环评测仍可作为参数扫描的廉价开发代理，但需明确其可信范围。",
+        "key_details": "数据与设计为10条Bench2Drive路线×13条件各运行一次（130次闭环运行，单条路线闭环耗时35至260分钟），开环重放6298帧，两模型共享同一确定性逐帧种子实现严格配对；关键局限是每个格子仅一次运行、统计功效低（约23分可分辨阈值）、单路线干净运行方差达64分、路线分组分类在结果之后选定故仅视为假设。退化仅作用于三路相机BGR通道而车辆状态与路径里程输入保持干净，因此结论针对相机退化下的完整策略，并未隔离视觉通路本身的鲁棒性，也不意味着对其他感知退化的鲁棒性。MoE路由器（场景专家路由与技能专家top-3/7路由）在退化输入下是否发生专家选择漂移、是否与失败路线相关，本文未做测试，留作后续工作。"
+      },
+      "affiliations": [
+        "Amazon",
+        "University of Wisconsin-Madison",
+        "West Lafayette Jr./Sr. High School"
+      ],
+      "affiliations_text": "Amazon, University of Wisconsin-Madison, West Lafayette Jr./Sr. High School",
+      "score": 4.5686550348542685,
+      "score_text": "4.6"
+    },
+    {
+      "id": "2612.29536v1",
+      "rank": 5,
+      "section": "deep",
+      "paper_id": "2026/12/21/261229536v1-hyper-dynamic-robot-manipulation",
+      "source": "arxiv",
+      "title": "Hyper-Dynamic Robot Manipulation",
+      "authors": [
+        "Zhenyang Feng",
+        "Jimin Heo",
+        "Erik Sudderth",
+        "Unnat Jain"
+      ],
+      "authors_text": "Zhenyang Feng, Jimin Heo, Erik Sudderth, Unnat Jain",
+      "abstract": "Humans learn reactive skills like catching a ball in two parts: they first learn how a thrown ball flies, then practice moving their own hands to meet it. Getting robots to succeed at these tasks requires a similar process. However, manipulation is usually trained as one visuo-motor skill, by imitating demonstrations teleoperated by human experts. In hyper-dynamic tasks, the object moves at several meters per second, and the robot has a fraction of a second to react. A human expert teleoperating the robot cannot keep up, and the demonstrations miss much of the skill. We instead decouple visuo-motor learning, as people do. Until contact, the object's motion does not depend on the robot, so the robot learns these scene dynamics by watching. The robot then learns its actor dynamics by practice, with reinforcement learning in a physics simulator. Without demonstrations teleoperated by a human expert, our ExoDyn policy catches 65% of balls thrown from 6 meters away, blocks 80% of lightsaber swings, and completes 94% of handovers from a walking person, achieving better-than-teleoperation quality success. Vision-language-action models fall far behind on all three skills, and baseline RL policies trained on hand-designed physical parameters catch less than half as many balls. Project webpage: https://exodyn-robot.github.io/",
+      "url": "http://arxiv.org/abs/2612.29536v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.29536v1",
+      "tldr": "ExoDyn decouples hyper-dynamic manipulation learning by training scene dynamics from robot-free recordings and actor dynamics via reinforcement learning in simulation, achieving strong real-world ball catching, saber blocking, and handover without human-teleoperated demonstrations.",
+      "detailed_reading": {
+        "motivation": "超动态操作中物体以数米每秒运动，机器人只有不到一秒反应，而传统模仿学习依赖人类遥操作示教，专家难以跟上且示教遗漏关键技能。作者提出像人类学习接球一样解耦视觉-运动学习：接触前物体运动不受机器人影响，可先从无机器人录像学习场景动力学，再在仿真中通过强化学习学习机器人自身的动作动力学。",
+        "method": "ExoDyn将操作建模为外生场景动力学与机器人-接触物理的分解：先在没有机器人参与的少量录像中，用基于MDM的Transformer扩散模型学习物体预期运动分布，按固定长度片段建模并以历史片段为条件，损失包含片段重构平方误差和相邻时间步差分的加权平方误差以抑制抖动，长运动自回归采样。随后在物理仿真中采用软回放，用引导力使模拟物体在自由阶段跟随采样轨迹（最大力Fmax），接触时切换为物理接触力Fc并让物理接管；强化学习训练actor，其输入为关节状态、上一动作和最近K帧带噪声与延迟的机载检测，critic训练时额外观察真实物体状态，部署时actor冻结并直接使用真实相机检测。",
+        "result": "在真实机器人上，ExoDyn无需人类遥操作示教即可从6米外接住65%的球、阻挡80%的光剑挥击、完成94%的行走人物递瓶任务，并在接球和光剑防御上超过人类专家遥操作的成功率。视觉-语言-动作模型在三个任务上均明显落后，基于手工设定物理参数训练的强化学习基线接球成功率不到ExoDyn的一半；策略还能表现出倾斜接球板、飞行中根据新检测修正伸臂等未显式教授的行为。",
+        "conclusion": "结果表明，将场景动力学与actor动力学解耦是学习超动态反应式操作的有效路线：物体接触前运动的外生性允许从无机器人录像学习真实运动分布，仿真强化学习再补足机器人动作与接触控制，从而避免依赖难以覆盖高动态技能的人类遥操作示教。该方法在接球、光剑防御和动态递物上均优于模仿学习与sim-to-real基线，并能以零微调部署到真实机器人。",
+        "key_details": "关键假设是直到接触前物体运动独立于机器人，因此光剑和瓶子任务需遮罩或蒙眼持物者，录像在机器人断电时采集，每类任务约五分钟数据；扩散模型生成大量新预期运动以匹配强化学习采样需求，软回放决定自由运动与接触阶段的力切换，actor只接收短历史检测而不观察真实物体状态，critic仅在训练中使用真实状态。误差可分解为场景分布差距与actor仿真-现实差距，方法主要缩小前者；局限包括依赖外生运动假设、接触后动力学仍由仿真与真实差距决定、检测噪声和延迟以及冻结检测器对真实部署的约束。"
+      },
+      "affiliations": [
+        "University of California, Irvine"
+      ],
+      "affiliations_text": "University of California, Irvine",
+      "score": 4.50680025558852,
+      "score_text": "4.5"
+    },
+    {
+      "id": "2612.29460v1",
+      "rank": 6,
+      "section": "deep",
+      "paper_id": "2026/12/21/261229460v1-quantum-inspired-contrastive-mixture-of-experts-for-continuous-control",
+      "source": "arxiv",
+      "title": "Quantum-Inspired Contrastive Mixture-of-Experts for Continuous Control",
+      "authors": [
+        "Xinghao Niu"
+      ],
+      "authors_text": "Xinghao Niu",
+      "abstract": "Mixture-of-Experts (MoE) architectures have been empirically demonstrated to be an effective paradigm for scaling up deep neural network parameters in LLMs. But these gating mechanisms frequently suffer from expert collapse, redundant representations for continuous control tasks under non-stationary environments. Drawing inspiration from quantum mechanics, this work proposes the quantum-inspired Contrastive Mixture-of-Experts (CMoE) with a novel spectral routing mechanism driven by the eigenvalues of a learnable gating density matrix. Experts of CMoE are partitioned into positive and negative functional components. To regulate expert training and guarantee computation stability, a three-component learning objective is further proposed: (i) a common task-specific prediction loss, (ii) constraint enforcing orthogonality between positive and negative experts, and (iii) a novel contrastive spectral entropy derived from von Neumann entropy and quantum relative entropy. CMoE is further empirically evaluated by integrating it into the Soft Actor-Critic (SAC) algorithm to replace policy and value networks on challenging continuous control benchmarks of Gymnasium MuJoCo. Extensive experimental evaluations demonstrate that CMoE achieves stable parameter scaling and significantly enhance performance robustness in the presence of environment non-stationarity.",
+      "url": "http://arxiv.org/abs/2612.29460v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.29460v1",
+      "tldr": "This paper proposes a quantum-inspired Contrastive Mixture-of-Experts (CMoE) whose spectral routing is driven by eigenvalues of a learnable gating density matrix, partitions experts into positive and negative components, and trains them with a three-part objective including expert orthogonality and a contrastive spectral entropy derived from von Neumann and quantum relative entropy, yielding stable parameter scaling and improved robustness for Soft Actor-Critic continuous control under non-stationary environments.",
+      "detailed_reading": {
+        "motivation": "混合专家（MoE）在LLM中已被证明能有效扩展参数，但其门控机制在连续控制和非平稳环境下常出现专家崩溃与表示冗余，现有MoE变体尚未将LLM的缩放收益带到复杂连续控制任务。因此需要一种能稳定扩展参数并提升非平稳鲁棒性的新架构。",
+        "method": "提出量子启发对比混合专家（CMoE），将专家分为M个正FNN和N个负FNN，用可学习门控基矩阵A构造密度矩阵ρ_gate=AA^T/Tr(AA^T)，取其特征值排序后分别作为正负专家的谱路由权重，最终输出为正专家加权和减负专家加权和。训练损失包含三部分：任务预测损失L_basic、正负专家密度矩阵正交约束L_ortho=Tr(ρ^+ρ^-)以及对比谱熵L_ent=Σλ_i^- log(λ_i^-·sg(λ_i^+))，其中λ^+和λ^-来自投影后密度矩阵的特征分解。将CMoE集成到SAC中替换策略网络和价值网络，在Gymnasium MuJoCo连续控制基准上进行训练与评估。",
+        "result": "实验表明CMoE在Gymnasium MuJoCo连续控制基准上实现了稳定的参数缩放，并显著增强了智能体在环境非平稳条件下的性能鲁棒性。与常规MoE门控相比，其谱路由和对比谱熵损失有效缓解了专家崩溃与冗余表示问题，使参数增加不导致性能退化。",
+        "conclusion": "该工作建立了量子力学谱分解与MoE门控之间的新联系，通过正负专家划分、正交约束和对比谱熵构成的三组件目标，为连续控制提供了一种可稳定扩展参数且抗非平稳干扰的通用网络模块。将CMoE嵌入SAC后验证了其有效性和鲁棒性，表明谱路由机制是提升深度强化学习连续控制性能的有前景方向。",
+        "key_details": "关键实现包括：门控基矩阵A为(M+N)×(M+N)可学习方阵，需对ρ_gate做特征分解并按特征值升序前M给正专家、后N给负专家；正负专家输出经W_pos/W_neg投影为方阵后计算密度矩阵ρ^+/ρ^-，再特征分解得到λ^+/λ^-，其中λ^+降序、λ^-升序；L_ent使用停止梯度(sg)作用于λ^+以保证数值稳定，理论部分证明该熵项迫使负专家填补正专家留下的表示空隙；实验在Gymnasium MuJoCo连续控制任务上进行，将CMoE替换SAC的策略和价值网络；局限包括特征分解带来随专家数平方增长的门控矩阵开销，且实验验证目前限于MuJoCo基准，尚未覆盖更广泛DRL域。"
+      },
+      "affiliations": [
+        "Lomonosov Moscow State University"
+      ],
+      "affiliations_text": "Lomonosov Moscow State University",
+      "score": 4.4812686772758195,
+      "score_text": "4.5"
+    },
+    {
+      "id": "2612.29589v1",
+      "rank": 7,
+      "section": "deep",
+      "paper_id": "2026/12/21/261229589v1-shadowmimic-frozen-proprioceptive-dynamics-for-humanoid-motion-tracking-and-structured-hardware-adaptation",
+      "source": "arxiv",
+      "title": "ShadowMimic: Frozen Proprioceptive Dynamics for Humanoid Motion Tracking and Structured Hardware Adaptation",
+      "authors": [
+        "Fangcheng Jin",
+        "Yuqi Wang",
+        "Xiaoze Yuan",
+        "Guodong Yang",
+        "Zhengtao Zhang",
+        "En Li",
+        "Xinran Yu",
+        "Hongzheng Sun",
+        "Xiaolong Hui",
+        "Tianbo Yang",
+        "Boqian Liu"
+      ],
+      "authors_text": "Fangcheng Jin, Yuqi Wang, Xiaoze Yuan, Guodong Yang, Zhengtao Zhang, En Li, Xinran Yu, Hongzheng Sun, Xiaolong Hui, Tianbo Yang, Boqian Liu",
+      "abstract": "World-model humanoid trackers can now train on a single GPU, yet their dynamics models rely on privileged simulator states and cannot be used onboard to diagnose latency, hardware wear, or unmodeled payloads. We present ShadowMimic, which pairs a proprioceptive whole-body motion tracker with a single frozen proprioceptive dynamics predictor reused across two timescales: online delay compensation and blind actuator identification from short onboard logs without motion capture, torque sensors, or simulator rollouts. Using the identified actuator profile for offline policy adaptation, we study which dynamics errors matter for closed-loop control. On two contrasting simulated plants, structured physical surrogates yield higher closed-loop completion than learned residual MLPs despite higher one-step prediction error. Across six out-of-family plants, adaptation recovers most of the oracle completion gap under actuator and inertial mismatch (with limited stance-slip recovery), but shows no detectable recovery under low ground friction. Conditioning the training-time world model alone on one cohort bit recovers most of the benefit of joint world-model and critic conditioning without adding actor inputs. On a physical Unitree G1 carrying an unmodeled chest payload, blind identification from unrelated dance logs enables one adapted policy to complete loaded kicks without safety stops while retaining unloaded execution, and lowers joint tracking error across alternating paired trials under severe leg-gain degradation.",
+      "url": "http://arxiv.org/abs/2612.29589v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.29589v1",
+      "tldr": "ShadowMimic introduces a single frozen proprioceptive dynamics predictor that is reused both for online delay compensation and rollout-free blind actuator identification, enabling offline structured hardware adaptation of humanoid motion-tracking policies and demonstrating recovery under actuator/inertial mismatch—including on a physical Unitree G1 with an unmodeled payload and leg-gain degradation.",
+      "detailed_reading": {
+        "motivation": "世界模型人体运动跟踪器虽可在单GPU上训练，但其动力学模型依赖仿真器特权状态，无法机载用于诊断延迟、硬件磨损或未建模负载；域随机化、历史适配器和在线系统辨识也难以同时提供在线补偿与显式执行器模型供离线策略再训练。本文因此研究仅用机载本体感觉的单一冻结动力学预测器能否同时支撑在线延迟补偿和离线盲执行器辨识，并厘清哪些动力学误差真正影响闭环控制。",
+        "method": "ShadowMimic将21自由度、50Hz控制的人体全身跟踪器与一个冻结的44维本体感觉动力学预测器F0配对，控制坐标统一采用相对PD弹簧偏转δu_t=u_t^cmd−q_t。Stage I以无参考的SE接触混合世界模型Fξ学习动力学：输入航向不变55维状态、δu、上一命令偏转、仿真PD力矩估计和物理域上下文，预测双足接触概率及四种接触模式的条件增量，结合半隐式积分与解析正运动学，并以K_wm=16自回归训练；策略采用带参考前馈跳连的残差Actor和显式113维跟踪误差增广的R-SHAC评论家，在H=16想象步上优化多端点λ回报、动作平滑与软力矩裕度。Stage II冻结策略并校准44维F0，用3帧本体感觉历史和状态条件阻抗预测短时响应，由轻量GRU融合F0两步预测与去死区创新生成有界在线修正。Stage III复用同一F0，仅凭10–76.8秒、无力矩传感器的50Hz机载日志盲辨识每关节有效增益、偏置、附加阻尼、库仑阻力、死区、速度下垂和偏转帽等结构化执行器参数及整数延迟，再以1比特队列条件进行Real-to-Sim离线策略适配。",
+        "result": "在两个对比仿真对象上，结构化物理代理虽具有更高的一步预测误差，却取得高于学习残差MLP的闭环完成率，且H=16开环评估在磨损条件下改善代理排序。对六个族外对象，执行器与惯性失配下适配可恢复大部分oracle完成率差距，但对支撑期滑移恢复有限，在低地面摩擦下未检测到恢复。仅对训练期世界模型加入1比特队列条件即可恢复联合世界模型与评论家条件的大部分收益，且不增加Actor输入。实体Unitree G1承载4.5kg未建模胸部负载时，基于无关舞蹈日志的盲辨识使同一适配策略完成负载踢腿且无安全停机并保留空载执行，在严重腿部增益退化交替配对试验中降低关节跟踪误差。",
+        "conclusion": "结果表明，一个仅依赖机载本体感觉的冻结动力学预测器可复用于50Hz在线延迟补偿和无rollout的离线执行器辨识，而显式结构化物理代理比单纯降低一步预测误差更有利于闭环控制。队列感知训练和基于辨识执行器剖面的离线适配能显著缓解执行器与惯性失配，但其收益存在明确边界，尤其不能替代低摩擦等环境动力学建模。该框架为硬件磨损、未建模负载和延迟的机载诊断与策略再适配提供了可部署路径。",
+        "key_details": "部署观测y_t仅包含IMU角速度、投影重力、关节偏移和排除四个噪声踝关节速度后的17维关节速度，Actor只用104维步特征、8帧因果Conv1D本体感觉历史和10个多尺度未来参考token，不使用全局XY或根线速度；93维仿真状态中的49维辅助状态和47维物理上下文仅用于训练期世界模型与评论家。Fξ采用双足接触概率的四模式混合、SO(3)指数映射和解析FK，R-SHAC使用H=16、γ=0.99、λ_a=0.95，Actor参考跳连系数0.4，并加入动作平滑和软力矩裕度损失；F0在约3.6分钟标称抖动仿真数据上校准，一步关节RMSE为1.27°，在线补偿GRU约0.77ms CPU ONNX、训练21.7分钟，死区ε=0.008、最大修正0.35rad并含抗积分饱和。Stage III的辨识参数为每关节7维共147维加整数延迟，日志时长短且无力矩/动捕，辨识时对缺失的四个踝速度通道零填充。主要局限是低地面摩擦无可检测恢复、支撑期滑移恢复有限，且在线延迟补偿在标称硬件上仅验证了小修正，结构化执行器空间对更复杂接触或环境失配的外推能力仍受约束。"
+      },
+      "affiliations": [
+        "Beijing Institute of Technology",
+        "Beijing Zhongke Huiling Robot Technology Co., Ltd.",
+        "Chinese Academy of Sciences",
+        "University of Chinese Academy of Sciences"
+      ],
+      "affiliations_text": "Beijing Institute of Technology, Beijing Zhongke Huiling Robot Technology Co., Ltd., Chinese Academy of Sciences, University of Chinese Academy of Sciences",
+      "score": 4.449825896246765,
+      "score_text": "4.4"
+    },
+    {
+      "id": "2612.29461v1",
+      "rank": 8,
+      "section": "deep",
+      "paper_id": "2026/12/21/261229461v1-reinforcement-learning-for-adaptive-dispatch-timing-and-order-consolidation-in-drone-delivery-fleets",
+      "source": "arxiv",
+      "title": "Reinforcement Learning for Adaptive Dispatch Timing and Order Consolidation in Drone Delivery Fleets",
+      "authors": [
+        "Ibrahim Althamary",
+        "Yunes Alqudsi",
+        "Talal Alkharobi",
+        "Gamil Ahmed"
+      ],
+      "authors_text": "Ibrahim Althamary, Yunes Alqudsi, Talal Alkharobi, Gamil Ahmed",
+      "abstract": "Immediate dispatch can shorten delivery times but limit opportunities to consolidate orders. We model dispatch as a partially observed, event-driven semi-Markov decision process. For each available drone, a hierarchical attention policy chooses whether to wait or dispatch and then selects a wait duration or a feasible trip. A safeguard disables waiting if a trip is feasible and either the backlog is large or deadline slack is low. During training, we replay all allowed actions at each sampled decision using identical future orders. We simulated 4 DJI Matrice 600 Pro drones in three districts of Dammam, Saudi Arabia. We calibrated the energy model to two published hover durations and derived 8 weather classes from airport observations. Episode cost combines energy use, delivery time, lateness, and unfinished orders. Across 300 paired test episodes per arrival rate and 5 training seeds, mean cost was 0.026 to 0.125 lower for the learned policy than for 5-minute batching and two tuned rules. All nine comparisons favored the learned policy under the Bonferroni-adjusted decision rule. All methods delivered every order in the core tests. At 0.5 orders/min, the learned policy used 5.2 Wh more per order than the threshold rule but reduced mean delivery time by 4.4 min. Removing the option to wait increased cost most at this rate. At 1.5 orders/min, we detected no cost difference when we removed that option. Rolling OR-Tools used less energy per order than the learned policy but had a higher mean episode cost at each core rate.",
+      "url": "http://arxiv.org/abs/2612.29461v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.29461v1",
+      "tldr": "This paper proposes a hierarchical attention reinforcement-learning policy that adaptively decides whether to wait, how long to wait, or which feasible trip to dispatch in a partially observed event-driven drone-fleet dispatch model, and simulations in Dammam show it reduces combined energy, delivery-time, lateness, and unfinished-order cost versus batching and tuned rules, with the option to wait most valuable at low arrival rates.",
+      "detailed_reading": {
+        "motivation": "即时派发可缩短配送时间，但会减少订单合并机会；无人机舰队需要在部分可观测和需求不确定条件下自适应决定等待与派发时机，以在能耗、配送时间、迟到和未完成订单之间取得平衡。",
+        "method": "将派发建模为部分可观测、事件驱动的半马尔可夫决策过程；对每架可用无人机，分层注意力策略先选择等待或派发，再选择等待时长或可行行程，并在存在可行行程且积压较大或截止期松弛较低时由安全保护禁用等待。训练时在每个采样决策点回放所有允许动作，并使用相同未来订单序列进行反事实评估。仿真设置4架DJI Matrice 600 Pro无人机、沙特达曼三个区域，能耗模型用两个已发表悬停时长校准，并从机场观测构造8类天气；回合成本综合能耗、配送时间、迟到和未完成订单，并与5分钟批处理、两个调参规则及滚动OR-Tools对比，在每个到达率下使用300个配对测试回合和5个训练种子。",
+        "result": "学习策略的平均成本比5分钟批处理和两个调参规则低0.026至0.125，九项比较在Bonferroni校正决策规则下均支持学习策略，且核心测试中所有方法均完成全部订单。在0.5订单/分钟时，学习策略比阈值规则每单多耗5.2 Wh，但平均配送时间缩短4.4分钟；移除等待选项在该到达率下导致成本增加最大。在1.5订单/分钟时，移除等待选项未检测到成本差异。滚动OR-Tools每单能耗低于学习策略，但在各核心到达率下平均回合成本更高。",
+        "conclusion": "自适应等待与分层注意力决策能在中低负载下通过订单合并降低综合成本，而高负载下等待的边际价值下降；学习策略并非单纯节能，而是在低到达率下以略高能耗换取更短配送时间。滚动OR-Tools虽更节能，但综合成本不占优，说明将派发时机与订单合并联合优化比仅优化路径或能耗更关键。",
+        "key_details": "关键实现包括事件驱动半马尔可夫建模、分层注意力策略的两阶段动作分解、在可行行程存在且积压大或截止期松弛低时禁用等待的安全保护，以及训练中在采样决策点对所有允许动作使用相同未来订单进行回放。数据与仿真基于4架Matrice 600 Pro、达曼三个2 km×2 km区域、8类天气和经两个悬停时长校准的能耗模型；成本函数同时包含能耗、配送时间、迟到和未完成订单。统计评估采用每个到达率300个配对测试回合、5个训练种子和Bonferroni校正；核心测试所有方法均完成全部订单。局限性在于结论主要来自仿真与核心到达率测试，外场部署、真实需求偏差及更极端压力场景仍需验证。"
+      },
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 4.423785564754389,
+      "score_text": "4.4"
+    },
+    {
+      "id": "2612.29615v1",
+      "rank": 9,
+      "section": "deep",
+      "paper_id": "2026/12/21/261229615v1-selecting-weight-decay-parameters-in-a-single-pass",
+      "source": "arxiv",
+      "title": "Selecting Weight Decay Parameters in a Single Pass",
+      "authors": [
+        "Camille Castera",
+        "Yann Traonmilin",
+        "Jean-François Aujol"
+      ],
+      "authors_text": "Camille Castera, Yann Traonmilin, Jean-François Aujol",
+      "abstract": "We propose an algorithm that selects the parameter of Tikhonov regularization, or weight decay, in a single pass of gradient descent, instead of solving the regularized problem for many values. Taking inspiration from Morozov's discrepancy principle, we fix a threshold on the sub-optimality of the loss and look for the largest regularization parameter that satisfies it, alternately updating the model and the regularization parameters. We prove linear convergence to the optimal parameter for least squares, and show empirically that the method extends to general losses and mini-batch approximations. In machine learning, it efficiently matches a costly grid-searched weight decay and accelerates grokking without tuning.",
+      "url": "http://arxiv.org/abs/2612.29615v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.29615v1",
+      "tldr": "The paper proposes MoAD, a single-pass gradient-descent algorithm that alternates model and regularization-parameter updates to select the largest Tikhonov/weight-decay parameter satisfying a loss suboptimality threshold inspired by Morozov’s discrepancy principle, proving linear convergence for least squares and showing empirically that it matches costly grid search and accelerates grokking without tuning.",
+      "detailed_reading": {
+        "motivation": "Tikhonov正则化或权重衰减中的λ通常需对大量候选值反复求解正则化问题或做网格搜索，代价高且在grokking等需长训练的現象下尤其困难。作者希望仅用一次梯度下降过程就选出合适的λ，并避免依赖验证集网格调参。",
+        "method": "将问题表述为在损失次优性约束下寻找最大λ，即λ*=max λ s.t. L(θ*_λ)-L*≤η，并在凸性与非退化条件下等价为约束最小化 min R(θ) s.t. L(θ)-L*≤η，其中R(θ)=||Rθ||²、权重衰减对应R=I。提出MoAD算法：先用λ=0做梯度下降直至进入子水平集E_η；之后每步先做无正则梯度步tildeθ=θ-μ∇L，取方向d=-μ∇R，再选使更新仍留在E_η内的最大λ_n。二次情形有闭式根λ=(-b+√(b²+4ac))/(2a)，其中a=½⟨d,∇²L(tildeθ)d⟩、b=⟨∇L(tildeθ),d⟩、c=η-(L(tildeθ)-L*)；一般损失下用插值保障步骤检查并修正λ_n，最后更新θ=tildeθ+λ_n d。算法还给出小批量版本，η可由噪声水平、分类训练精度或验证损失开始上升等准则设定。",
+        "result": "在线性最小二乘加权重衰减情形下，迭代有限步到达子水平集边界并保持其上，λ_n与约束解分别线性收敛到最优λ*(η)和对应解。实验表明该方法可扩展到一般二次可微损失与小批量近似，在逆问题和机器学习任务上接近最优λ*(η)，且无需调参即可匹配昂贵网格搜索得到的权重衰减效果，并加速grokking。",
+        "conclusion": "MoAD把正则化参数选择转化为单遍交替下降过程，无需对每个λ求解内层正则化问题，每步仅需O(d)开销，能够以一次训练同时完成模型优化与权重衰减选择。其理论保证主要针对线性最小二乘，但经验上对一般损失、小批量训练和深度学习中的权重衰减选择均有效，并可利用验证准则自动确定η。",
+        "key_details": "关键先验是Morozov偏差原理的约束形式及η对损失次优性的控制；二次闭式更新依赖局部Hessian二次近似，非二次损失需用插值保障避免越出子水平集；算法需估计或已知L*且η选择影响最终λ；线性收敛结论限于线性最小二乘并需凸性、非退化等假设，一般损失和小批量仅有经验验证；小批量变体中梯度噪声会影响λ估计稳定性；整体复杂度为每步O(d)，无需SVD或Krylov基存储，但无法保证在非凸深度学习情形下全局最优。"
+      },
+      "affiliations": [
+        "Univ. Bordeaux"
+      ],
+      "affiliations_text": "Univ. Bordeaux",
+      "score": 4.419339803325155,
+      "score_text": "4.4"
+    },
+    {
+      "id": "2612.29473v1",
+      "rank": 10,
+      "section": "deep",
+      "paper_id": "2026/12/21/261229473v1-approximate-nash-equilibria-in-stochastic-differential-games-with-mean-field-interaction-and-reflected-dynamics",
+      "source": "arxiv",
+      "title": "Approximate Nash Equilibria in Stochastic Differential Games with Mean-Field Interaction and Reflected Dynamics",
+      "authors": [
+        "Ayoub Laayoun",
+        "Badr Missaoui"
+      ],
+      "authors_text": "Ayoub Laayoun, Badr Missaoui",
+      "abstract": "We study a class of symmetric nonzero-sum stochastic differential games with reflected dynamics and mean-field interactions. The state process of each player is constrained to remain within a prescribed domain $D \\subset \\mathbb{R}^d$ by means of a reflection mechanism. Assuming the existence of a Lipschitz continuous Markovian mean field game equilibrium, we construct an approximate Nash equilibrium for the corresponding finite $N$-player game. Our analysis allows the drift and volatility coefficients to depend on both the control and the mean-field term in a multidimensional setting. Finally, we establish the convergence rate $$ \\mathcal{O}\\left( N^{-\\min\\left(\\frac14,\\frac1d\\right)} (\\log N)^{\\mathbf{\\frac{1}{2}}\\mathbf{1}_{\\{d=4\\}}} \\right) $$ for the approximation error of the associated Nash equilibrium.",
+      "url": "http://arxiv.org/abs/2612.29473v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.29473v1",
+      "tldr": "This paper constructs an approximate Nash equilibrium for finite \\(N\\)-player symmetric nonzero-sum stochastic differential games with mean-field interactions and reflected dynamics, assuming a Lipschitz continuous Markovian mean-field game equilibrium, and establishes the convergence rate \\(\\mathcal{O}\\left(N^{-\\min(1/4,1/d)}(\\log N)^{\\frac{1}{2}\\mathbf{1}_{\\{d=4\\}}}\\right)\\).",
+      "detailed_reading": {
+        "motivation": "本文研究一类带反射动态和平均场相互作用的对称非零和随机微分博弈。有限N玩家博弈因经验分布耦合和高维状态而难以直接求解纳什均衡，因此希望利用平均场博弈极限构造可计算的近似纳什均衡。与已有反射平均场工作相比，本文允许波动率同时依赖控制变量和平均场项，并在多维状态空间中处理问题。",
+        "method": "先建立代表代理的反射随机微分方程模型：状态被反射机制约束在区域D内，成本包含运行成本、边界反射项h·dK和终端成本，并用固定点条件μ_t=Law(X_t)定义平均场博弈解。假设存在Lipschitz连续的马尔可夫均衡策略α(t,x,μ)，再将该策略用于N玩家反射SDE系统，其中每个玩家通过经验测度μ_t^N=(1/N)Σδ_{X_t^{j,N}}相互作用。通过比较单个玩家偏离MFG策略前后的成本，结合反射SDE的稳定性估计、经验测度收敛和Lipschitz假设，证明该策略组合构成近似纳什均衡并给出误差阶。",
+        "result": "在系数关于状态、平均场测度的Wasserstein距离和控制变量满足Lipschitz条件及相应增长条件下，若平均场博弈存在Lipschitz连续马尔可夫均衡，则将其策略用于有限N玩家博弈可构造近似纳什均衡。近似误差满足O(N^{-min(1/4,1/d)}(log N)^{(1/2)1_{d=4}})，其中d为状态维数，N为玩家数。该结论将反射平均场博弈的近似均衡结果推广到波动率依赖平均场与控制且状态为多维的情形。",
+        "conclusion": "马尔可夫平均场博弈均衡可为相应有限N玩家对称非零和反射随机微分博弈提供近似纳什均衡，且其偏差随N增大按上述显式速率收敛。该结果说明平均场方法是处理带边界反射、平均场耦合和可控波动率的多维随机微分博弈的有效途径。",
+        "key_details": "关键假设包括控制集A紧、D为开凸集且具非空内部、反射方向由η给出、h为适应有限变差过程且具有二阶矩、初始分布λ属于P_{q'}(D̄)且q'>4、b和σ关于x、W2平均场距离及控制Lipschitz、f和g满足Lipschitz与二次增长条件。误差分析依赖经验测度到平均场测度的收敛、反射SDE的矩估计和单玩家偏离成本比较；收敛率在d≤4时为N^{-1/4}量级并在d=4出现(log N)^{1/2}因子，在d>4时退化为N^{-1/d}。局限性在于论文假设Lipschitz马尔可夫平均场均衡已存在而未证明其存在性，且结果针对对称非零和博弈与特定反射机制，收敛率未必最优。"
+      },
+      "affiliations": [
+        "Mohammed VI Polytechnic University"
+      ],
+      "affiliations_text": "Mohammed VI Polytechnic University",
+      "score": 4.393412301752787,
+      "score_text": "4.4"
+    }
+  ],
+  "quick_skim": [
+    {
+      "id": "2612.29539v1",
+      "rank": 1,
+      "section": "quick",
+      "paper_id": "2026/12/21/261229539v1-stage-wam-hierarchical-generative-replay-for-continual-robot-learning-with-world-action-models",
+      "source": "arxiv",
+      "title": "STAGE-WAM: Hierarchical Generative Replay for Continual Robot Learning with World Action Models",
+      "authors": [
+        "Youssef Ghallab",
+        "Asif Hanif",
+        "Shreya Shukla",
+        "Liang Ma",
+        "Xiaodan Liang",
+        "Fakhri Karray",
+        "Ivan Laptev"
+      ],
+      "authors_text": "Youssef Ghallab, Asif Hanif, Shreya Shukla, Liang Ma, Xiaodan Liang, Fakhri Karray, Ivan Laptev",
+      "abstract": "Vision-language-action models can perform diverse manipulation tasks but tend to forget previously learned skills when learning new behaviors. World-action models can rehearse these skills by generating observations and actions, but prediction errors accumulate over full-episode rollouts, degrading replay and introducing errors in task learning. We introduce STAGE-WAM, a hierarchical generative replay method that exploits the local structure of policy and world-model training. Given a task instruction and a stage description, the model synthesizes an anchor comprising multi-view images and the robot's proprioceptive state. A frozen copy of the model generates short rollouts from these anchors, allowing replay to start at any task stage without first generating the preceding trajectory. Only task instructions and stage descriptions are retained from earlier tasks. The updated model trains on these rollouts alongside new demonstrations, prioritizing stages where its action predictions diverge most from those of the frozen model. Across all four LIBERO suites, STAGE-WAM reduces forgetting relative to full-episode replay under the same training budget while achieving comparable success on new tasks. Our experiments demonstrate a significant increase in success rates for previously learned tasks, from 8.9% to 70.4% on LIBERO-Long and from 71.8% to 93.6% on LIBERO-Object. Experiments with a Franka robot arm confirm the transfer of these results to real-world tasks. Code and models are available at https://youssef-ghallab.github.io/STAGE-WAM.",
+      "url": "http://arxiv.org/abs/2612.29539v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.29539v1",
+      "tldr": "STAGE-WAM is a hierarchical generative replay method for continual robot learning that generates text-conditioned stage anchors and short world-action-model rollouts—prioritizing stages with the largest teacher–student disagreement—to reduce catastrophic forgetting without storing previous demonstrations, outperforming full-episode replay on LIBERO benchmarks and a real Franka robot.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Mohamed bin Zayed University of Artificial Intelligence"
+      ],
+      "affiliations_text": "Mohamed bin Zayed University of Artificial Intelligence",
+      "score": 4.325534027191863,
+      "score_text": "4.3"
+    },
+    {
+      "id": "2612.29482v1",
+      "rank": 2,
+      "section": "quick",
+      "paper_id": "2026/12/21/261229482v1-downvit-a-crps-based-alternative-to-generative-models-for-climate-precipitation-downscaling",
+      "source": "arxiv",
+      "title": "DownViT: A CRPS-Based Alternative to Generative Models for Climate Precipitation Downscaling",
+      "authors": [
+        "Carlota García-Fernández",
+        "Jose González-Abad",
+        "Jorge Baño-Medina",
+        "José Manuel Gutiérrez"
+      ],
+      "authors_text": "Carlota García-Fernández, Jose González-Abad, Jorge Baño-Medina, José Manuel Gutiérrez",
+      "abstract": "Generative deep learning methods have recently shown promising results in precipitation downscaling, particularly in their ability to reproduce extremes and fine-scale spatial structures. However, these methods typically require extensive hyperparameter optimization and substantial computational resources. We propose DownViT, a simple CRPS-based ensemble extension of a Vision Transformer that injects stochasticity by concatenating noise across different layers of the architecture, thereby transforming a deterministic downscaling architecture into an ensemble generator. Ensemble members are obtained from independent forward passes, avoiding the iterative inference required by methods such as diffusion models. To enhance spatial consistency, we adopt an augmented CRPS loss function combining grid-box and spectral terms through a weighting factor. Comparisons with state-of-the-art downscaling models from the CORDEX-ML-Bench show that DownViT reliably reproduces precipitation extremes, preserves spatial coherence across precipitation regimes, and achieves performance comparable to that of more complex generative approaches. Furthermore, the architecture scales naturally with model size and supports multivariable extensions, providing a computationally efficient and extensible framework for probabilistic precipitation downscaling.",
+      "url": "http://arxiv.org/abs/2612.29482v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.29482v1",
+      "tldr": "DownViT is a computationally efficient CRPS-based ensemble Vision Transformer that injects stochasticity via layer-wise noise concatenation and uses an augmented spectral CRPS loss to produce probabilistic precipitation downscaling comparable to complex generative models while better preserving extremes and spatial coherence at lower inference cost.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Instituto de Física de Cantabria (IFCA)"
+      ],
+      "affiliations_text": "Instituto de Física de Cantabria (IFCA)",
+      "score": 4.275171457239784,
+      "score_text": "4.3"
+    },
+    {
+      "id": "2612.29596v1",
+      "rank": 3,
+      "section": "quick",
+      "paper_id": "2026/12/21/261229596v1-generative-prompting-with-diffusion-for-recurring-domain-continual-adaptation",
+      "source": "arxiv",
+      "title": "Generative Prompting with Diffusion for Recurring-Domain Continual Adaptation",
+      "authors": [
+        "Ziqiang Wang",
+        "Li Gu",
+        "Zhixiang Chi",
+        "Zhi Liu",
+        "Konstantinos N Plataniotis",
+        "Yang Wang"
+      ],
+      "authors_text": "Ziqiang Wang, Li Gu, Zhixiang Chi, Zhi Liu, Konstantinos N Plataniotis, Yang Wang",
+      "abstract": "Continual Test-time Adaptation (TTA) addresses sequential out-of-distribution scenarios with unlabeled data but overlooks long-term and recurring in-distribution aspects of the real world. Therefore, we introduce Lifelong Continual Adaptation, which enables models to efficiently retrieve domain-specific knowledge when encountering in-distribution data streams with sequential and recurring domains. We found that optimization-based Continual TTA methods underperform on the proposed problem due to two major pitfalls: 1) these methods exhibit instability when adapting to long-term recurring domains due to error accumulation from unsupervised parameter updates; 2) updating the model's parameters is expensive and impractical for resource-constrained devices. To address these challenges, we propose a diffusion-based prompt generation method (DiffPrompt). Specifically, instead of continually optimizing the foundation model, we generate domain-specific prompts to adapt its frozen knowledge towards that domain. We use a conditional diffusion model to learn a prompt-space distribution for various domains. During testing, the diffusion model generates prompts for the current domain conditioned on the incoming batch of data, facilitating the continual adaptation of the foundation model. Our experiments demonstrate that DiffPrompt enables stable and efficient deployment in practical scenarios involving sequential and recurring domains.",
+      "url": "http://arxiv.org/abs/2612.29596v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.29596v1",
+      "tldr": "The paper introduces Recurring-Domain Continual Adaptation (RDCA) and proposes DiffPrompt, a conditional diffusion-based prompt generator that adapts a frozen vision foundation model to sequential, recurring in-distribution domains by generating domain-specific prompts from incoming data batches, enabling stable and efficient continual adaptation without online parameter updates.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of Toronto",
+        "Mila – Quebec Artificial Intelligence Institute",
+        "Shanghai University",
+        "Concordia University"
+      ],
+      "affiliations_text": "University of Toronto, Mila – Quebec Artificial Intelligence Institute, Shanghai University, Concordia University",
+      "score": 4.268159331664011,
+      "score_text": "4.3"
+    },
+    {
+      "id": "2612.29612v1",
+      "rank": 4,
+      "section": "quick",
+      "paper_id": "2026/12/21/261229612v1-action-coordinate-world-models-for-precise-control-from-offline-data",
+      "source": "arxiv",
+      "title": "Action-coordinate world models for precise control from offline data",
+      "authors": [
+        "Tobias Schmähling",
+        "Edgar Wolf",
+        "Tobias Windisch"
+      ],
+      "authors_text": "Tobias Schmähling, Edgar Wolf, Tobias Windisch",
+      "abstract": "World models are trained to predict and then used to plan. Where the task demands precision, the two objectives come apart: a model that fits its observations can still leave the planner without a route to the target. We study tasks in which objects have to be placed precisely to maximize a signal, although their positions are never observed directly and a context both displaces them and distorts every movement. For them, we introduce action-coordinates, latent representations in which actions act linearly and the target sits at the origin, and build a world model architecture on top of them that moves structure from the planner into the representation. Our theory gives conditions under which action-coordinates exist, the structure they impose, and when they can be learned from high-dimensional observations, together with a closed-form policy and conditions under which it is optimal. On challenging benchmarks of high-fidelity, visually observed tasks, action-coordinate world models outperform planner-based and gradient-based world models and confirm the assumptions of our theory.",
+      "url": "http://arxiv.org/abs/2612.29612v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.29612v1",
+      "tldr": "The paper introduces action-coordinate world models—latent representations where actions act linearly and the target lies at the origin—to enable precise control from offline high-dimensional observations, with theory and experiments showing they outperform planner-based and gradient-based world models.",
+      "detailed_reading": null,
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 4.183218220187163,
+      "score_text": "4.2"
+    },
+    {
+      "id": "2612.29486v1",
+      "rank": 5,
+      "section": "quick",
+      "paper_id": "2026/12/21/261229486v1-power-grid-representation-for-large-language-models-a-case-study-on-voltage-control",
+      "source": "arxiv",
+      "title": "Power Grid Representation for Large Language Models: A Case Study on Voltage Control",
+      "authors": [
+        "Juliane Meyer zu Köcker",
+        "Jonas Augustin",
+        "Rico Schrage",
+        "Astrid Nieße"
+      ],
+      "authors_text": "Juliane Meyer zu Köcker, Jonas Augustin, Rico Schrage, Astrid Nieße",
+      "abstract": "Power system operation requires handling complex physical constraints and responding to unexpected events, where optimization-based tools may not always provide practical guidance. Large language models (LLMs) offer a new way to reason about such situations using natural-language descriptions of system states. In this paper, we explore different ways to represent power grid data (measurements and topology) as a basis for solving an operational task, here voltage control, using LLMs. We compare the results with a baseline solution obtained with a conventional optimal power flow solver. In our study, we include two differently sized power grids, seven data representation choices, and two large language models. Our experiments indicate that both representation format and model selection significantly affect solution quality and runtime. In particular, using JSON as the grids' structural representation consistently outperforms plain text.",
+      "url": "http://arxiv.org/abs/2612.29486v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.29486v1",
+      "tldr": "This paper evaluates how different representations of power-grid topology and measurement data affect LLM-based voltage control, finding that representation format and model choice significantly influence solution quality and runtime, with JSON structural representations consistently outperforming plain text.",
+      "detailed_reading": null,
+      "affiliations": [
+        "OFFIS - Institute for Information Technology",
+        "Carl von Ossietzky Universität Oldenburg"
+      ],
+      "affiliations_text": "OFFIS - Institute for Information Technology, Carl von Ossietzky Universität Oldenburg",
+      "score": 4.100259098387774,
+      "score_text": "4.1"
+    },
+    {
+      "id": "2612.29484v1",
+      "rank": 6,
+      "section": "quick",
+      "paper_id": "2026/12/21/261229484v1-a-shortlist-and-greedy-algorithm-for-damper-placement-in-vibrational-systems",
+      "source": "arxiv",
+      "title": "A shortlist-and-greedy algorithm for damper placement in vibrational systems",
+      "authors": [
+        "Ivica Nakić",
+        "Ninoslav Truhar"
+      ],
+      "authors_text": "Ivica Nakić, Ninoslav Truhar",
+      "abstract": "We consider the simultaneous optimization of the positions and viscosities of dampers in a vibrational system, minimizing the trace of the solution of an associated Lyapunov equation. The problem combines a combinatorial choice of positions with a continuous optimization of viscosities and is too expensive to solve exhaustively.\n  We develop a two-phase algorithm. The first phase builds a shortlist of candidate positions by ranking each position through a closed-form formula for the marginal reduction of the Lyapunov trace under a rank-one damping update, enriched by a cheap amplitude criterion and compactified using the positions' coordinates. The second phase selects dampers from the shortlist by a greedy procedure based on the same formula, together with a trace-free coherence heuristic for strings.\n  We verify the near-submodularity of the optimized reduction numerically, which supports the classical $1-1/e$ approximation guarantee of the greedy. Experiments on vibrating strings, a mass--spring truss, and a planar frame with Rayleigh damping show that the pipeline attains essentially the same reductions as a direct exhaustive optimization --- the loss is at most $3$ percentage points on the small systems where exhaustive search is feasible --- and comes within $1.5$ percentage points of the Tambača--Truhar algorithm on strings, at a small fraction of the cost and without ever solving a full Lyapunov equation.",
+      "url": "http://arxiv.org/abs/2612.29484v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.29484v1",
+      "tldr": "The paper proposes a two-phase shortlist-and-greedy algorithm that ranks damper positions using a closed-form marginal Lyapunov-trace reduction and then greedily selects positions and viscosities, achieving near-exhaustive damping reductions at a fraction of the cost and without solving full Lyapunov equations.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Josip Juraj Strossmayer University of Osijek",
+        "University of Zagreb"
+      ],
+      "affiliations_text": "Josip Juraj Strossmayer University of Osijek, University of Zagreb",
+      "score": 4.064679139002535,
+      "score_text": "4.1"
+    },
+    {
+      "id": "2612.29491v1",
+      "rank": 7,
+      "section": "quick",
+      "paper_id": "2026/12/21/261229491v1-web2longtraj-scaling-long-horizon-agent-trajectories-from-natural-web-corpora-for-mid-training",
+      "source": "arxiv",
+      "title": "Web2LongTraj: Scaling Long-Horizon Agent Trajectories from Natural Web Corpora for Mid-Training",
+      "authors": [
+        "Weize Liu",
+        "Yunhao Wang",
+        "Zongxia Li",
+        "Chen Qian",
+        "Chengcheng Xu",
+        "Jiangtao Guan",
+        "Feng Zhang"
+      ],
+      "authors_text": "Weize Liu, Yunhao Wang, Zongxia Li, Chen Qian, Chengcheng Xu, Jiangtao Guan, Feng Zhang",
+      "abstract": "Long-horizon agent trajectories are expensive to obtain because most existing pipelines synthesize them in manually engineered executable environments. We present Web2LongTraj, a corpus-first pipeline that mines natural web corpora for real multi-step problem-solving records and compiles them into source-grounded agent trajectories, with actions and outcomes constrained by the source and observations audited for machine-output form. Screening 317 million web records, Web2LongTraj first yields 1.15 million audited trajectories. We then propose two operators that expand short trajectories into long-horizon supervision along two axes: within-task dependency distance and multi-task composition. AnchorStretch extends dependency distances within a trajectory: it first identifies an early premise and a later step that depends on it, then inserts topically similar audited episodes between them. ArtifactStitch composes multi-task sessions by walking a graph that connects trajectories through shared artifacts and compatible working contexts. By expanding the 1.90B-token audited pool, the two operators generate 10.6B long-horizon trajectory tokens, more than a fivefold expansion without building new task environments. Mid-training Olmo-3-7B and Olmo-3-32B on Web2LongTraj yields consistent gains over equal-budget baselines on tool calling, multi-step interaction, long-horizon memory, and coding benchmarks under both Instruct and Think post-training recipes, while preserving general capabilities. On Olmo-3-7B, the full Web2LongTraj recipe improves all eight benchmarks by an average of 4.7 points under Instruct SFT and 9.9 points under Think SFT; its five-benchmark general-capability mean also increases by 0.4 and 3.3 points, respectively. These results establish corpus-first trajectory construction as a practical complement to environment-first synthesis for training long-horizon agents.",
+      "url": "http://arxiv.org/abs/2612.29491v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.29491v1",
+      "tldr": "Web2LongTraj is a corpus-first pipeline that mines natural web records into source-grounded agent trajectories and uses AnchorStretch and ArtifactStitch to expand them into long-horizon, multi-task supervision, yielding consistent mid-training gains for Olmo-3-7B and Olmo-3-32B on agentic and long-context benchmarks while preserving general capabilities.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Tencent"
+      ],
+      "affiliations_text": "Tencent",
+      "score": 4.036884120661508,
+      "score_text": "4.0"
+    },
+    {
+      "id": "2612.29549v1",
+      "rank": 8,
+      "section": "quick",
+      "paper_id": "2026/12/21/261229549v1-phase-frame-object-pre-execution-screening-for-one-shot-imitation-learning-in-robotic-manipulation",
+      "source": "arxiv",
+      "title": "Phase-Frame-Object: Pre-Execution Screening for One-Shot Imitation Learning in Robotic Manipulation",
+      "authors": [
+        "Xiaoshuai Chen",
+        "Wei Chen",
+        "Dongmyoung Lee",
+        "Rui Zong",
+        "Jingqi Jiang",
+        "Nicolas Rojas",
+        "Petar Kormushev"
+      ],
+      "authors_text": "Xiaoshuai Chen, Wei Chen, Dongmyoung Lee, Rui Zong, Jingqi Jiang, Nicolas Rojas, Petar Kormushev",
+      "abstract": "One-shot imitation transfers a skill from a single demonstration to a new scene with different object poses. In object-centric transfer, the system estimates the boundaries of the demonstrated contact phases, the scene-to-robot frame transform, and the object and its pose for each phase. These estimates determine the trajectory. After contact, their errors are coupled with disturbances such as slip, so deviations do not reliably indicate which estimate was wrong. We therefore present Phase-Frame-Object (PFO), which checks temporal phase segmentation, frame alignment, and object binding before execution. The checks return dimensionless slacks, each zero at its acceptance boundary. PFO executes when their soft minimum is nonnegative, without per-deployment calibration. After a rejection, the slacks select the module to retry and the soft minimum ranks candidate object poses. On 451 real-world rollouts from seven multi-phase tasks, PFO predicted failure before motion with a mean AUROC of 0.969 and accepted 72.2% of rollouts on average, reducing the failure rate from 29.2% to 4.5%. With slack-directed re-binding, PFO accepted 82.3% on average at a 4.0% failure rate. Using one tenth of the time budget, PFO found acceptable bindings for nearly as many rejected rollouts as random restarts across all roles.",
+      "url": "http://arxiv.org/abs/2612.29549v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.29549v1",
+      "tldr": "Phase-Frame-Object (PFO) is a pre-execution screening method for object-centric one-shot robotic imitation that checks phase segmentation, frame alignment, and object binding via dimensionless slacks, using their soft minimum to decide whether to execute and to guide targeted recovery, thereby predicting failures before motion and substantially reducing real-world failure rates.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Robotics and AI Institute",
+        "Imperial College London"
+      ],
+      "affiliations_text": "Robotics and AI Institute, Imperial College London",
+      "score": 4.008723174945989,
+      "score_text": "4.0"
+    },
+    {
+      "id": "2612.29466v1",
+      "rank": 9,
+      "section": "quick",
+      "paper_id": "2026/12/21/261229466v1-algebraic-reachability-control-topology-exact-distances-and-orbit-representations",
+      "source": "arxiv",
+      "title": "Algebraic Reachability: Control Topology, Exact Distances, and Orbit Representations",
+      "authors": [
+        "Yiming He"
+      ],
+      "authors_text": "Yiming He",
+      "abstract": "Local algebraic transitions can have simple individual descriptions while long-range transport retains unbounded orbit distances. We study this separation through a classification of control topology and an exact analysis of the linear transport that occurs at its boundary. A fixed finite simple control graph has a connected-pair path bound uniform over all compatible local Mal'tsev data if and only if it is a linear forest. In the positive case $8|V(H)|^2$ suffices, and quadratic order is necessary; every other control admits finite binary affine instances of unbounded distance. A three-leaf star already realizes any invertible linear orbit with an exact metric scale. For guarded subgroup actions we identify the additional condition that makes every action subfamily have coset components: acyclicity of the action-dependency graph. The resulting component scan coexists with sharp exponential general-source and linear zero-component distance bounds. For an arbitrary linear relation, we then give an all-endpoint exact distance normal form: bounded-height transient words, two affine tails, and an invertible quotient orbit. This separates component elimination from the residual transport rather than identifying them with decision-time bounds. An appendix proves actual algebra saturation for the cross-component ideal of binary transvection groups and records its original-endpoint limitations. Further boundaries retain graph isomorphism under simultaneous faithful, absolutely irreducible, linearly primitive binary actions, and require exponential fixed-accuracy matrix-product bond for an efficiently preparable orbit state in every ordering of its original entry qubits.",
+      "url": "http://arxiv.org/abs/2612.29466v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.29466v1",
+      "tldr": "This paper classifies when local Mal’tsev/affine control networks admit uniform connected-pair path bounds (exactly for linear-forest control graphs, with a sharp quadratic bound), characterizes elimination into coset components via acyclicity of action-dependency graphs, and gives an exact normal form and metric for the residual linear-orbit transport, together with boundary results on algebraic saturation, primitive binary actions, and tensor-description size.",
+      "detailed_reading": null,
+      "affiliations": [
+        "City University of Hong Kong"
+      ],
+      "affiliations_text": "City University of Hong Kong",
+      "score": 3.923365538485986,
+      "score_text": "3.9"
+    },
+    {
+      "id": "2612.29462v1",
+      "rank": 10,
+      "section": "quick",
+      "paper_id": "2026/12/21/261229462v1-when-earlier-updates-change-later-ones-interactions-among-stored-targets-in-test-time-training",
+      "source": "arxiv",
+      "title": "When Earlier Updates Change Later Ones: Interactions Among Stored Targets in Test-Time Training",
+      "authors": [
+        "Haoran Xu"
+      ],
+      "authors_text": "Haoran Xu",
+      "abstract": "Test-Time Training (TTT) fits fast parameters to token targets. We ask when the fast state is additive in the targets and when earlier targets alter later writes. With keys, step sizes, and query held fixed, the state is additive at every step size when the fast model's output is linear in its parameters. Otherwise an earlier update can move the parameters to where the later write differs: the leading effect contracts the later output's parameter Hessian with the earlier write and the gradient of the queried output, so a nonzero Hessian permits an interaction without guaranteeing one. A nonlinear readout mixes targets even when every update is computed independently; mixed-target coefficients of the fast state exclude this readout mixing at every step size, and the forward-minus-reversed difference of the two-write mixed-target output coefficient cancels the readout term at leading order. An interaction among $r$ targets cannot appear before order $η^r$, although its leading coefficient may vanish; we give that coefficient for every ordering of $r$ near-identity writes. A two-factor fast model is solved exactly: interactions generically reach its function at every order, and their strength and visibility follow closed-form laws. Even-order coefficients depend on the initial factors only through the initial predictor; odd-order coefficients depend on them only through the initial tangent kernel, which the initial predictor does not determine. In the official pretrained 125M and 350M TTT-MLP checkpoints, controlled layer-level probes find mixed-target fast-state coefficients with small-step slopes close to the earliest orders the theory permits, absent under independent updates, and order sensitivity that reaches the layer output. Fast-state reset and transplant show that a fine-tuned checkpoint's two-step behavior depends on the state written during reading.",
+      "url": "http://arxiv.org/abs/2612.29462v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.29462v1",
+      "tldr": "The paper shows that Test-Time Training fast states are additive in token targets only when the fast model’s output is linear in its parameters; otherwise earlier updates can alter later ones through target interactions of order at least η^r, with exact coefficients derived and empirically detected in TTT-MLP checkpoints.",
+      "detailed_reading": null,
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 3.7379050552909825,
+      "score_text": "3.7"
+    },
+    {
+      "id": "2612.29580v1",
+      "rank": 11,
+      "section": "quick",
+      "paper_id": "2026/12/21/261229580v1-cannot-forget-cannot-stop-rounding-to-nearest-stalls-the-recurrent-state-of-hybrid-reasoning-models",
+      "source": "arxiv",
+      "title": "Cannot Forget, Cannot Stop: Rounding to Nearest Stalls the Recurrent State of Hybrid Reasoning Models",
+      "authors": [
+        "Yingzhe Qin",
+        "Ming Shao"
+      ],
+      "authors_text": "Yingzhe Qin, Ming Shao",
+      "abstract": "Serving engines such as vLLM often store the recurrent state of hybrid language models in bf16 to save memory. On problems from recent math competitions, all ten reasoning models we test hit the token limit more often with bf16 than with fp32. At budgets up to 32K tokens, accuracy drops by up to 9.2 points where vLLM defaults to bf16 and 20 points when bf16 is chosen manually or via deployment recipes. The cause is rounding to nearest, which stalls updates smaller than half a unit in the last place (0.5 ULP). The Gated DeltaNet models we study lose state decay in their slowest heads, while Nemotron's Mamba-2 models lose small writes. We reproduce the failure in fp32 by skipping only the stalled updates and reverse it in bf16 by rounding only those updates stochastically. In our main experiments, bf16 with stochastic rounding matches fp32, as does our deterministic fp32-scale format on Gated DeltaNet. In practice, heavy load can mask the failure because vLLM rebuilds the state from tokens after preemption.",
+      "url": "http://arxiv.org/abs/2612.29580v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.29580v1",
+      "tldr": "Storing the recurrent state of hybrid reasoning models in bf16 causes round-to-nearest to stall slow decay and small writes, making the models fail to stop before the token limit and lose up to 20 accuracy points—an issue that bf16 stochastic rounding (or an fp32-scale format for Gated DeltaNet) eliminates, matching fp32.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of Massachusetts Lowell"
+      ],
+      "affiliations_text": "University of Massachusetts Lowell",
+      "score": 3.669720023719947,
+      "score_text": "3.7"
+    },
+    {
+      "id": "2612.29573v1",
+      "rank": 12,
+      "section": "quick",
+      "paper_id": "2026/12/21/261229573v1-time-series-foundation-models-can-be-effective-forecasters-for-irregular-time-series",
+      "source": "arxiv",
+      "title": "Time Series Foundation Models Can Be Effective Forecasters for Irregular Time Series",
+      "authors": [
+        "Chin-Chia Michael Yeh",
+        "Minghua Xu",
+        "Leo Arnal",
+        "Mukul Goyal",
+        "Jingze Sun",
+        "Yuhan Ellen Song",
+        "Surya Vamsi Kurella",
+        "Aravind Padmasanan",
+        "Udaya Prasad Vakalapudi",
+        "Abhinav Ayush",
+        "Praneet Pabolu",
+        "Kristal Curtis",
+        "Joseph Ross",
+        "Abhinav Mathur",
+        "Liang Gou"
+      ],
+      "authors_text": "Chin-Chia Michael Yeh, Minghua Xu, Leo Arnal, Mukul Goyal, Jingze Sun, Yuhan Ellen Song, Surya Vamsi Kurella, Aravind Padmasanan, Udaya Prasad Vakalapudi, Abhinav Ayush, Praneet Pabolu, Kristal Curtis, Joseph Ross, Abhinav Mathur, Liang Gou",
+      "abstract": "Time series foundation models (TSFMs) offer strong zero-shot forecasting across domains. Their ability to transfer without task-specific training makes them attractive for sparse irregular forecasting, yet they are typically applied to regularly sampled sequences. Inspired by temporal point process modeling, we study an inference-time event-sequence interface that represents each observed event by its value and inter-event interval, enabling frozen TSFMs to produce next-event value and timing forecasts without regular-grid imputation. On 85 Time-IMM series from nine dataset families, the event-sequence interface achieves lower normalized value MAE and MSE than regular-grid interfaces for each of the five evaluated TSFMs; both errors are also lower in 8 of 9 dataset families. Both interfaces use the same frozen TSFM checkpoint and are evaluated on the same held-out examples, providing evidence that the input interface can be an important performance bottleneck for frozen TSFMs on irregular time series. Compared with four trained irregular baselines, frozen TSFMs using the event-sequence interface achieve lower next-event value and timing errors. On seven EasyTPP datasets, frozen TSFMs using the event-sequence interface provide competitive next-event timing forecasts relative to TPP baselines trained on each dataset. Together, the results show that frozen TSFMs can effectively forecast sparse irregular time series through the event-sequence interface.",
+      "url": "http://arxiv.org/abs/2612.29573v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.29573v1",
+      "tldr": "Frozen time series foundation models can effectively forecast sparse irregular time series by using an inference-time event-sequence interface that encodes each event’s value and inter-event interval, avoiding regular-grid imputation and improving next-event value and timing errors over grid-based interfaces and trained irregular baselines.",
+      "detailed_reading": null,
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 3.6181206629213847,
+      "score_text": "3.6"
+    },
+    {
+      "id": "2612.29495v1",
+      "rank": 13,
+      "section": "quick",
+      "paper_id": "2026/12/21/261229495v1-tts-route-query-adaptive-test-time-scaling-graphs-on-the-fly",
+      "source": "arxiv",
+      "title": "TTS-Route: Query-Adaptive Test-Time Scaling Graphs on the Fly",
+      "authors": [
+        "Fali Wang",
+        "Jingying Zeng",
+        "Zhenwei Dai",
+        "Ziwei Dong",
+        "Pasan Dissanayake",
+        "Yue Xing",
+        "Hui Liu",
+        "Xianfeng Tang",
+        "Qi He",
+        "Suhang Wang"
+      ],
+      "authors_text": "Fali Wang, Jingying Zeng, Zhenwei Dai, Ziwei Dong, Pasan Dissanayake, Yue Xing, Hui Liu, Xianfeng Tang, Qi He, Suhang Wang",
+      "abstract": "Test-Time Scaling (TTS) improves large language models (LLMs) by allocating additional computation at inference time. However, existing work typically optimizes task-level compute allocation, such as using a single TTS graph across a task, overlooking substantial variation in per-query compute requirements. We therefore study a novel problem of query-adaptive TTS routing: given a weak-to-strong LLM pool and a target average compute budget, the goal is to adaptively select the model, scaling strategy, and realized TTS graph for each query. This is challenging because non-Euclidean TTS graphs are difficult to predict directly, informative configuration signals remain unclear, and global compute must be allocated adaptively across queries. To address these challenges, our pilot experiments reveal three insights: (1) TTS graphs should adapt to runtime response quality; (2) per-action success probabilities provide a stable learning target; and (3) low-cost probe responses and verifier feedback improve routing reliability. Based on these insights, we propose TTS-Route, combining a budget-aware TTS-Router for per-action success estimation and Lagrangian action selection with a training-free TTS-Planner that constructs TTS graphs on the fly using verifier feedback. Experiments on three datasets show that TTS-Route achieves the strongest performance--cost trade-off among strong baselines and generalizes to monetary budgets and out-of-distribution queries.",
+      "url": "http://arxiv.org/abs/2612.29495v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.29495v1",
+      "tldr": "TTS-Route introduces query-adaptive test-time scaling routing that combines a budget-aware router for per-action success estimation and Lagrangian action selection with a training-free planner that dynamically builds TTS graphs from verifier feedback, achieving a stronger performance–cost trade-off under global compute budgets.",
+      "detailed_reading": null,
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 3.591551007460667,
+      "score_text": "3.6"
+    },
+    {
+      "id": "2612.29452v1",
+      "rank": 14,
+      "section": "quick",
+      "paper_id": "2026/12/21/261229452v1-glassbox-for-a-black-box-probing-small-llms-internal-signals-for-better-verification-and-reasoning",
+      "source": "arxiv",
+      "title": "Glassbox for a Black Box: Probing Small LLMs' Internal Signals for Better Verification and Reasoning",
+      "authors": [
+        "Mingyu Jin",
+        "Haoming Wang",
+        "Jie Cai",
+        "Woody Gan",
+        "Hui Shen",
+        "Jie Fu",
+        "Xi Ye",
+        "Mengnan Du",
+        "Jesse Thomason",
+        "Julian McAuley"
+      ],
+      "authors_text": "Mingyu Jin, Haoming Wang, Jie Cai, Woody Gan, Hui Shen, Jie Fu, Xi Ye, Mengnan Du, Jesse Thomason, Julian McAuley",
+      "abstract": "Large language models (LLMs) can produce convincing reasoning traces that lead to incorrect answers. For black-box LLMs such as GPT, the internal states that may reveal such errors remain inaccessible. This raises a fundamental question: can a smaller open-weight white-box model detect an incorrect final answer by reading the reasoning traces? We introduce Glassbox, a verifier that predicts answer correctness from the internal activations of a frozen open-weight reader. A linear probe uses activations from either the reader's attention heads or its MLP neurons to predict whether the closed model's final answer is correct. Across five benchmarks spanning mathematics, law, and medicine, a probe on Qwen3.5-9B's attention heads achieves a mean AUROC of 0.824 for detecting incorrect GPT answers, compared with 0.789 for the strongest baseline, the same model prompted as a judge. We next ask whether a single MLP neuron or attention head can predict final-answer errors and find individual neurons also carry a strong error signal. Predictive information is accessible even from a small neuron subset: a probe on five MLP neurons in Llama-3.1-8B-Instruct, selected on AIME, achieves 0.765 AUROC on Omni-MATH without retraining. Finally, we use Glassbox to weight answers sampled by DeepSeek-V4-Pro by their estimated probability of correctness. Glassbox can also stop sampling once the leading answer is ahead of the runner-up by a preset margin in weighted votes. This matches the 73.8% accuracy of a five-solution majority vote with just two solutions per problem on average. Code is available at https://github.com/MingyuJ666/InterpReasoning.",
+      "url": "http://arxiv.org/abs/2612.29452v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.29452v1",
+      "tldr": "Glassbox is a lightweight verifier that uses linear probes on the internal attention-head or MLP-neuron activations of a frozen open-weight small LLM to predict whether a black-box LLM’s final answer is correct, enabling stronger error detection and correctness-weighted sampling that can match five-solution majority voting with fewer samples.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of Michigan",
+        "University of Alberta",
+        "CUHK (SZ)",
+        "Georgia Institute of Technology",
+        "UCSD"
+      ],
+      "affiliations_text": "University of Michigan, University of Alberta, CUHK (SZ), Georgia Institute of Technology, UCSD",
+      "score": 3.558561927418107,
+      "score_text": "3.6"
+    },
+    {
+      "id": "2612.29594v1",
+      "rank": 15,
+      "section": "quick",
+      "paper_id": "2026/12/21/261229594v1-a-diagnostic-radius-for-knowledge-induced-causal-effect-estimation",
+      "source": "arxiv",
+      "title": "A Diagnostic Radius for Knowledge-Induced Causal Effect Estimation",
+      "authors": [
+        "Seong Woo Ahn",
+        "José Lucas De Melo Costa",
+        "Alessandro Leite",
+        "Raphaël Minato",
+        "Fabrice Popineau",
+        "Arpad Rimmel",
+        "Bich-Liên Doan"
+      ],
+      "authors_text": "Seong Woo Ahn, José Lucas De Melo Costa, Alessandro Leite, Raphaël Minato, Fabrice Popineau, Arpad Rimmel, Bich-Liên Doan",
+      "abstract": "Observational causal discovery usually identifies an equivalence class of causal graphs rather than a unique graph. In applied settings, background or expert knowledge can further constrain uncertain edge orientations, after which sound orientation rules propagate their logical consequences. We give a query-specific certificate: the fewest closure orientations that must be contradicted before a fixed adjustment set can fail, conditional on a correct equivalence class, computed exactly by retractions without enumerating the space of knowledge states. On synthetic graphs whose generator spreads instances across radius levels by targeting the treatment's separation from the adjustment set, this breakdown radius tracks survival to corrupted knowledge at a rank correlation of 0.75 to 0.81 under three- and four-tier corruption, against at most 0.14 for structural Hamming distance to the true graph. When the query is instead drawn without targeting separation, the radius ranks survival at 0.29 and the structural proxy separation at 0.34, both well above SHD, with the radius still leading SHD by about 0.3. On published networks, with knowledge scenarios constructed by large language model elicitation, it ranks survival within fixed knowledge states, where knowledge counts are constant. We release code and benchmarks so that a breakdown radius can be reported alongside any causal estimate that relies on an adjustment set.",
+      "url": "http://arxiv.org/abs/2612.29594v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.29594v1",
+      "tldr": "The paper introduces a query-specific breakdown radius—the fewest closure orientations that must be contradicted before a fixed adjustment set fails—computed exactly by retractions and shown to predict robustness to corrupted expert knowledge better than structural Hamming distance, so it can be reported alongside knowledge-informed causal effect estimates.",
+      "detailed_reading": null,
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 3.190447356729476,
+      "score_text": "3.2"
+    }
+  ]
+}
