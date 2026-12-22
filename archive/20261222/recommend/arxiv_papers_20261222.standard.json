@@ -1,0 +1,713 @@
+{
+  "mode": "standard",
+  "generated_at": "2026-12-22T18:37:45.347072",
+  "stats": {
+    "deep_selected": 10,
+    "quick_selected": 15,
+    "daily_total": 25,
+    "deep_count": 10,
+    "quick_count": 15
+  },
+  "deep_dive": [
+    {
+      "id": "2612.31399v1",
+      "rank": 1,
+      "section": "deep",
+      "paper_id": "2026/12/22/261231399v1-state-feedback-control-by-means-of-infinite-dimensional-neural-networks",
+      "source": "arxiv",
+      "title": "State-feedback control by means of infinite-dimensional neural networks",
+      "authors": [
+        "Epiphane Loko",
+        "Thomas Meurer",
+        "Christophe Prieur"
+      ],
+      "authors_text": "Epiphane Loko, Thomas Meurer, Christophe Prieur",
+      "abstract": "We introduce a novel neural network (NN) mathematical representation which consists of an infinity of layers, each containing infinitely many neurons. This architecture is modeled by a difference-delay equation in the form introduced by Hale. We first establish that such delay NN encompasses classical neural networks with a finite number of layers and/or neurons. We then provide a systematic procedure for constructing standard NNs from this generalized architecture. Furthermore, we investigate the stabilization of linear finite-dimensional systems by means of feedback laws generated from the proposed difference-delay neural network. As a consequence, our approach does not require any a priori restriction on the size of the NN and can instead be adapted to the memory capacity of the computer on which it is implemented. This result generalizes existing stabilization results based on NN state-feedback controllers, as well as those involving saturated actuator control. Finally, we demonstrate the effectiveness of the proposed methodology through applications to a vehicle system.",
+      "url": "http://arxiv.org/abs/2612.31399v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31399v1",
+      "tldr": "The paper introduces a difference-delay neural network with infinitely many layers and neurons that generalizes classical finite neural networks and provides a procedure for constructing standard approximations, then uses it to design LMI-based state-feedback controllers that stabilize finite-dimensional linear systems without a priori bounds on network size, demonstrated on a vehicle system.",
+      "detailed_reading": {
+        "motivation": "现有神经网络状态反馈镇定结果通常受网络深度或宽度限制，ODEnet/DiPaNet等连续化表示又只覆盖特定结构约束，因此需要新的数学表示来统一有限与无限深度/宽度神经网络，并回答深度和宽度趋于无穷时能否仍构造镇定反馈律的问题。作者希望去除对网络规模的事先限制，使网络有效规模只受计算机内存与算力约束，从而降低近似误差并推广带执行器饱和的镇定结果。",
+        "method": "论文提出DelayNet，用Hale型差分-延迟方程表示无限层、无限神经元网络：以τ∈[0,1]参数化神经元连续体、s∈[0,ℓ]参数化层连续体、δ>0耦合相邻层，网络状态满足z(τ,r)=L(τ,r)y（r∈[−δ,0]）、z(τ,s)=φ(s,∫_0^1 w(τ,ν,s)z(ν,s−δ)dν)（s∈[0,ℓ]），输出为u=∫_0^1 \bar w(τ)z(τ,ℓ)dτ。作者在φ全局Lipschitz、φ(s,0)=0、L/w/\bar w连续及相容性条件下证明解的存在唯一性，证明该架构包含有限层/有限神经元经典网络及ODEnet/DiPaNet等连续表示，并给出从DelayNet系统构造标准离散NN的步骤。控制部分将该DelayNet输出作为有限维线性系统的状态反馈，用扇区条件约束激活函数诱导的非线性，并导出保证镇定的线性矩阵不等式条件。",
+        "result": "理论上，DelayNet不仅覆盖常规有限深度和宽度NN，还覆盖无限宽度连续NN以及ODEnet/DiPaNet等无限深度表示，并可通过系统化构造获得标准NN近似；所导出的LMI条件可在不预设网络规模上界的情况下生成镇定有限维线性系统的反馈律。车辆系统仿真验证了方法的有效性，且与基于IQC和off-by-one IQC的Yin-Arcak结果相比，所估计的吸引域保守性显著降低。",
+        "conclusion": "DelayNet为统一描述有限和无限深度/宽度神经网络提供了差分-延迟方程框架，并将NN状态反馈镇定从固定规模网络推广到规模可由计算资源决定的无限维表示。该工作把NN控制器镇定、执行器饱和类非线性以及局部分析统一到LMI框架中，扩展了已有NN反馈镇定和饱和控制结果，说明无限维NN表示可用于实际系统控制并给出更少保守的吸引域估计。",
+        "key_details": "关键实现细节包括：DelayNet的层与神经元均由连续变量参数化，δ控制层间延迟耦合，ℓ为层连续体长度；需要φ全局Lipschitz、φ(s,0)=0、L和权重函数连续以及初始相容性条件以保证Hale型中立泛函微分方程适定。控制分析不依赖有限网络规模先验，而是通过扇区条件/局部扇区处理激活函数非线性并转化为LMI可行性，因而网络可实现规模可随内存和算力自适应；方法主要面向有限维线性被控对象和局部镇定，论文给出车辆系统仿真，但未提供统一训练损失或数值超参，其保守性与适用范围仍取决于LMI条件和扇区估计。"
+      },
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 5.860358353619888,
+      "score_text": "5.9"
+    },
+    {
+      "id": "2612.31495v1",
+      "rank": 2,
+      "section": "deep",
+      "paper_id": "2026/12/22/261231495v1-scientifically-informed-generative-ai-sig-ai-embedding-latent-physics-in-an-autoencoder-for-allen-cahn-phase-fields",
+      "source": "arxiv",
+      "title": "Scientifically Informed Generative AI (SIG-AI): Embedding Latent Physics in an Autoencoder for Allen-Cahn Phase Fields",
+      "authors": [
+        "Emil Hovad"
+      ],
+      "authors_text": "Emil Hovad",
+      "abstract": "Generative AI models such as flow-matching generators produce plausible outputs that transform noise into data, but when used to model physical systems they typically do not enforce physical constraints. Physics-constrained generation is particularly valuable when real experimental data can be modelled by governing equations. This work investigates where physics should be placed within a flow-matching generator. Two placements are natural: explicit, a PDE residual on the generated sample; and implicit, physics inside the network's latent space, executed alongside the simulation-free flow-matching loss. The explicit (PINN-style) route requires integrating the full flow-ODE at every training step, incompatible with simulation-free training; the implicit route is adopted. Three implicit designs are proposed. Reparameterisation: a consistency loss on the predicted field, no in-network solver. Simulated latent: a frozen Stability-Aware Frozen-Euler (SAFE) solver runs in the forward pass, advancing a predicted initial condition into a physics-consistent field fused late with the top-decoder feature map. Learned latent: no solver; the network learns the physical field in its latent space. The consistency loss advances a trajectory's own initial condition under SAFE and compares against its later states; no clean-field target is required.\n  Five physics configurations are trained, crossed with two output parameterisations: 10 models, 20 seeds each. Relative to the velocity baseline, the full-stack model (in-network solver + consistency loss + IC anchor) reduces mean generation-N1 error by 91% with 10.8% higher held-out flow-matching loss and ~9% greater inference time; the loss-only model achieves 85%.",
+      "url": "http://arxiv.org/abs/2612.31495v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31495v1",
+      "tldr": "SIG-AI embeds latent physics into a flow-matching autoencoder for Allen–Cahn phase fields via a frozen SAFE solver and self-supervised consistency loss, reducing generation-N1 error by up to 91% with only ~9% greater inference time.",
+      "detailed_reading": {
+        "motivation": "流匹配等生成模型能把噪声变成看似合理的样本，但在建模物理系统时并不施加任何物理约束，导致其输出对控制方程解的精度远低于可达到的水平。最直接的显式路线（PINN 式）会在生成样本上计算 PDE 残差，但每一步训练都必须积分完整的流 ODE 才能得到样本，这与会免模拟的流匹配训练目标不兼容。因此论文要回答的核心问题是：物理应当被放在生成器的哪个位置，才能在保留 simulation-free 训练的同时获得物理一致性的生成结果。",
+        "method": "以 1D Allen–Cahn 相场方程（M=N=128 的时空网格，ε 每轨迹在 [0.05,0.20] 均匀采样，τ_final=0.1，数据由时间后向欧拉+空间二阶中心差分、Newton 求解三对角雅可比的隐式格式生成，64k/8k/8k 划分）为测试床，训练一个潜空间流匹配自编码器：U-Net 主干以 (t, ε) 做 FiLM 条件，瓶颈处的潜变量被设计为物理初始条件而非降采样 VAE 码。论文提出三种隐式放置方案：重参数化（端点重参数化使自监督一致性损失直接作用在预测场 X̂1 上，网络内无求解器）、模拟潜空间（IC head 输出 f0 并由轻量 MSE 锚定到输入首条时间线，冻结的零参数可微 SAFE 求解器在前向中将其推进为完整物理场，与解码器顶层特征图晚期拼接作为物理通道，再叠加 SAFE rollout 损失与 IC 锚损失构成完整栈）、学习潜空间（网络预测潜在轨迹，仅用 rollout 损失驱动，无求解器）。一致性损失推进轨迹自身的初始条件并与该轨迹后续状态比较，因此不需要干净的场真值；整体与两种输出参数化（velocity head 与 X̂1 head）交叉，构成 5 配置×2 头=10 个模型、每模型 20 个种子的 200 次训练，并用独立且不参与训练的隐式 Newton 物理一致性指标 N1 评估（每种子 128 个生成样本、共 2560 个）。",
+        "result": "相对速度基线，完整栈模型（网络内求解器 + 一致性损失 + IC 锚）将平均 generation-N1 误差降低 91%，代价是留出流匹配损失升高 10.8%、推理时间增加约 9%；仅使用输出一致性损失的模型也能降低 85% 的 N1 误差。每个变体与基线的比较采用以种子为区组的配对 t 检验，n=20 时核心对比可达到 p<1e-4。",
+        "conclusion": "把物理从损失项移到前向计算（用冻结的可微求解器直接构造物理一致的场），比在生成样本上惩罚 PDE 残差更适合流匹配这类免模拟训练框架，可在仅付出约 10.8% 留出损失与约 9% 推理时间的前提下获得接近两个数量级的物理一致性改善。该工作说明潜空间中的物理嵌入是连接生成式 AI 与科学机器学习的一种可行设计，可服务于物理一致的数据增强与带逆动力学的去噪等应用。",
+        "key_details": "关键实现点在于：潜变量是满空间分辨率的初始条件而非压缩 VAE 码；SAFE 是零参数、冻结的可微 Allen–Cahn 步进器，每条时间线用 N_sub=8 子步以保证稳定性，roll 深度 K=127 覆盖完整场；物理场以晚期融合方式在最终读出前与解码器顶层特征图拼接作为辅助纠正通道；整个时空“视频”在一次流中被联合生成，不使用 RNN/LSTM 或逐帧自回归；rollout 损失完全自监督，先推进轨迹自身 IC 再与后续状态比对，无需干净真值；IC 锚为轻量 MSE。局限方面，验证仅在 1D Allen–Cahn 单一方程和合成数据上完成，贡献定位于架构、损失与训练设计而非新方程求解，且留出流匹配损失与推理时间存在小幅劣化。"
+      },
+      "affiliations": [
+        "Technical University of Denmark"
+      ],
+      "affiliations_text": "Technical University of Denmark",
+      "score": 5.587272955011385,
+      "score_text": "5.6"
+    },
+    {
+      "id": "2612.31531v1",
+      "rank": 3,
+      "section": "deep",
+      "paper_id": "2026/12/22/261231531v1-what-goals-are-ahead-kerl-kernel-mean-embedding-to-scale-rl",
+      "source": "arxiv",
+      "title": "What goals are ahead? Kerl: Kernel Mean Embedding to scale RL",
+      "authors": [
+        "Franki Nguimatsia Tiofack",
+        "Theotime Le Hellard",
+        "Fabian Schramm",
+        "Justin Carpentier"
+      ],
+      "authors_text": "Franki Nguimatsia Tiofack, Theotime Le Hellard, Fabian Schramm, Justin Carpentier",
+      "abstract": "Goal-conditioned reinforcement learning commonly uses hindsight relabeling to connect state-action pairs in a replay buffer with goals reached later in the same trajectory. By mixing experience from different commanded goals, this implicitly samples from a distribution over goals that is rarely made explicit. We formalize it as the posterior-averaged goal occupancy measure and introduce Kerl, an actor-critic method grounded in its kernel mean embedding. Kerl approximates this embedding in finite dimensions by regressing the critic onto random Fourier features of the relabeled goals. These approximations converge uniformly to their true counterparts and preserve the ranking of actions with high probability. Being explicit, the Kerl embedding can be decoded into the goals the critic expects to follow a single state-action pair, showing that deeper networks encode goals farther ahead, along the structure of the environment. This longer-range foresight yields up to $100\\times$ gains over shallow Kerl and unlocks new behaviors in deeper Kerl agents. Kerl outperforms scaled baselines on 7 of the 10 hardest JaxGCRL tasks and, unlike all baselines, successfully navigates humanoid-hardest-maze, where it keeps scaling with compute. Code at https://github.com/Simple-Robotics/kerl",
+      "url": "http://arxiv.org/abs/2612.31531v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31531v1",
+      "tldr": "Kerl formalizes hindsight-relabeled goal-conditioned RL as a posterior-averaged goal occupancy measure and introduces an actor-critic method based on its finite-dimensional kernel mean embedding, which yields longer-horizon goal foresight and scales to outperform baselines on difficult JaxGCRL tasks including humanoid-hardest-maze.",
+      "detailed_reading": {
+        "motivation": "目标条件强化学习普遍依赖事后重标记（hindsight relabeling），把状态-动作对与同一轨迹中稍后到达的目标关联起来，从而混合来自不同指令目标的经验，实际上隐式地从一个很少被显式刻画的目标分布中采样。该隐式分布使价值函数究竟在追逐哪些目标缺乏理论刻画，也限制了我们对目标条件强化学习能否随规模扩展的理解，因此需要给出显式的目标分布形式，并以此为基础设计算法。",
+        "method": "作者将重标记诱导的目标分布形式化为后验平均目标占用测度，并用核均值嵌入（KME）把它嵌入再生核希尔伯特空间。Kerl 是建立在该嵌入之上的 actor-critic 方法：对重标记目标施加随机傅里叶特征（RFF）映射，把 critic 回归到这些特征上的系数向量（即以 RFF 的线性泛函逼近真实核均值嵌入），指令目标 g 的价值由该嵌入与 φ(g) 的内积给出；训练时 critic 以 TD 目标回归这一嵌入向量，actor 据此更新策略，推理时在动作上取最大内积，并可在目标空间中对嵌入做内积最大化，从而解码出 critic 预期该状态-动作对之后会到达的目标。",
+        "result": "理论上，有限维 RFF 近似对真实核均值嵌入一致收敛，并以高概率保持动作价值的排序，因此近似不会改变贪心动作选择。实验上，更深的 Kerl 网络能够编码更远的目标，并沿环境结构形成更长程的预见，相比浅层 Kerl 最高带来约 100 倍提升，并在更深的 agent 中引出新行为；在 10 个最难的 JaxGCRL 任务中，Kerl 在 7 个上优于同等算力扩展的基线，并且是唯一成功解出 humanoid-hardest-maze 的方法，性能还随计算量持续提升。",
+        "conclusion": "把事后重标记中隐含的目标分布显式化为后验平均目标占用测度，并用核均值嵌入加以表示，为目标条件强化学习提供了一个有收敛保证、可解释且可随算力扩展的 actor-critic 框架。嵌入的可解码性揭示了网络深度与预见时间跨度之间的对应关系：更深的网络对应更远的目标预见，这既解释了深度带来的收益，也支撑了算法在困难长程任务上的扩展性。",
+        "key_details": "关键实现是用随机傅里叶特征将目标核嵌入有限维化，特征维数构成容量与算力的调节手段；critic 输出向量而非标量，损失为对该嵌入向量的 TD 回归损失，动作排序保持由近似误差界给出，解码需在目标空间做优化搜索。局限包括 KME 近似误差依赖特征数与核带宽的选择、高维目标空间中解码代价较高、收敛和排序保持本质上是高概率保证而非确定性保证，以及论文摘要未披露核参数、特征维度、网络规模与训练超参等具体实现细节。"
+      },
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 5.11336431148991,
+      "score_text": "5.1"
+    },
+    {
+      "id": "2612.31413v1",
+      "rank": 4,
+      "section": "deep",
+      "paper_id": "2026/12/22/261231413v1-lyapunov-razumikhin-functions-and-uniform-partial-boundedness-of-solutions-with-partial-control-of-prehistories",
+      "source": "arxiv",
+      "title": "Lyapunov-Razumikhin Functions and Uniform Partial Boundedness of Solutions with Partial Control of Prehistories",
+      "authors": [
+        "K. S. Lapin",
+        "S. V. Lapin"
+      ],
+      "authors_text": "K. S. Lapin, S. V. Lapin",
+      "abstract": "In this paper, for functional-differential equations of retarded type, in terms of Lyapunov-Razumikhin functions, a sufficient condition for uniform partial boundedness of solutions with partial control of prehistories is obtained. As corollaries, in terms of Lyapunov-Razumikhin functions, sufficient conditions for uniform partial boundedness and uniform boundedness of solutions are obtained.",
+      "url": "http://arxiv.org/abs/2612.31413v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31413v1",
+      "tldr": "This paper derives a Lyapunov–Razumikhin sufficient condition for uniform partial boundedness of solutions to retarded functional-differential equations under partial control of prehistories, with corollaries yielding sufficient conditions for uniform partial boundedness and uniform boundedness.",
+      "detailed_reading": {
+        "motivation": "滞后型泛函微分方程的解有界性理论已有Yoshizawa基于Lyapunov-Krasovsky泛函的框架，而常微分方程领域已有带初始条件部分控制的部分有界性理论。论文旨在用Lyapunov-Razumikhin函数建立滞后型泛函微分方程在预历史部分控制下的一致部分有界性判据，从而同时推广上述两类理论。",
+        "method": "针对滞后型方程 xdot(t)=F(t,x_t)，以连续预历史空间 C([-h,0],R^n) 及范数 max 为相空间，定义解片段 x_t 和沿方程的上右导数。论文构造Lyapunov-Razumikhin函数并施加Razumikhin型条件，将当前函数值与预历史的部分分量 φ^(m) 联系起来，证明前 k 个变量 y=(x_1,…,x_k) 的一致部分有界性；再令 m=n 或 k=m=n 得到一致部分有界和一致有界的推论。",
+        "result": "论文得到预历史部分控制下一致部分有界性的充分条件Theorem 3.2，并给出两个推论Corollary 3.2和Corollary 3.3，分别对应Lyapunov-Razumikhin函数框架下的一致部分有界与一致有界判据。文中还给出一个含正常时滞的具体微分方程系统作为Theorem 3.2的应用示例；核心结论为定性充分判据，预览未提供数值指标。",
+        "conclusion": "该工作把Yoshizawa的滞后型泛函微分方程有界性理论与Lapin的常微分方程部分有界性理论统一到Lyapunov-Razumikhin函数框架中，能够处理仅控制前m个预历史分量而只要求前k个变量有界的情形。当k=m=n时可退化为经典一致有界性结论，因而具有理论推广意义。",
+        "key_details": "关键设定包括连续映射F满足局部Lipschitz条件以保证解存在唯一，预历史范数取最大范数，导数采用上右导数，函数类K为非降函数，指标满足1≤k≤m≤n。背景中的Lyapunov-Krasovsky定理使用b(||φ^(k)(0)||)≤V≤a(||φ^(m)||_C)且Vdot≤0等增长与耗散条件，而本文主结果改用Lyapunov-Razumikhin函数和Razumikhin条件；所得条件为充分而非必要，且预览未展示Theorem 3.2的完整显式条件与示例数值细节。"
+      },
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 4.935071880760505,
+      "score_text": "4.9"
+    },
+    {
+      "id": "2612.31397v1",
+      "rank": 5,
+      "section": "deep",
+      "paper_id": "2026/12/22/261231397v1-on-the-existence-of-uniformly-optimal-policies-for-mdps-under-epistemic-uncertainty",
+      "source": "arxiv",
+      "title": "On the Existence of Uniformly Optimal Policies for MDPs under Epistemic Uncertainty",
+      "authors": [
+        "Axel Benyamine",
+        "Julien Grand-Clément",
+        "Marek Petrik",
+        "Michael I. Jordan",
+        "Alain Durmus"
+      ],
+      "authors_text": "Axel Benyamine, Julien Grand-Clément, Marek Petrik, Michael I. Jordan, Alain Durmus",
+      "abstract": "We investigate the existence of uniformly optimal stationary policies in Markov Decision Processes (MDPs) under epistemic (parameter) uncertainty that are optimal for any initial distribution. Our study is conducted within two complementary frameworks. For robust MDPs, we establish that (s- and sa-) rectangular models are equivalent to the existence of uniformly optimal stationary policies and provide several interesting counterexamples, including a simple r-rectangular instance with only history-dependent optimal policies. For ambiguity-averse MDPs where the uncertain transition kernel is a random variable, and the return is evaluated via a law-invariant risk measure, we show that uniformly optimal stationary policies can exist only for the essential supremum or essential infimum (under mild monotone continuity assumptions), thus excluding other risk measures such as CVaR, VaR, and the Entropic Risk Measure. We conclude our work by relating dynamic programming and the existence of uniformly optimal policies. One of the main takeaways of our impossibility results is the need for new models to go beyond uniformly optimal stationary policies.",
+      "url": "http://arxiv.org/abs/2612.31397v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31397v1",
+      "tldr": "This paper shows that uniformly optimal stationary policies under epistemic uncertainty exist essentially only for s- and sa-rectangular robust MDPs (for randomized and deterministic policies, respectively) and for ambiguity-averse MDPs whose law-invariant risk measure is the essential supremum or essential infimum, implying that broader models must move beyond uniformly optimal stationary policies.",
+      "detailed_reading": {
+        "motivation": "在标称MDP中，对任意初始分布都存在一致最优的平稳确定性策略，这一性质支撑了策略的简洁部署、学习与可解释性；但当转移核存在认知不确定性（参数不确定性）时，该性质是否仍成立尚不清楚。已有工作分别提出稳健MDP的各类矩形不确定集与模糊厌恶MDP的风险度量框架，但缺乏对“哪些模型能保证一致最优平稳策略存在”的完整刻画。本文旨在给出这一存在性的充要条件，并揭示动态规划原理与一致最优性之间的关系。",
+        "method": "论文在两个互补框架下展开理论分析：一是稳健MDP，把不确定转移核限制在紧凸不确定集𝒫⊆Δ(S)^{S×A}中，以最坏情形期望折扣回报为目标，采用反证构造法证明若𝒫非s-矩形（或非sa-矩形），则可构造某个奖励函数与折扣因子使得不存在一致最优平稳（随机/确定性）策略，从而与Wiesemann等的充分性结果合并为等价定理，并辅以r-矩形等反例以及逐分量/逐轨迹s-矩形等新类别；二是模糊厌恶MDP，将不确定转移核视为随机变量，用满足律不变性的风险度量评价随机回报，在温和单调连续性假设下证明若风险度量允许一致最优平稳策略存在，则它只能是本质上确界或本质下确界，并通过与动态规划算子的关系说明其余风险度量为何失效。",
+        "result": "证明了对任意紧凸不确定集与|A|≥2：对所有奖励函数和折扣因子都存在一致最优平稳（随机）策略，当且仅当𝒫是s-矩形的；都存在一致最优平稳确定性策略，当且仅当𝒫是sa-矩形的。反例方面，给出了一个简单的r-矩形实例，其最优策略必须依赖历史而不能平稳；在模糊厌恶框架下，CVaR、VaR、熵风险度量等常用准则以及多模型、软稳健MDP均被排除，只有在纯悲观（本质上确界）或纯乐观（本质下确界）情形下才可能获得一致最优平稳策略。",
+        "conclusion": "论文完整刻画了保证一致最优平稳策略存在的不确定集类别与风险度量类别，即矩形不确定集配合完全悲观/乐观准则构成该性质成立的边界；超出这一边界后，必须放弃“对所有初始分布同时最优的平稳策略”这一要求。可行的替代方向包括允许最优平稳策略依赖初始分布，或采用基于充分统计量、通过状态增广实现的非平稳一致最优策略，这意味着需要新模型与新求解技术。",
+        "key_details": "关键设定包括有限状态与动作空间、折扣因子γ∈[0,1)、凸紧不确定集、|A|≥2，且等价性中的充分条件要求结论对任意奖励函数r(s,a,s′)与折扣因子同时成立以避免平凡情形；一致最优性定义为对任意初始分布μ均达到sup_π inf_P μᵀV^{π,P}，定理区分随机平稳（s-矩形）与确定性平稳（sa-矩形）。必要性方向的证明依赖对任意非矩形不确定集构造特定奖励来制造非平稳最优的实例，属存在性反例而非显式算法；若将奖励限制为仅依赖(s,a)（不依赖s′），r-矩形、sr-矩形等非s-矩形类也可充分，但此时难以得到必要条件。局限性还包括未给出近似意义下的稳定性保证、未涉及基于样本的估计误差与求解复杂度，且模糊厌恶部分依赖律不变性与温和单调连续性假设。"
+      },
+      "affiliations": [
+        "CNRS",
+        "Inria Paris",
+        "Ecole Normale Supérieure",
+        "University of New Hampshire",
+        "Ecole Polytechnique",
+        "HEC Paris",
+        "UC Berkeley"
+      ],
+      "affiliations_text": "CNRS, Inria Paris, Ecole Normale Supérieure, University of New Hampshire, Ecole Polytechnique, HEC Paris, UC Berkeley",
+      "score": 4.669055111206807,
+      "score_text": "4.7"
+    },
+    {
+      "id": "2612.31470v1",
+      "rank": 6,
+      "section": "deep",
+      "paper_id": "2026/12/22/261231470v1-do-we-need-target-networks-in-deep-q-learning-comparing-targetless-dqn-with-classical-ddqn",
+      "source": "arxiv",
+      "title": "Do We Need Target Networks in Deep Q-Learning? (Comparing targetless DQN with classical DDQN)",
+      "authors": [
+        "Arunselvan Ramaswamy",
+        "Anton Linder"
+      ],
+      "authors_text": "Arunselvan Ramaswamy, Anton Linder",
+      "abstract": "We analyze the role of a target network in finding an optimal policy in Deep Q-Learning, an important Deep Reinforcement Learning (DeepRL) algorithm. It is generally regarded as a key component of a successful implementation. We mathematically compare the performance of the DQL with and without a target network in various learning scenarios. We do this by presenting a finite-time analysis for online DQL. We calculate the rate at which the two policies, with and without a target network, diverge. We show that the rate is governed by the average Euclidean distance between the state-actions explored by the two versions. We also found that dropping the target network after some initial training does not affect the quality of the policy found. Surprisingly, we found that dropping the target network reduces training variance, boosting numerical stability in the later training stages. A target network is used by Double Deep Q-Learning (DDQL), a popular variant of DQL, to mitigate the overestimation (of the Q-function) problem. We show that this mitigation is only transient, and they both have identical asymptotic performance. To summarize, our analyses suggest that a target network only contributes to numerical stability, not towards finding an optimal policy or in mitigating the overestimation problem.",
+      "url": "http://arxiv.org/abs/2612.31470v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31470v1",
+      "tldr": "This paper’s finite-time analysis shows that target networks in deep Q-learning contribute only to numerical stability—not to finding an optimal policy or mitigating overestimation—and can be dropped after initial training, while Double DQN’s advantage is only transient and vanishes asymptotically.",
+      "detailed_reading": {
+        "motivation": "目标网络通常被视为深度Q学习成功实现的关键组件，但它需要额外存储一份DQN，并且会拖慢更新；同时Double DQN利用目标网络缓解Q函数高估问题。论文旨在从理论上厘清目标网络究竟对寻找最优策略、数值稳定性和高估缓解分别起什么作用。",
+        "method": "论文对在线深度Q学习进行有限时间/渐近理论分析，在平方Bellman损失和小批量梯度更新框架下比较带目标网络与无目标网络的DQN。二者先经过Tw步预热并共享相同初始权重，此后带目标网络版本使用每隔T步同步的θ_t^-作为自举目标，无目标网络版本直接用当前θ_t；在激活函数二阶连续可微、状态与权重有界、步长满足Σγ_t=∞且Σγ_t²<∞、奖励连续等假设下，通过引理证明Q值与梯度有界、相邻迭代Q值差趋于零以及目标网络与在线网络最大Q值差趋于零，并进一步推导两版本策略/权重差异的有限时间发散界。随后将该分析扩展到Double DQN，考察其高估缓解效应的持续性。",
+        "result": "核心结论是：带目标网络与无目标网络DQN的策略差异速率由两个版本所探索状态-动作对之间的平均欧氏距离控制，而不是由目标网络本身保证更优策略；在初始训练后丢弃目标网络不会损害最终策略质量，反而可降低训练方差并提升后期数值稳定性。对于Double DQN，目标网络对Q函数高估的缓解只是暂时的，带目标网络与无目标网络版本具有相同的渐近性能，因此不能证明DDQN能找到优于DQN的策略。论文以理论界和渐近结论为主，未报告具体数值实验指标。",
+        "conclusion": "目标网络的主要贡献是训练过程中的数值稳定性，而不是帮助收敛到更优策略或从根本上解决Q函数高估问题；因此可在预热后移除目标网络以减少额外存储和计算，而Double DQN相对DQN的优势不应被理解为渐近策略质量上的必然提升。",
+        "key_details": "关键实现细节包括：损失为小批量平方Bellman误差，目标值含折扣因子α和最大化下一状态动作Q值，目标网络权重每T>1步同步一次；理论假设要求激活函数二阶连续可微（如GELU、sigmoid）、状态与DQN权重几乎必然有界、学习率满足Robbins-Monro条件、奖励连续。分析依赖样本路径相关的紧集、Q函数及梯度有界、相邻迭代变化消失等引理，并将DDQN的高估缓解界定为瞬态效应；局限在于结论主要是数学渐近与有限时间界，未给出大规模实证超参或计算复杂度实验。"
+      },
+      "affiliations": [
+        "Indian Institute of Technology Bombay",
+        "Karlstad University"
+      ],
+      "affiliations_text": "Indian Institute of Technology Bombay, Karlstad University",
+      "score": 4.507493437684635,
+      "score_text": "4.5"
+    },
+    {
+      "id": "2612.31380v1",
+      "rank": 7,
+      "section": "deep",
+      "paper_id": "2026/12/22/261231380v1-is-human-mathematics-learnable-because-it-is-compressible",
+      "source": "arxiv",
+      "title": "Is Human Mathematics Learnable Because It Is Compressible?",
+      "authors": [
+        "Masahito Yamazaki"
+      ],
+      "authors_text": "Masahito Yamazaki",
+      "abstract": "Human mathematics uses definitions and lemmas to state long formal deductions concisely. We ask whether this compressibility helps neural networks learn mathematics, training about 12,000 networks, mostly small transformers, on synthetic tasks. (1) At fixed entropy, excess loss on flat controls is up to 34 times that on hierarchical corpora for small training sets. (2) In group word problems, growth degree and the number of possible answers predict sample complexity poorly; among nilpotent groups, higher nilpotency class generally requires more data in models with 0.8M to 85M parameters. (3) In UT_4, a model trained to predict the lower-weight coordinates learns the highest-weight coordinate more reliably, even when it predicts that coordinate first; given them as input instead, it needs eight times as many examples at L=8. (4) In a synthetic corpus calibrated on Mathlib's dependency graph, training on intermediate statements lowers the negative log-likelihood of novel compositions by up to 36%; at 25M parameters the gain is less consistent. Stating reusable intermediate results in training data may therefore help models learn mathematics.",
+      "url": "http://arxiv.org/abs/2612.31380v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31380v1",
+      "tldr": "Training about 12,000 mostly small transformers on controlled synthetic math tasks, this paper finds that the compressibility of human mathematics—especially the explicit reuse of intermediate definitions and lemmas—mainly helps when data are scarce and can improve learning of hard high-weight coordinates and novel compositions, suggesting that stating reusable intermediate results in training data may help neural networks learn mathematics.",
+      "detailed_reading": {
+        "motivation": "人类数学通过定义、引理和定理把很长的形式推导压缩成短表达。本文追问这种可压缩性以及训练语料中显式给出可复用中间结果，是否能帮助神经网络更省数据地学习数学，这对理解大语言模型如何学习形式数学也相关。",
+        "method": "作者从零训练约1.2万个网络（多数为小型Transformer，并测试0.8M至85M参数规模），在三个具有真值的受控合成测试平台上开展实验。其一，由宏库生成层级语料，并与在精确熵、码字长度和码字频率上匹配的平坦对照比较，考察不同描述长度下的超额损失。其二，构造群词问题，将生成元字符串映射为群元素，比较不同增长度、幂零类、输出坐标以及等式分类任务，并用随机游走回报概率证明记忆型学习器的下界、估计有限长度覆盖基线。其三，构建按Mathlib依赖图校准的合成链式语料，比较训练数据是否包含中间陈述、是否对部件使用随机重命名时，模型对新组合的预测表现；训练采用固定步数和早停两类协议，以样本复杂度N*、超额交叉熵、贪婪顶层坐标准确率与负对数似然评估。",
+        "result": "在固定熵下，小训练集的平坦对照超额损失最高可达层级语料的34倍，且差距随深度扩大，但随着样本量增加两者都趋近源熵，因此复用主要缓解少数据瓶颈而不改变极限。群词问题中，增长度和可能答案数不能很好预测样本复杂度；在所比较的幂零群中，幂零类越高通常需要越多数据，呈现Z^6<H_3<UT_4<UT_5的顺序。UT_4中同时监督低交换子权重的坐标会使最高权重坐标更可靠地被学到，即使模型先预测顶层坐标；把低层作为输入帮助较小，在L=8时需要约8倍样本。按Mathlib依赖图校准的合成语料中，加入中间陈述可使新组合的负对数似然最高降低36%，但在25M参数下收益不够一致。",
+        "conclusion": "结果支持修正后的假设：数学可学习既因为其具有由可复用部件构成的短描述，从而在数据稀缺时降低样本需求，也因为数学语料明确陈述了可复用的中间定义和引理，从而帮助模型学习高权重坐标及新组合。训练数据中是否显式给出可复用中间结果，可能是提升模型数学学习效率的重要设计因素。",
+        "key_details": "方法关键点包括：层级语料与平坦对照在精确熵、码字长度和频率上严格匹配，以隔离复用结构本身；对仅记忆答案的学习器证明了随群增长度d和词长L变化的L^{d/2}量级下界，但Transformer并未遵循该界，且有限长度覆盖基线也不能解释样本复杂度。局限在于沿UT_n比较时幂零类与生成元数、输出坐标数共同变化，因此结果只是所比较群之间的排序而非幂零类的一般因果依赖；UT_4中线性探针虽能部分恢复权重2层，但其因果作用未检验，顶层单目标训练的成功率随随机种子变化。Mathlib校准语料仍远浅于真实Mathlib，且25M参数下大样本量时增益不一致；多数模型不超过5M参数，词长L≤32，结果依赖容量、拟合长度范围与训练协议，早停协议下某些大N配置的N*可比固定步数协议高2至2.5倍。"
+      },
+      "affiliations": [
+        "University of Tokyo",
+        "RIKEN"
+      ],
+      "affiliations_text": "University of Tokyo, RIKEN",
+      "score": 4.331429962938342,
+      "score_text": "4.3"
+    },
+    {
+      "id": "2612.31402v1",
+      "rank": 8,
+      "section": "deep",
+      "paper_id": "2026/12/22/261231402v1-acrosswam20-a-compact-adapter-based-predictive-interface-for-robot-policies",
+      "source": "arxiv",
+      "title": "AcrossWAM2.0: A Compact Adapter-Based Predictive Interface for Robot Policies",
+      "authors": [
+        "Yafei Zhang",
+        "Nan Wu"
+      ],
+      "authors_text": "Yafei Zhang, Nan Wu",
+      "abstract": "Lower future-feature prediction error does not by itself establish better closed-loop robot decisions. We study this distinction with WAM, which maps VLM-native representations to a fixed $64\\times512$ policy context and optionally predicts frozen spatial features at 0.2 and 0.4 seconds. On LIBERO-10, three training seeds and 100 paired episodes per method and seed compare no-world, direct prediction, residual prediction, and a parameter-matched action-head control. Their mean success rates are 83.7%, 87.7%, 85.7%, and 83.7%, respectively. A retained seed-0 validation summary reports lower feature error than persistence for both predictors; the direct arm's descriptive lead over no-world has a paired hierarchical-bootstrap interval of $[-7.0, +16.7]$ percentage points. Residual prediction is not consistently better than direct prediction or the capacity control. Thus, in this backbone and benchmark, better feature prediction does not establish better closed-loop decisions. The 0.88--0.90B-parameter implementation provides a compact adapter contract. Cross-family policy benefit and a matched runtime advantage over the local WAM1 slim reference remain unverified.",
+      "url": "http://arxiv.org/abs/2612.31402v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31402v1",
+      "tldr": "AcrossWAM2.0 introduces a compact (0.88–0.90B-parameter) adapter-based predictive interface that maps VLM-native representations into a fixed 64×512 policy context and optionally predicts frozen spatial features at 0.2s and 0.4s, but its LIBERO-10 evaluation shows that lower future-feature prediction error does not translate into reliably better closed-loop robot decisions (mean success rates of 83.7% no-world, 87.7% direct, 85.7% residual, and 83.7% capacity-matched control, with a paired hierarchical-bootstrap interval of [−7.0, +16.7] percentage points for the direct arm's lead).",
+      "detailed_reading": {
+        "motivation": "机器人策略中常假设降低未来特征预测误差即可带来更好的决策，但这一假设缺乏闭环验证；本文以WAM为案例，系统检验未来特征预测质量与闭环机器人决策表现之间的关系，并给出一个紧凑的适配器式预测接口设计。",
+        "method": "AcrossWAM2在冻结的VLM原生表征之上接入紧凑适配器，将表征映射为固定的64×512策略上下文，并可选地在0.2秒与0.4秒两个未来时刻预测冻结的空间特征；训练/推理采用直接预测或残差预测两种预测头形式，并在LIBERO-10上设置四个对照实验组：无世界模型、直接预测、残差预测以及与预测头参数量匹配的动作头对照；每组使用3个训练种子，每个种子每种方法评测100个配对episode，指标为闭环任务成功率，同时记录验证集上的特征预测误差作为离线代理指标。",
+        "result": "四个实验组的平均闭环成功率分别为83.7%（no-world）、87.7%（direct prediction）、85.7%（residual prediction）和83.7%（参数匹配动作头控制）；直接预测组相对no-world的描述性领先在配对分层Bootstrap下区间为[-7.0, +16.7]个百分点，且残差预测并未稳定优于直接预测或容量对照。保留的seed-0验证摘要显示，两种预测器的特征误差都低于persistence，但这一离线优势并未转化为确定的闭环收益。",
+        "conclusion": "在本文的骨干网络与基准设置下，更好的未来特征预测并不足以建立更好的闭环决策，四组成功率差异在统计上无法支撑预测接口的明确优势；该实现以0.88–0.90B参数量给出了紧凑的适配器接口约定，但跨家族策略的收益以及对本地WAM1 slim参考实现的匹配运行时优势尚未得到验证。",
+        "key_details": "关键实现细节包括：策略上下文固定为64×512，预测目标为冻结空间特征而非学习得到的特征，预测时域为0.2秒和0.4秒两个延迟点；评估采用3个训练种子、每方法每种子100个配对episode，并用配对分层Bootstrap给出成功率差区间以控制种子与小样本方差；离线验证以persistence作为特征误差的低基准；局限性在于实验仅覆盖单一骨干和单一LIBERO-10基准，未测量运行时间成本，也未验证跨策略家族泛化，且直接预测相对no-world的置信区间跨过零，说明现有证据不足以支撑预测模块的必然有效性。"
+      },
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 4.291529953432246,
+      "score_text": "4.3"
+    },
+    {
+      "id": "2612.31563v1",
+      "rank": 9,
+      "section": "deep",
+      "paper_id": "2026/12/22/261231563v1-a-frequentist-analysis-of-convergence-and-regret-in-local-bayesian-optimization",
+      "source": "arxiv",
+      "title": "A Frequentist Analysis of Convergence and Regret in Local Bayesian Optimization",
+      "authors": [
+        "Alexander von Rohr",
+        "Claire Vernade",
+        "Christian Fiedler"
+      ],
+      "authors_text": "Alexander von Rohr, Claire Vernade, Christian Fiedler",
+      "abstract": "Local Bayesian optimization aims to improve an existing design with few noisy function evaluations. Gradient-information Bayesian optimization (GIBO) uses Bayesian experimental design to estimate the gradient at each of its iterates. Larger batches can improve gradient accuracy but leave fewer descent steps within a fixed budget. We develop a frequentist analysis of this tradeoff for a fixed objective in a reproducing kernel Hilbert space under conditionally sub-Gaussian observation noise. We establish time-uniform confidence bounds for Gaussian process gradient estimates and derive sharper kernel-specific bounds on posterior gradient uncertainty. These yield high-probability guarantees for convergence to stationarity. Under local gradient dominance, we derive bounds on last-iterate local simple regret and introduce cumulative recommendation regret. After $T$ function evaluations, both last-iterate and average recommendation regret are $\\widetilde{\\mathcal O}(T^{-1/2})$ for sufficiently smooth Matérn kernels. For the squared-exponential kernel in fixed dimension, both are $\\widetilde{\\mathcal O}(T^{-1})$.",
+      "url": "http://arxiv.org/abs/2612.31563v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31563v1",
+      "tldr": "This paper provides a frequentist analysis of gradient-information Bayesian optimization that quantifies the batch-size tradeoff between gradient accuracy and descent steps and derives high-probability convergence and local regret guarantees of \\(\\widetilde{\\mathcal O}(T^{-1/2})\\) for sufficiently smooth Matérn kernels and \\(\\widetilde{\\mathcal O}(T^{-1})\\) for squared-exponential kernels after \\(T\\) evaluations.",
+      "detailed_reading": {
+        "motivation": "局部贝叶斯优化旨在用少量带噪函数评估改进已有设计，而梯度信息贝叶斯优化（GIBO）通过贝叶斯实验设计在每个迭代点估计梯度。较大的批处理可提升梯度估计精度，但在固定评估预算下会减少下降步数；现有研究缺乏在频率学框架下对该权衡及评估预算依赖的收敛与遗憾保证。",
+        "method": "论文针对紧致域上属于再生核希尔伯特空间（RKHS）的固定目标函数，在条件次高斯观测噪声下分析 GIBO。算法用高斯过程代理计算核岭后验均值与梯度后验协方差，以最小化后验梯度宽度（梯度协方差迹的平方根）的 GI 采集函数选择每个批次的查询点，再用后验梯度均值沿负梯度方向更新迭代点。分析上建立对自适应采样轨迹一致有效的时间一致 GP 梯度置信界，并导出 Matérn 与平方指数核的核特定后验梯度不确定性界，进而给出收敛到平稳点的高概率保证；在局部梯度支配假设下推导末次迭代局部简单遗憾和累计推荐遗憾，并设计批次大小调度。",
+        "result": "在 T 次函数评估后，对足够光滑的 Matérn 核，末次迭代局部简单遗憾与平均推荐遗憾均达到 O(T^{-1/2}) 的忽略对数因子量级；对固定维数下的平方指数核，两者均达到 O(T^{-1}) 的忽略对数因子量级。平方指数核下存在批次调度使末次迭代遗憾为 O(T^{-1})、累计推荐遗憾为多对数级。所推导的梯度误差界还揭示了批次大小对收敛率的影响，并在足够光滑核上改进了标准两点构造的批次大小指数。",
+        "conclusion": "该工作为 GIBO 提供了频率学收敛与遗憾分析，明确量化了梯度估计精度与下降步数之间的批处理权衡，并表明保证率由核光滑性和维数决定。结果说明在合理批次调度与光滑性、局部梯度支配等假设下，GIBO 能高概率收敛到平稳点并持续给出有质量的局部推荐。",
+        "key_details": "关键假设包括目标函数在可分离 RKHS 中且范数有界、核平稳正定且混合导数连续、目标梯度 L-平滑、噪声条件零均值且 R-次高斯；GP 的名义噪声方差 λ 仅作正则化，不必等于 R^2。后验梯度宽度定义为梯度后验协方差迹的平方根，其平方与 GI-trace 采集函数同极小值；梯度置信界需在自适应查询点与迭代点上时间一致。遗憾分析需局部梯度支配，平方指数核的 O(T^{-1}) 率要求固定维数，且所有率均含对数因子和常数并依赖核光滑性；结论是局部优化而非全局最优保证，并受迭代点留在域内的步长条件等约束。"
+      },
+      "affiliations": [
+        "Munich Center for Machine Learning",
+        "Technical University of Munich",
+        "University of Technology Nuremberg"
+      ],
+      "affiliations_text": "Munich Center for Machine Learning, Technical University of Munich, University of Technology Nuremberg",
+      "score": 4.28525515215999,
+      "score_text": "4.3"
+    },
+    {
+      "id": "2612.31430v1",
+      "rank": 10,
+      "section": "deep",
+      "paper_id": "2026/12/22/261231430v1-unitra-learning-unified-transition-representations-for-latent-world-models",
+      "source": "arxiv",
+      "title": "UniTra: Learning Unified Transition Representations for Latent World Models",
+      "authors": [
+        "Chensheng Wang",
+        "Yunfan Li",
+        "Boyun Li",
+        "Peng Hu",
+        "Yuanbiao Gou",
+        "Xi Peng"
+      ],
+      "authors_text": "Chensheng Wang, Yunfan Li, Boyun Li, Peng Hu, Yuanbiao Gou, Xi Peng",
+      "abstract": "World models commonly learn forward dynamics by predicting future states from current states and actions. Yet the same interaction can also be formulated through inverse dynamics, which infers the action from the initial and resulting states, and backward dynamics, which infers the initial state from the action and resulting state. These formulations capture different environment dynamics underlying the same interaction, raising the question of whether they reveal a shared underlying dynamical structure. To answer this question, we propose UniTra, a transition-centric representation learning framework for latent world models. UniTra represents an interaction as a state transition and learns a unified representation across different dynamical formulations. By combining masked-transition prediction with cross-formulation consistency, UniTra encourages the learned representations to capture the underlying dynamical structure shared across different formulations. The resulting representation supports multiple dynamics readouts, including forward prediction, inverse action inference, and backward state inference. Extensive experiments provide empirical evidence for a shared, learnable dynamical structure across these formulations and demonstrate the effectiveness of UniTra in latent world modeling and goal-conditioned planning. Code will be available on GitHub.",
+      "url": "http://arxiv.org/abs/2612.31430v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31430v1",
+      "tldr": "UniTra learns a unified, transition-centric latent representation shared across forward, inverse, and backward dynamics by combining masked-transition prediction with cross-formulation consistency, improving latent world modeling and goal-conditioned planning.",
+      "detailed_reading": {
+        "motivation": "世界模型通常只把动力学学习表述为由当前状态和动作预测下一状态的前向预测，但同一交互还可表述为逆动力学和反向动力学。现有工作多将逆/反向动力学作为辅助目标，未显式检验不同动力学表述是否揭示共享的底层动力学结构，也未学习可跨表述复用的统一转移表示。",
+        "method": "UniTra将一次观测-动作转移(o_t,a_t,o_{t+1})经共享观测编码器E映射为潜在状态z_t,z_{t+1}，形成T=(z_t,a_t,z_{t+1})；随后每次遮蔽一个分量构造前向、逆、反向三个视图，用共享线性投影G_z和动作MLP G_a投影并拼接为转移token序列，再由共享Transformer编码为统一表示h_t^(r)。训练目标包括：对每个视图用对应读出π_r预测被遮蔽分量的掩码转移预测MSE损失，以及对三个视图的L2归一化表示两两计算平方欧氏距离的跨表述一致性损失，并加入LeWM中的SIGReg潜在状态正则，总损失为L_pred+λ_con L_con+λ_reg SIGReg。",
+        "result": "论文在TwoRoom、Reacher、PushT、Cube四个连续控制任务上评估目标条件规划，并与LeWM、DINO-WM、PLDM、SMWM在同一数据和相同测试/规划设置下重训练比较；实验提供不同动力学表述存在共享可学习动力学结构的经验证据，并表明UniTra能支持前向预测、逆动作推断和反向状态推断等多种读出，在潜在世界建模和目标条件规划中有效。消融实验显示掩码转移预测和跨表述一致性等目标对规划性能有贡献，表示匹配与潜在距离引导动作选择的分析支持所学结构；但所给预览未包含完整表格，无法提取具体成功率数值。",
+        "conclusion": "不同动力学表述可以被统一到以状态转移为中心的共享表示中，且该表示能够同时服务多种动力学读出与规划。UniTra将世界模型学习从单一前向预测推进到对交互底层动力学结构的统一刻画，并验证了该结构在这些连续控制任务中的可学习性与实用性。",
+        "key_details": "关键实现包括：三个视图分别遮蔽z_{t+1}、a_t、z_t；潜状态投影共享而动作使用MLP；一致性只在归一化表示上约束方向，未归一化表示仍供读出使用，δ用于数值稳定；预测损失为逐视图MSE，总目标含λ_con与λ_reg权重，正则采用SIGReg。实验为像素输入设置并对DINO-WM省略本体感知输入，基线均在相同数据重训练、相同测试与规划设置下比较；超参和实现细节在补充材料中。局限性是当前证据限于四类任务且预览缺少完整数值结果，共享结构假设依赖同一转移的三种重构视图可用，归一化一致性主要约束方向而非幅度。"
+      },
+      "affiliations": [
+        "University of Macau",
+        "Sichuan University",
+        "Tianfu Jincheng Laboratory"
+      ],
+      "affiliations_text": "University of Macau, Sichuan University, Tianfu Jincheng Laboratory",
+      "score": 4.247998258131636,
+      "score_text": "4.2"
+    }
+  ],
+  "quick_skim": [
+    {
+      "id": "2612.31559v1",
+      "rank": 1,
+      "section": "quick",
+      "paper_id": "2026/12/22/261231559v1-ng-lora-closed-form-natural-gradient-low-rank-adaptation-for-large-language-models",
+      "source": "arxiv",
+      "title": "NG-LoRA: Closed-Form Natural-Gradient Low-Rank Adaptation for Large Language Models",
+      "authors": [
+        "Yan Wen",
+        "Zhaolu Kang",
+        "Siheng Wang",
+        "Shenghao Fu",
+        "Guang Yang",
+        "Chenhao Wei",
+        "Lingyu Jiang",
+        "Zhengtao Yao"
+      ],
+      "authors_text": "Yan Wen, Zhaolu Kang, Siheng Wang, Shenghao Fu, Guang Yang, Chenhao Wei, Lingyu Jiang, Zhengtao Yao",
+      "abstract": "Low-rank adaptation (LoRA) and its variants have become the dominant paradigm for parameter-efficient fine-tuning (PEFT) of large language models. Existing data-aware initialization methods typically rely on a single signal--the pretrained weights, activation covariance, or gradient--when choosing the starting point for adapter optimization. We introduce NG-LoRA, which obtains the adapter factors by solving a rank-constrained natural-gradient objective in closed form and then trains them under the same budget as conventional adapters. Our method estimates Kronecker-factored curvature (K-FAC) from a single forward-backward pass over a small calibration set, computes the unconstrained natural-gradient step, and projects it onto the best rank-r approximation in the curvature-weighted norm using the Eckart-Young-Mirsky theorem. For fixed, damped layer-wise K-FAC factors, the resulting update is the exact rank-r minimizer of this quadratic surrogate; a per-layer trust-region rescaling is then applied as a stability safeguard, and the factors are injected into an unmodified LoRA module. Across 7 benchmarks and 3 model backbones, with six baselines on every backbone (eleven on Qwen2.5-7B), NG-LoRA and its DoRA variant rank first and second in average accuracy under a matched 1000-step budget, and NG-LoRA stays ahead when baselines are independently tuned or given an equal wall-clock budget that includes its one-time construction cost. After construction, it retains LoRA's training throughput and memory footprint. The gains emerge early: with 100 polish steps, NG-LoRA is within 1.1 points of its best GSM8K result across all evaluated budgets. With zero post-construction optimizer steps, the closed-form adapter is the strongest constructed initialization on Qwen2.5-7B and Llama-3.1-8B, and on Qwen2.5-7B it matches the average accuracy of a fully trained LoRA.",
+      "url": "http://arxiv.org/abs/2612.31559v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31559v1",
+      "tldr": "NG-LoRA constructs LoRA adapters in closed form by solving a rank-constrained K-FAC natural-gradient objective via curvature-weighted rank-\\(r\\) projection, achieving the best average accuracy across 7 benchmarks and 3 model backbones under matched training budgets while preserving LoRA’s throughput and memory footprint.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Peking University",
+        "Stevens Institute of Technology",
+        "Westlake University",
+        "University of Pennsylvania",
+        "University of Southern California"
+      ],
+      "affiliations_text": "Peking University, Stevens Institute of Technology, Westlake University, University of Pennsylvania, University of Southern California",
+      "score": 4.178679285762336,
+      "score_text": "4.2"
+    },
+    {
+      "id": "2612.31407v1",
+      "rank": 2,
+      "section": "quick",
+      "paper_id": "2026/12/22/261231407v1-simultaneous-norm-optimality-for-quadratic-regularization-under-gain-and-conditioning-constraints",
+      "source": "arxiv",
+      "title": "Simultaneous Norm Optimality for Quadratic Regularization under Gain and Conditioning Constraints",
+      "authors": [
+        "Nguyen Bich Van",
+        "Khong Ngoc Anh"
+      ],
+      "authors_text": "Nguyen Bich Van, Khong Ngoc Anh",
+      "abstract": "Quadratic regularization stabilizes least-squares problems, but bounds on conditioning and coefficient amplification also constrain the attainable fit. For a fixed nonzero real design matrix, we construct an explicit penalty that minimizes every unitarily invariant norm of the fitted-target distortion under a positive penalty floor, a Hessian condition-number ceiling, and a target-to-coefficient amplification ceiling. The optimization is over all admissible symmetric penalties, including noncommuting ones. A sharp inverse-Hessian diagonal bound, attained simultaneously in all singular directions, and weak majorization establish the common optimum. We characterize the fitted-target and coefficient maps of all Frobenius minimizers and obtain uniqueness of the penalty at full column rank. For an individual target, a noncommuting penalty can improve upon this norm-optimal rule. We prove an exact convex reduction of that problem to the positive singular subspace, with a lift preserving the objective and all constraints. The explicit solution is evaluated by a singular value decomposition and scalar maxima; its relation to modified Tikhonov flooring is made precise. Independent conic computations, prescribed-spectrum checks, and comparisons with ridge and modified Tikhonov regularization examine the formulas and their numerical implications. Six fixed-feature learning benchmarks illustrate reduced training-fit distortion, while validation-selected predictive outcomes remain mixed.",
+      "url": "http://arxiv.org/abs/2612.31407v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31407v1",
+      "tldr": "This paper derives an explicit quadratic penalty that simultaneously minimizes every unitarily invariant norm of fitted-target distortion under penalty-floor, Hessian-conditioning, and target-to-coefficient gain constraints, characterizes the optimal estimators, and gives an exact convex reduction for target-specific optimization.",
+      "detailed_reading": null,
+      "affiliations": [
+        "VNU University of Engineering and Technology"
+      ],
+      "affiliations_text": "VNU University of Engineering and Technology",
+      "score": 4.177459828463567,
+      "score_text": "4.2"
+    },
+    {
+      "id": "2612.31557v1",
+      "rank": 3,
+      "section": "quick",
+      "paper_id": "2026/12/22/261231557v1-what-to-protect-and-how-a-unified-view-of-subspace-protection-in-parameter-efficient-adaptation-of-language-models",
+      "source": "arxiv",
+      "title": "What to Protect, and How: A Unified View of Subspace Protection in Parameter-Efficient Adaptation of Language Models",
+      "authors": [
+        "Zhiyong Jin"
+      ],
+      "authors_text": "Zhiyong Jin",
+      "abstract": "Three research communities fight the same problem with the same tool. Continual-learning methods keep a language model from forgetting earlier tasks by constraining its updates to directions that earlier tasks do not use. Knowledge-preserving fine-tuning methods keep a single fine-tuning run from erasing pretrained knowledge by placing low-rank adapters in directions that pretraining-like data does not use. Safety-preserving methods keep fine-tuning from undoing alignment by steering updates away from directions that refusal behavior depends on. All three estimate a protected subspace from some reference data and then keep parameter-efficient updates out of it. This survey organizes these methods along five design axes: the data that defines what is protected, the space in which protection is expressed (activations, gradients, weights, or adapter parameters), how it is enforced (initialization, architecture, hard or soft projection, post-hoc correction), how the protected subspace evolves over time, and which parameters it covers. The unified view exposes a shared and under-reported cost. Every protected direction reduces plasticity, and because most methods only add directions, the cost grows with the length of the task sequence. We argue that evaluations should report the accuracy at which each task was learned alongside final accuracy and forgetting, separate data-free from data-storing methods, and include long task sequences. A case study with standard baselines on RoBERTa-base and 3, 4 and 15 tasks illustrates each point. We close with open problems: budgets for the protected subspace, the choice of reference data, task-agnostic inference, and guarantees beyond first order.",
+      "url": "http://arxiv.org/abs/2612.31557v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31557v1",
+      "tldr": "This survey unifies subspace-protection methods across continual learning, knowledge preservation, and safety-preserving fine-tuning along five design axes, revealing that protected directions reduce plasticity as task sequences grow and arguing for evaluations that report learning accuracy, separate data-free from data-storing methods, and include long task sequences.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Meta"
+      ],
+      "affiliations_text": "Meta",
+      "score": 4.175504890414359,
+      "score_text": "4.2"
+    },
+    {
+      "id": "2612.31403v1",
+      "rank": 4,
+      "section": "quick",
+      "paper_id": "2026/12/22/261231403v1-nonlinear-model-predictive-control-of-wave-energy-converters-based-on-a-novel-inverted-stableformer-network",
+      "source": "arxiv",
+      "title": "Nonlinear model predictive control of wave energy converters based on a novel inverted StableFormer network",
+      "authors": [
+        "Yongxiang Lei",
+        "Hongyang Dong",
+        "Xiaowei Zhao"
+      ],
+      "authors_text": "Yongxiang Lei, Hongyang Dong, Xiaowei Zhao",
+      "abstract": "Accurate and reliable wave excitation moment predictions provide critical information essential for improving energy harvesting and efficiency in wave energy converters (WECs). This study presents a novel transformer-based architecture, StableFormer, designed to generate stable and accurate wave excitation moment predictions that provide reliable insights for nonlinear control operations of floating WECs. First, a novel ensemble transformer network approach is proposed to implement accurate and stable wave excitation moment prediction. Second, to serve for the nonlinear control in the base forecasts, a full-scale comprehensive framework is presented. Third, a practical short-term forecasting performance is thoroughly evaluated, along with its impact on the control system. In addition, the long-term forecasting performance, which explores the upper performance limits of nonlinear wave energy converters, is employed to highlight the advantages of the StableFormer. Sensitivity analyses on various prediction hyperparameters are performed on competitive prediction models. Extensive experiments using WEC-Sim simulations and six WaveStar datasets demonstrate that the proposed ensemble model provides outstanding accuracy and stability in wave excitation forecasting. Furthermore, StableFormer's stable and accurate wave forecasting significantly ensures the performance of inherited nonlinear control models and maximizes energy absorption objectives. The forecasting effectiveness is validated through comparisons with several competitive machine learning models, establishing StableFormer as a robust solution for maximizing energy efficiency in wave systems.",
+      "url": "http://arxiv.org/abs/2612.31403v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31403v1",
+      "tldr": "This paper proposes an inverted StableFormer ensemble transformer that accurately and stably predicts wave excitation moments to support nonlinear model predictive control of wave energy converters, thereby improving control performance and maximizing energy absorption.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of Warwick"
+      ],
+      "affiliations_text": "University of Warwick",
+      "score": 4.055719275673171,
+      "score_text": "4.1"
+    },
+    {
+      "id": "2612.31401v1",
+      "rank": 5,
+      "section": "quick",
+      "paper_id": "2026/12/22/261231401v1-computing-approximate-solutions-of-inconsistent-max-min-fuzzy-relational-equations-by-mixed-integer-programming",
+      "source": "arxiv",
+      "title": "Computing Approximate Solutions of Inconsistent Max-Min Fuzzy Relational Equations by Mixed-Integer Programming",
+      "authors": [
+        "Ismaïl Baaj"
+      ],
+      "authors_text": "Ismaïl Baaj",
+      "abstract": "We study how to compute approximate solutions of inconsistent systems of max--min fuzzy relational equations with respect to the $L_1$ and $L_2$ norms using mixed-integer programming. We assign one error bound to each equation and collect these bounds into a vector. We call this error-bound vector admissible if there exists a right-hand side vector that defines a consistent max--min system with the original matrix and satisfies the prescribed componentwise error bounds relative to the original right-hand side vector. We characterize admissibility and, for every admissible error-bound vector, we explicitly construct such a right-hand side vector and a solution of the resulting consistent system. We also identify, for each equation, column indices that can be discarded from the admissibility criterion. This allows us to reformulate the $L_1$ and $L_2$ approximation problems as equivalent optimization problems over the set of admissible error-bound vectors. We show that the set of admissible error-bound vectors is a finite union of non-empty compact polytopes, and we describe their structure. We then derive an exact mixed-integer linear representation of this set, yielding an exact mixed-integer linear program (MILP) for the $L_1$ problem and an exact mixed-integer quadratic program (MIQP) with a convex quadratic objective for the $L_2$ problem. The results extend to min--max systems, and computational experiments on synthetic data show improved performance of the proposed MIQP formulation compared with two existing formulations on the tested instances.",
+      "url": "http://arxiv.org/abs/2612.31401v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31401v1",
+      "tldr": "The paper characterizes admissible error-bound vectors to derive exact MILP and convex MIQP formulations for \\(L_1\\) and \\(L_2\\) approximate solutions of inconsistent max–min fuzzy relational equations, extends the results to min–max systems, and demonstrates improved MIQP performance on synthetic data.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Université Paris--Panthéon--Assas"
+      ],
+      "affiliations_text": "Université Paris--Panthéon--Assas",
+      "score": 4.046822904835109,
+      "score_text": "4.0"
+    },
+    {
+      "id": "2612.31542v1",
+      "rank": 6,
+      "section": "quick",
+      "paper_id": "2026/12/22/261231542v1-mesco-learning-to-solve-large-scale-tsp-with-self-supervision-via-mcts-ensembles",
+      "source": "arxiv",
+      "title": "MESCO: Learning to Solve Large-Scale TSP with Self-Supervision via MCTS Ensembles",
+      "authors": [
+        "Jacob Buckelew",
+        "Jose Paolo Talusan",
+        "Abhishek Dubey",
+        "Aron Laszka"
+      ],
+      "authors_text": "Jacob Buckelew, Jose Paolo Talusan, Abhishek Dubey, Aron Laszka",
+      "abstract": "Many neural methods for solving the Traveling Salesman Problem (TSP) follow the heatmap-guided Monte Carlo Tree Search (MCTS) paradigm, in which a neural network assigns a probability to each edge and MCTS uses those probabilities to guide an improvement search. The strongest of such methods train on solved TSP instances, but at scale, this supervision becomes a bottleneck: exact solvers are intractable beyond a few thousand nodes, and even heuristic solutions cost nearly an hour of CPU time per instance at 10,000 nodes. This cost of supervision, rather than model capacity, appears to be the limit, as a recent study found that at 10,000 nodes, a simple heuristic heatmap beats every neural method, including supervised methods. To address the challenge of scale, we introduce MESCO, which derives supervision from an ensemble of short MCTS rollouts run during training. Each rollout follows the model's current heatmap, samples its own search configuration, and runs for a fixed budget instead of a solve time dictated by the instance. Aggregating the edges selected by the rollouts, weighted by the quality of the solutions they produce, yields a heatmap target that is more informative than any individual rollout's tour, and improves as the model does. To our knowledge, MESCO is the first neural heatmap method whose training targets come from MCTS, the search used at test time, run inside the training loop. MESCO attains the best reported optimality gaps on TSP problems with 1,000 and 10,000 nodes, 0.51% and 1.10%, and is competitive with supervised methods at 500 nodes with a gap of 0.22%. It transfers zero-shot to non-uniform instances, and at 10,000 nodes its supervision costs 3.4x less per training instance than solver labels.",
+      "url": "http://arxiv.org/abs/2612.31542v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31542v1",
+      "tldr": "MESCO trains neural heatmap-guided TSP solvers via self-supervision from ensembles of short MCTS rollouts, aggregating their selected edges weighted by solution quality to create scalable training targets, achieving state-of-the-art optimality gaps on large TSP instances while cutting supervision cost.",
+      "detailed_reading": null,
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 3.9682706064953455,
+      "score_text": "4.0"
+    },
+    {
+      "id": "2612.31494v1",
+      "rank": 7,
+      "section": "quick",
+      "paper_id": "2026/12/22/261231494v1-settling-the-query-complexity-of-diffusion-model-sampling",
+      "source": "arxiv",
+      "title": "Settling the query complexity of diffusion model sampling",
+      "authors": [
+        "Fan Chen",
+        "Sitan Chen",
+        "Sinho Chewi",
+        "Jianfeng Lu",
+        "Liye Wang",
+        "Matthew S. Zhang"
+      ],
+      "authors_text": "Fan Chen, Sitan Chen, Sinho Chewi, Jianfeng Lu, Liye Wang, Matthew S. Zhang",
+      "abstract": "A long line of work has established that diffusion models can efficiently sample from arbitrary distributions $π$ with bounded second moment, given approximate access to the scores $\\nabla \\ln π_t$ along a diffusion. Prior works showed that it suffices for the number of score queries to scale linearly in the dimension $d$ of the distribution. A recent lower bound showed there exist distributions for which at least $\\widetilde Ω(\\sqrt{d})$ queries are necessary, leaving a quadratic gap.\n  In this work, we present a diffusion sampler that uses $\\widetilde{O}(\\sqrt{d})$ queries, closing this gap. This is the first result to achieve provable acceleration over the linear rate for arbitrary distributions.\n  More generally, our algorithm achieves an optimal trade-off between query complexity and robustness to score error. Specifically, given $ε_{\\rm sc}$-accurate scores and a trade-off parameter $η\\in[1/\\sqrt{d},1]$, our algorithm uses $\\widetilde{O}(ηd)$ queries to produce a sample with statistical error $\\widetilde{O}(ε_{\\rm sc}/\\sqrtη)$, and we also prove that this trade-off is tight.",
+      "url": "http://arxiv.org/abs/2612.31494v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31494v1",
+      "tldr": "This paper settles the query complexity of diffusion model sampling for arbitrary distributions by giving a sampler that uses only \\(\\widetilde{O}(\\sqrt{d})\\) score queries—matching the known \\(\\widetilde{\\Omega}(\\sqrt{d})\\) lower bound and achieving an optimal, provably tight trade-off between query complexity and robustness to score error.",
+      "detailed_reading": null,
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 3.8174043791284173,
+      "score_text": "3.8"
+    },
+    {
+      "id": "2612.31427v1",
+      "rank": 8,
+      "section": "quick",
+      "paper_id": "2026/12/22/261231427v1-a-low-dimensional-interface-for-predictive-pitch-control-of-vertical-axis-wind-turbines",
+      "source": "arxiv",
+      "title": "A Low-Dimensional Interface for Predictive Pitch Control of Vertical-Axis Wind Turbines",
+      "authors": [
+        "Fawei He",
+        "William Melek",
+        "Fue-Sang Lien"
+      ],
+      "authors_text": "Fawei He, William Melek, Fue-Sang Lien",
+      "abstract": "Above-rated power regulation of vertical-axis wind turbines (VAWTs) requires complete azimuth-dependent pitch trajectories, making direct predictive control of the trajectory high dimensional. This study develops a low-dimensional trajectory library interface in which a scalar wind speed input continuously adjusts the azimuth-dependent pitch command through a preoptimized trajectory library. Predicted future normalized power deviation is converted into a scalar adjustment to this input, allowing future information to modify pitch action while the complete azimuth-dependent structure remains encoded offline. A recurrent sequence model is developed using one rotor period of history and control-relevant inflow, power, and compensation states. For the three-bladed rotor, the recurrence of equivalent aerodynamic configurations at 120deg defines a limiting prediction horizon, while the 60deg midpoint defines the upper boundary of the effective prediction window. Within this window, prediction horizon and predictive compensation strength exhibit a complementary relationship, with longer prediction horizons requiring weaker predictive compensation. Properly matched predictive compensation advances trajectory adjustment and reduces delayed, concentrated feedback corrections. Across 50 independent 600 s turbulent wind realizations spanning instantaneous inflow velocities of approximately 13-29 m/s, power standard deviation decreases by 20.5%, while the fractions of time above 1.05 and 1.10 rated power decrease by 45% and 72%, respectively. Mean power remains near rated and pitch actuator activity also decreases. The proposed interface provides an implementable low-dimensional architecture for introducing predictive information into complete azimuth-dependent pitch control while retaining periodicity and actuator feasibility.",
+      "url": "http://arxiv.org/abs/2612.31427v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31427v1",
+      "tldr": "The paper proposes a low-dimensional trajectory-library interface that converts predicted future normalized power deviation into a scalar adjustment of an azimuth-dependent pitch command for vertical-axis wind turbines, enabling predictive pitch control without high-dimensional trajectory optimization and reducing power standard deviation by 20.5% while maintaining rated power and lowering pitch actuator activity under turbulent inflow.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of Waterloo"
+      ],
+      "affiliations_text": "University of Waterloo",
+      "score": 3.7441519551030833,
+      "score_text": "3.7"
+    },
+    {
+      "id": "2612.31566v1",
+      "rank": 9,
+      "section": "quick",
+      "paper_id": "2026/12/22/261231566v1-the-causal-geometry-of-intelligence",
+      "source": "arxiv",
+      "title": "The Causal Geometry of Intelligence",
+      "authors": [
+        "Mojtaba Soltanalian"
+      ],
+      "authors_text": "Mojtaba Soltanalian",
+      "abstract": "Intelligence is a remarkable physical phenomenon: one part of the universe can acquire a representation of another and use it to anticipate and influence events beyond its immediate experience. We derive fundamental laws governing the nature, capabilities and evolution of intelligence from the causal structure of reality and the physical means available to it. Classical information-theoretic quantities alone are insufficient to characterize intelligence and its fundamental requirements, which depend on the geometry of causal relationships and the consequences they jointly make possible. We determine fundamental limits on the capabilities attainable with given resources and, conversely, on the evidence, memory, computation, time and physical work required to achieve prescribed capabilities. We establish when a single learner can approach the minimum memory and work requirements while attaining the optimal exponent of computational growth. We develop a constructive mechanism for this purpose based on the successive formation of intelligence, each discovery guiding the next. Acquired knowledge can make previously uninformative observations informative, replace repeated discovery by execution and, in certain systems, transform exponential learning requirements into linear ones. These results reveal how intelligence can change the laws governing its own development. In turn, the knowledge that intelligence will need tomorrow can determine how it must learn today. The classical limits of communication and scaling laws of learning, including the conditions under which intelligence can change these laws, emerge as particular consequences of the theory.",
+      "url": "http://arxiv.org/abs/2612.31566v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31566v1",
+      "tldr": "This paper develops a causal-geometric theory of intelligence that derives fundamental limits on what an intelligent system can achieve from given resources—and the memory, computation, time, and work required—while showing how acquired knowledge can reshape learning itself and turn some exponential requirements into linear ones.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of Illinois Chicago"
+      ],
+      "affiliations_text": "University of Illinois Chicago",
+      "score": 3.7207988301951116,
+      "score_text": "3.7"
+    },
+    {
+      "id": "2612.31560v1",
+      "rank": 10,
+      "section": "quick",
+      "paper_id": "2026/12/22/261231560v1-cofat-correlation-aware-query-design-for-controllable-generation",
+      "source": "arxiv",
+      "title": "COFAT: Correlation-Aware Query Design for Controllable Generation",
+      "authors": [
+        "Mohammed Kamran",
+        "Maria Bernathova",
+        "Raoul Varga",
+        "Zsuzsanna Bago-Horvath",
+        "Yen Y. Tan",
+        "Georg Langs",
+        "Philipp Seeböck"
+      ],
+      "authors_text": "Mohammed Kamran, Maria Bernathova, Raoul Varga, Zsuzsanna Bago-Horvath, Yen Y. Tan, Georg Langs, Philipp Seeböck",
+      "abstract": "Conditional generative models should not only produce realistic samples but also reliably follow the requests they are given. Evaluating this requires checking four things: whether the requested attribute combination is feasible, whether the generated sample is obedient to it, and whether it remains realistic and novel. Existing controllability evaluations score obedience, realism or novelty largely in isolation, and take feasibility for granted. The dominant query design, One-Factor-At-a-Time with non-swept attributes fixed at their marginal means (OFAT-$μ$), ignores dependence between attributes. On correlated attribute spaces it therefore issues requests that rarely or never occur in the data. Generators may then ignore the requested change, undermining the purpose of conditional generation. We introduce a closed-form measure of query atypicality and COFAT, a family of correlation-aware query designs that set non-swept attributes from their conditional rather than marginal distribution, within a framework that scores feasibility, obedience, realism and novelty jointly. For a synthetic generator that is perfectly obedient on feasible requests, switching from OFAT-$μ$ to COFAT raises measured obedience from 0.15 to 0.99: the query, not the generator, can be the bottleneck. Across three tasks (lesion inpainting, lesion insertion, molecule generation) and against seven baseline designs, COFAT raises obedience (e.g., 0.19 to 0.61 for lesion intensity) and molecule validity (0% to 59%), reduces copying of training samples, and keeps realism comparable. As the target range of the swept attribute is unchanged, these gains come from removing atypical combinations, not from easing the target. The gap between OFAT-$μ$ and COFAT grows with the correlation between attributes and disappears for independent ones, so it stems from the query, not the model.",
+      "url": "http://arxiv.org/abs/2612.31560v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31560v1",
+      "tldr": "COFAT introduces correlation-aware query design that sets non-swept attributes from their conditional distribution, revealing that atypical queries from OFAT-μ—not the generator—can bottleneck controllability and substantially improving obedience, validity, and novelty while maintaining realism across generative tasks.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Medical University of Vienna",
+        "Privatklinik Döbling"
+      ],
+      "affiliations_text": "Medical University of Vienna, Privatklinik Döbling",
+      "score": 3.5034507932156123,
+      "score_text": "3.5"
+    },
+    {
+      "id": "2612.31469v1",
+      "rank": 11,
+      "section": "quick",
+      "paper_id": "2026/12/22/261231469v1-speaking-to-around-and-about-public-encounters-with-llm-powered-conversational-robots",
+      "source": "arxiv",
+      "title": "Speaking To, Around, and About: Public Encounters with LLM-Powered Conversational Robots",
+      "authors": [
+        "Michael F. Xu",
+        "Xinning He",
+        "Christine P. Lee",
+        "Bilge Mutlu"
+      ],
+      "authors_text": "Michael F. Xu, Xinning He, Christine P. Lee, Bilge Mutlu",
+      "abstract": "Conversational robots are typically designed to support exchanges between one user and one robot, an assumption that breaks down in public spaces. We report on findings from a two-and-a-half-month deployment of two LLM-powered robots in a university building, recording 1,021 unrecruited interaction sessions. Encounters were rarely dyadic: visitors spoke not only to the robots but also around and about them, coaching one another, speaking on a companion's behalf, and reacting from the side. Because topics were not fixed in advance, visitors set the agenda, moving between information seeking, sociality, capability testing, provocation, and attempts to make the robots produce speech their designers had not written, all in front of companions and bystanders. The two-robot configuration further made identification, comparison, and addressee selection part of the encounter. Inputs were thus collectively produced, and public conversational robots should be designed for the encounter rather than the individual utterance.",
+      "url": "http://arxiv.org/abs/2612.31469v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31469v1",
+      "tldr": "A two-and-a-half-month public deployment of two LLM-powered conversational robots found that interactions were rarely dyadic—visitors spoke to, around, and about the robots, collectively shaping inputs through companions and bystanders—so public conversational robots should be designed for the whole encounter rather than the individual utterance.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of Wisconsin--Madison"
+      ],
+      "affiliations_text": "University of Wisconsin--Madison",
+      "score": 3.279005017136626,
+      "score_text": "3.3"
+    },
+    {
+      "id": "2612.31462v1",
+      "rank": 12,
+      "section": "quick",
+      "paper_id": "2026/12/22/261231462v1-optimal-consistency-robustness-tradeoffs-for-the-learning-augmented-k-server-problem",
+      "source": "arxiv",
+      "title": "Optimal Consistency-Robustness Tradeoffs for the Learning-Augmented $k$-Server Problem",
+      "authors": [
+        "Zhengbin Chen",
+        "Yunsen Liang",
+        "Xinyu Wang",
+        "Jiayi Xin"
+      ],
+      "authors_text": "Zhengbin Chen, Yunsen Liang, Xinyu Wang, Jiayi Xin",
+      "abstract": "We study the consistency-robustness tradeoff for the $k$-server problem on arbitrary metric spaces with one predicted server index per request. Exact consistency requires the algorithm to match the offline optimum whenever the predicted moves form an optimal solution. We prove that the optimal worst-case competitive ratio under exact consistency is $2k-1$, even for randomized algorithms. For every $k\\ge 2$ and $ε>0$, allowing a factor of $1+ε$ on perfect predictions reduces the optimal worst-case ratio by $Θ(k\\min\\{1,kε\\})$ for deterministic algorithms and $Θ(k\\min\\{1,\\sqrt{kε}\\})$ for randomized algorithms. The matching lower bounds hold on the line with all servers starting at one point. Both algorithms achieve these robustness bounds while keeping the expected cost at most $(1+ε)\\mathrm{OPT}+Cη_{\\mathrm{pre}}$ for every $ε\\ge 0$, with an absolute constant $C$. Under exact consistency, linear dependence on the prefix excess $η_{\\mathrm{pre}}$ is necessary even for a single incorrect prediction.",
+      "url": "http://arxiv.org/abs/2612.31462v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31462v1",
+      "tldr": "This paper establishes optimal consistency–robustness tradeoffs for learning-augmented \\(k\\)-server on arbitrary metrics, showing that exact consistency forces worst-case ratio \\(2k-1\\) even for randomized algorithms, while allowing \\(1+\\epsilon\\) consistency error optimally reduces robustness by \\(\\Theta(k\\min\\{1,k\\epsilon\\})\\) deterministically and \\(\\Theta(k\\min\\{1,\\sqrt{k\\epsilon}\\})\\) randomly, with matching lower bounds and smooth prefix-excess guarantees.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Renmin University of China",
+        "National University of Singapore",
+        "Shanghai University of Finance and Economics",
+        "Tsinghua University"
+      ],
+      "affiliations_text": "Renmin University of China, National University of Singapore, Shanghai University of Finance and Economics, Tsinghua University",
+      "score": 3.193918689102546,
+      "score_text": "3.2"
+    },
+    {
+      "id": "2612.31372v1",
+      "rank": 13,
+      "section": "quick",
+      "paper_id": "2026/12/22/261231372v1-social-robots-and-loneliness-a-meta-analysis",
+      "source": "arxiv",
+      "title": "Social Robots and Loneliness: A Meta-Analysis",
+      "authors": [
+        "Guy Laban",
+        "Dean Ariel"
+      ],
+      "authors_text": "Guy Laban, Dean Ariel",
+      "abstract": "Social robots are increasingly deployed to alleviate loneliness, yet loneliness itself may shape how people engage with them. We conducted a systematic review and meta-analysis of 53 studies to examine whether social robots reduce loneliness, how loneliness changes across sustained interaction, and how it shapes people's responses to robots. Controlled trials showed that participants interacting with social robots experienced lower loneliness than those in comparison conditions, although the magnitude of this effect varied considerably and the certainty of evidence was low. Across repeated interaction sessions, we found that loneliness also declined over time. Greater loneliness was associated with increased engagement with robots, without a corresponding increase in attribution of mind. Together, these findings highlight the dual role of loneliness as both an outcome of human-robot interaction and a factor shaping how people approach and engage with robots. Building on these findings, we propose a relational-construal hypothesis, according to which interaction with a robot can alleviate loneliness through a relational pathway only when people come to regard that interaction as part of their social world. We derive testable predictions that distinguish the effects of exposure from the social meaning people assign to human-robot interaction, offering a theoretical framework for understanding when and why social robots may alleviate loneliness.",
+      "url": "http://arxiv.org/abs/2612.31372v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31372v1",
+      "tldr": "This meta-analysis of 53 studies finds that social robots can reduce loneliness relative to comparison conditions—though with variable effects and low certainty—and that loneliness declines across sustained interactions while greater loneliness predicts more engagement with robots without increased mind attribution, leading the authors to propose a relational-construal hypothesis in which robots alleviate loneliness only when the interaction is construed as part of the person’s social world.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Ben-Gurion University of the Negev",
+        "Clalit Health Services"
+      ],
+      "affiliations_text": "Ben-Gurion University of the Negev, Clalit Health Services",
+      "score": 2.9115325274914845,
+      "score_text": "2.9"
+    },
+    {
+      "id": "2612.31546v1",
+      "rank": 14,
+      "section": "quick",
+      "paper_id": "2026/12/22/261231546v1-text-guided-protein-region-retrieval-and-grounding-via-residue-level-matching",
+      "source": "arxiv",
+      "title": "Text-Guided Protein Region Retrieval and Grounding via Residue-Level Matching",
+      "authors": [
+        "Chenchen Han",
+        "Fajie Yuan"
+      ],
+      "authors_text": "Chenchen Han, Fajie Yuan",
+      "abstract": "Searching proteins by functional description raises two questions: which proteins carry the function, and where it resides. Such functions often map to a small recurring domain or motif, yet existing text-protein retrieval models score whole proteins without linking text to residues. We formulate text-guided protein region search and build a sequence-split benchmark whose grounded-retrieval metric requires protein relevance and region overlap (IoU >= 0.5). We propose region-in-context alignment, tying each description to its annotated region's residues while encoding the full protein, supervised by InterPro annotations from a pool of 5.2B UniParc region instances. RegionSeek pairs a late-interaction residue-level retriever with a query-conditioned cross-attention grounder, deploys as a three-stage search (compressed indexing, millisecond curve detector, top-k grounding), and adds a joint global-local extension (RegionSeek+) for unlocalized and cross-ontology queries. On 4,357 queries over 13,720 test proteins, RegionSeek reaches 66.07% grounded-retrieval MAP@100 and 82.61% Family Recall@100 (more than doubling ProTrek-650M with complete-protein predictions: 29.97%, 34.89%), beats ProTrek-650M by 28.0 points in text-to-protein MAP@100, and keeps a 30.87-point grounded lead with 1M distractors (46.62% vs. 15.75%; 44.29% with a 7x smaller 4-bit index). Against an exact same-data single-vector control with the same grounder, RegionSeek leads by 5.44 retrieval and 4.08 grounded MAP@100 points (+9.99 / +8.03 at 1M distractors) and beats its full top-100 grounding (8.26 s) in both grounded MAP@100 and Family Recall@100 by k=10 (0.86 s est.). Beyond InterPro training, controlled checkpoints transfer to absent families, low-identity regions, and held-out labels; RegionSeek+ improves GO and M-CSA retrieval, and the grounder localizes curated catalytic residues (12.33% vs. 2.24% top-1).",
+      "url": "http://arxiv.org/abs/2612.31546v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31546v1",
+      "tldr": "RegionSeek introduces region-in-context alignment and residue-level late interaction to jointly retrieve proteins matching a text-described function and localize the corresponding sequence regions, substantially outperforming whole-protein text–protein retrieval baselines in grounded retrieval and localization.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Zhejiang University",
+        "Westlake University"
+      ],
+      "affiliations_text": "Zhejiang University, Westlake University",
+      "score": 2.5977373121812315,
+      "score_text": "2.6"
+    },
+    {
+      "id": "2612.31417v1",
+      "rank": 15,
+      "section": "quick",
+      "paper_id": "2026/12/22/261231417v1-optimal-program-design-in-elite-figure-skating",
+      "source": "arxiv",
+      "title": "Optimal Program Design in Elite Figure Skating",
+      "authors": [
+        "Gleb Vasiliev"
+      ],
+      "authors_text": "Gleb Vasiliev",
+      "abstract": "Choosing the technical content of a figure skating program requires making decisions about both elements and their order. I propose a framework that combines predictions from historical competition protocols with mixed-integer linear programming. For each skater and event, candidate elements are drawn from the preceding two years, and the main model selects a complete program satisfying the encoded International Skating Union composition rules. The analysis covers 13,876 complete programs from 2018 to 2024. In a holdout of 2,500 programs allowing changes in content and order, optimized layouts score 8.25 points higher on average when both layouts are evaluated with the main model. Positive estimated differences remain under a difficulty limit based on the skater's highest recent total base value, and element selection is stable under the tested changes in predicted scores. A dynamic extension allows for carryover after severe execution errors and accumulated load under supplied element load profiles. Calibration supports a small association between earlier errors and later execution, while the additional load penalty is zero in all eight examined profiles. This framework provides program alternatives for assessment by coaches and choreographers.",
+      "url": "http://arxiv.org/abs/2612.31417v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31417v1",
+      "tldr": "This paper combines historical protocol-based score predictions with mixed-integer linear programming to optimize ISU-compliant elite figure skating program layouts, finding that optimized layouts score about 8.25 points higher on average than observed programs in a 2,500-program holdout and remain robust under difficulty limits and score perturbations.",
+      "detailed_reading": null,
+      "affiliations": [
+        "HSE University"
+      ],
+      "affiliations_text": "HSE University",
+      "score": 2.553487605101136,
+      "score_text": "2.6"
+    }
+  ]
+}
