@@ -1,0 +1,722 @@
+{
+  "label": "2026-12-23",
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T17:51:25",
+  "count": 25,
+  "papers": [
+    {
+      "id": "2612.35732v1",
+      "rank": 1,
+      "section": "deep",
+      "paper_id": "2026/12/23/261235732v1-physics-aware-action-shaping-for-safe-reinforcement-learning-of-tilt-rotor-vtol-velocity-control",
+      "source": "arxiv",
+      "title": "Physics-Aware Action Shaping for Safe Reinforcement Learning of Tilt-Rotor VTOL Velocity Control",
+      "authors": [
+        "Wan Faris Aizat Wan Aasim",
+        "Ahmad Mahmood",
+        "James Richard Forbes",
+        "Mohamed Okasha"
+      ],
+      "authors_text": "Wan Faris Aizat Wan Aasim, Ahmad Mahmood, James Richard Forbes, Mohamed Okasha",
+      "abstract": "A reinforcement learning (RL) outer loop in cascade autonomous aerial vehicle (AAV) control issues velocity commands that, unchecked, can exceed what the vehicle can realise. On a quad tilt-rotor vertical take-off and landing (VTOL) aircraft, whose actuator authority depends on rotor tilt and roll, feasibility is per-axis and state-dependent, which safe-RL methods commonly address by projection hidden from the agent or unenforced penalties. The proposed Physics-Aware Action Shaper is a dual-role module at that interface. Each step it derives per axis, from current tilt and roll authority, the largest speed from which the vehicle can stop, clips the agent's command to it, and returns the plan velocity with command quality and smoothness scores as observations and reward terms. Twin Delayed Deep Deterministic Policy Gradient (TD3) is used unmodified. Over a simulated five-stage curriculum (1 m at 10 degrees tilt to 5 m at 30 degrees; five seeds per condition, survival-gated), four of five seeds passed the first gate with 99.5 to 100% random-target success and no safety termination. One chain reached the full envelope and, as a single-chain case study, matched a classical Finite Time Lyapunov Control cascade on identical episodes (100% against 98.5% success). In first-stage ablations no seed learned without the shaper, none passed the gate without enforcement, and without signals every policy relied on enforcement (at most 0.5% success without it). A run-time physics ceiling enforcing kinematic stop-feasibility is a viable safety mechanism for cascade RL under state-dependent actuator authority; closed-loop safety was measured in nominal simulation.",
+      "url": "http://arxiv.org/abs/2612.35732v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.35732v1",
+      "tldr": "The paper introduces a Physics-Aware Action Shaper that enforces per-axis, state-dependent stop-feasible velocity limits while also supplying command-quality and smoothness signals to an unmodified TD3 agent, enabling safe and effective reinforcement-learning velocity control for a quad tilt-rotor VTOL and matching a classical cascade controller in simulation.",
+      "detailed_reading": {
+        "motivation": "在四旋翼倾转VTOL的级联控制中，RL外环输出的速度指令可能超出当前倾转与滚转状态下车辆可实现的减速能力，导致姿态超限和训练不稳定。现有安全RL方法多采用对智能体隐藏的动作投影或未强制的惩罚，无法在决策时提供分轴、状态依赖的可行性反馈。",
+        "method": "提出Physics-Aware Action Shaper作为TD3外环与FTLC内环之间的双角色接口模块：每步根据当前倾转、滚转权限和姿态，按轴计算带加加速度限制的最大可停速度（停止距离可行上限），将智能体速度指令硬裁剪到该上限，并把同一计算得到的计划速度、命令质量评分和平滑度评分同时作为观测与奖励项返回给TD3。TD3算法本身不修改，在仿真四旋翼倾转VTOL悬停航点导航中采用五阶段课程（1 m/10°倾转到5 m/30°），每个条件五个种子，并以固定准则进行生存门控晋级。",
+        "result": "五个种子中有四个通过第一课程门，随机目标成功率为99.5%至100%且无安全终止；一条训练链到达完整包线，并在相同回合上以单链案例形式达到100%成功率，对比经典FTLC级联的98.5%。第一阶段消融显示：去除shaper时没有种子学会；保留观测/奖励但不执行裁剪时没有种子通过门；保留执行但不给信号时策略依赖执行，推理时移除执行后成功率最多仅0.5%。",
+        "conclusion": "运行时物理上限强制运动学停止可行性，可作为状态依赖执行权限下级联RL的有效安全机制；其执行与信号生成共同设计，使约束在决策时可见并影响学习。闭环安全性仅在标称仿真中测量，且与FTLC的对比属于单链案例研究，不足以证明统计等价。",
+        "key_details": "关键实现包括按轴且状态依赖的停止距离/加加速度约束、由倾转和滚转权限实时重算物理上限、对动作进行硬裁剪、将计划速度与质量/平滑度信号同时用于观测和奖励，以及五阶段课程和五种子生存门控评估。局限在于结果来自标称仿真，未覆盖硬件与扰动条件，且完整包线仅有一条训练链到达。"
+      },
+      "affiliations": [
+        "McGill University",
+        "UAE University",
+        "University of Management and Technology"
+      ],
+      "affiliations_text": "McGill University, UAE University, University of Management and Technology",
+      "score": 5.324215348586392,
+      "score_text": "5.3"
+    },
+    {
+      "id": "2612.35592v1",
+      "rank": 2,
+      "section": "deep",
+      "paper_id": "2026/12/23/261235592v1-scaling-reinforcement-learning-in-world-models-for-generalist-embodied-agents",
+      "source": "arxiv",
+      "title": "Scaling Reinforcement Learning in World Models for Generalist Embodied Agents",
+      "authors": [
+        "Zhilong Zhang",
+        "Yihao Sun",
+        "Longfei Li",
+        "Hao Luo",
+        "Da Peng",
+        "Yucheng Wang",
+        "Guanghao Li",
+        "Juncheng Mu",
+        "Heyuan Yao",
+        "Yang Yu",
+        "Ceyuan Yang",
+        "Qian Wang"
+      ],
+      "authors_text": "Zhilong Zhang, Yihao Sun, Longfei Li, Hao Luo, Da Peng, Yucheng Wang, Guanghao Li, Juncheng Mu, Heyuan Yao, Yang Yu, Ceyuan Yang, Qian Wang",
+      "abstract": "We investigate whether scaling reinforcement learning (RL) in a world model improves robot policy generalization to unseen real-world tasks. We begin by fine-tuning Omni, a pretrained unified multimodal model, on egocentric human video, UMI recordings, and real-robot trajectories to predict multi-view observations from visual histories and robot actions for closed-loop rollouts on novel tasks. To supply diverse training tasks at scale, we build an agent-driven task construction pipeline that grounds manipulation tasks in recorded robot videos, expands initial-scene diversity through image editing, and validates candidates via world-model rollouts. Across this task pool, our model-based RL system collects parallel rollouts in the world model and optimizes a vision-language-action (VLA) policy with PPO using feedback from a VLM reward model. Scaling from 16 to 64, 256, and 1,024 tasks with 16,384 initial scenes yields consistent gains on 228 unseen real-robot tasks, raising success from 41.58% before RL to 70.70%. Beyond higher success rates, RL improves instruction following and accelerates execution, making the VLA a more reliable low-level controller for long-horizon embodied agents.",
+      "url": "http://arxiv.org/abs/2612.35592v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.35592v1",
+      "tldr": "This paper shows that scaling model-based reinforcement learning in a learned world model across up to 1,024 automatically constructed tasks substantially improves a vision-language-action policy’s generalization to unseen real-robot tasks, raising success from 41.58% to 70.70%.",
+      "detailed_reading": {
+        "motivation": "在多样任务上训练强化学习有潜力得到泛化到训练条件之外的操作策略，但在真实机器人上采集大规模交互数据成本高、速度慢且存在安全风险，而物理仿真器又受制于视觉与动力学上的仿真-真实差距。世界模型可以在不逐步真机执行的情况下通过在预测视觉观测与动作之间交替实现闭环推演，但已有工作大多只覆盖少量训练任务，因此本文要回答的关键问题是：在世界模型中扩展基于模型的强化学习任务规模，能否提升策略在真实机器人未见任务上的泛化能力。",
+        "method": "作者把问题建模为目标条件强化学习，观测由头部相机与两只腕部相机的三视角图像组成，动作是双臂末端执行器位姿增量与夹爪指令的动作块；先用自视角人类视频、UMI 手持录制数据和真实机器人轨迹（含失败轨迹）继续训练预训练统一多模态模型 Omni，把三视角拼成合成画布并以标记化后的离散化动作嵌入预测下一观测，监督采用潜在流匹配目标，随后用分布匹配蒸馏把采样从 25 步降到 4 步，并把世界模型在整个强化学习过程中冻结。推理时以有界历史窗口重复执行“策略出动作—世界模型生成下一多视角观测”的顺序循环。为了提供大规模训练任务，作者构建了智能体驱动的任务构造流水线：由视觉语言模型智能体从录制机器人视频中选取初始帧，撰写包含对象、动作、约束与成功判定标准的结构化任务描述，规划场景变体并用图像编辑改写头部视角、再用头部到腕部模型合成匹配的两个腕部视角，并由独立评审智能体检查场景一致性与世界模型推演结果后入库。策略训练阶段，自回归视觉-语言-动作（VLA）策略在世界模型中并行采样闭环推演，由视觉语言模型奖励模型根据任务完成标准打分，并用 PPO 更新策略。",
+        "result": "在固定 16,384 个初始场景的条件下，把训练任务数从 16 扩展到 64、256 和 1,024 后，在覆盖不同物体、布局、背景以及“抓取后再操作”组合的 228 个真实机器人未见任务上性能持续提升，成功率从强化学习前的 41.58% 提高到 70.70%。除成功率外，强化学习还提升了指令遵循能力并加快执行速度，使 VLA 成为更长时域具身智能体更可靠的低层控制器。",
+        "conclusion": "在世界模型中进行基于模型的强化学习，并同步扩展任务与初始场景规模，能够系统性提升机器人策略在真实未见任务上的泛化能力，说明训练分布规模而非单一任务精度是泛化的关键驱动因素。结合自动化任务构造与多视角一致的世界模型，该方法提供了绕开真机大规模采样的可扩展训练路径，并使训练所得 VLA 可作为长时域具身系统的低层执行模块。",
+        "key_details": "关键实现上，动作被离散化为双臂末端位姿增量与夹爪状态的词元并复用模型原有词表，按左臂/右臂固定顺序分组为动作块，并在不同数据源上采用不同时间聚合跨度以覆盖多种预测间隔；三视角以“头部在上、双腕在下”的合成画布联合生成而非独立预测，文本前缀统一指定具身、相机布局、动作格式与量化约定。世界模型用流匹配损失训练，再经 DMD 蒸馏降低采样步数以支撑高吞吐并行推演，且上下文只保留固定长度的近期历史以控制延迟；同一初始帧可生成多个不同任务（包括仅区分执行手的成对任务）以促进语言指令而非纯视觉线索的遵循，场景编辑后任务描述会同步更新，失败轨迹被人为混入以学习失败模式。局限性包括世界模型冻结且存在预测误差与分布外风险、奖励来自 VLM 打分而非真实环境信号、场景与推演需经智能体评审筛选，且评测为 228 个未见真实任务上的成功率而非全时域自主性验证。"
+      },
+      "affiliations": [
+        "Nanjing University",
+        "ByteDance Seed"
+      ],
+      "affiliations_text": "Nanjing University, ByteDance Seed",
+      "score": 5.025967026348349,
+      "score_text": "5.0"
+    },
+    {
+      "id": "2612.35640v1",
+      "rank": 3,
+      "section": "deep",
+      "paper_id": "2026/12/23/261235640v1-reactive-control-for-discrete-action-vision-language-navigation-bridging-cot-vln-planners-and-safe-execution",
+      "source": "arxiv",
+      "title": "Reactive Control for Discrete Action Vision-Language Navigation: Bridging CoT-VLN Planners and Safe Execution",
+      "authors": [
+        "Lakmina Gamage",
+        "Vishwani Geeganage",
+        "B. H. Sudantha",
+        "Chinthaka Premachandra"
+      ],
+      "authors_text": "Lakmina Gamage, Vishwani Geeganage, B. H. Sudantha, Chinthaka Premachandra",
+      "abstract": "Discrete vision-language navigation systems face a critical planning-execution gap as planners predict action chunks while agents execute commands step-by-step, unable to respond to obstacles appearing during execution. This problem is amplified in modern Chain-of-Thought Vision-Language Navigation (VLN) systems where inference takes several seconds. We address this with a hierarchical architecture that inserts a learned low-level controller between a frozen Vision-Language Model (VLM) planner (FantasyVLN) and the Habitat simulator. The controller operates at every action step, receiving depth observations and VLM commands, deciding whether to execute, override, or hold position. Our compact CNN policy (144K parameters) trains with Proximal Policy Optimisation (PPO) using offline replay that pre-records VLM sequences, eliminating inference overhead for single-GPU training. The reward combines intent-following, intent-miss penalty, collision penalty, and proximity shaping. On Habitat Matterport 3D (HM3D) minival across 100 episodes, our controller achieves 22% collision-free navigation with 99% task completion and 86.6% VLM intent rate, versus 6% collision-free and 100% stop rate for raw VLM execution. Ablation study confirms both collision penalty and proximity shaping reward terms are essential. Removing collision penalty increases collisions 96-fold while removing proximity shaping produces over-conservative behavior refusing 71% of forward commands. Our modular design provides per-step reactive safety for any discrete VLN planner.",
+      "url": "http://arxiv.org/abs/2612.35640v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.35640v1",
+      "tldr": "This paper proposes a lightweight PPO-trained reactive low-level controller inserted between a frozen Chain-of-Thought VLM planner and the Habitat simulator to override or hold unsafe discrete commands using depth observations, thereby improving collision-free navigation while preserving planner intent and task completion.",
+      "detailed_reading": {
+        "motivation": "离散动作视觉语言导航存在规划-执行鸿沟：VLM规划器每隔数秒输出动作块，而智能体逐步执行缓冲命令，无法响应执行期间出现的障碍，规划器视角在块末已过时，易导致碰撞和退化状态恢复失败。Chain-of-Thought VLN推理耗时数秒会放大该问题，因此需要在不修改冻结规划器的前提下引入每步反应式安全控制。",
+        "method": "在冻结的FantasyVLN规划器与Habitat仿真器之间插入一个学习型低层控制器。控制器每步接收64×64前向深度图、4维VLM命令one-hot和3维本体状态，经3层GroupNorm卷积编码器与融合MLP的actor-critic网络输出forward、left、right、stop、noop五类动作，决定执行、覆盖或保持位置。训练采用PPO加离线回放：先录制200条VLM命令序列，再回放深度与命令训练控制器，避免训练时调用VLM；奖励由意图跟随、意图偏离惩罚、碰撞惩罚和近距离塑形组成。",
+        "result": "在HM3D minival的100个episode上，学习型控制器达到22%无碰撞导航、99%任务完成率和86.6%的VLM意图一致率，而原始VLM直接执行仅6%无碰撞；脚本式基线无碰撞率更高但以覆盖72.5%命令为代价。消融显示移除碰撞惩罚使碰撞增加96倍，移除近距离塑形则导致过度保守并拒绝71%的前进命令。",
+        "conclusion": "该模块化分层设计为任意离散VLN规划器提供每步反应式安全执行，在不改动冻结VLM规划器的同时保留其高层推理能力，并通过离线回放使单GPU训练可行。结果说明碰撞惩罚与近距离塑形缺一不可，但22%的无碰撞率仍表明安全性与意图跟随之间需要进一步权衡。",
+        "key_details": "控制器约144K参数，深度按10米截断归一化到[0,1]，命令为4维one-hot，本体状态含前进速度、预留角速度位和归一化livelock计数；动作原语为前进0.25米、左右转30度、停止和noop。奖励权重为意图跟随+2.5、意图偏离-0.5、碰撞-10.0、近距离塑形-0.1×(1-dmin/1m)，其中dmin取图像中央15%前向锥的最小深度。PPO超参为rollout 2048、2 epochs、minibatch 256、学习率5e-5、熵系数0.05、价值系数0.25、GAE λ=0.95、γ=0.99、clip 0.2，训练1400次更新约290万步，使用单张RTX 3090 Ti，评估使用L40。局限包括仅用前向深度、角速度位暂未使用、离线命令序列固定、未与规划器联合适应，且无碰撞率仍有限。"
+      },
+      "affiliations": [
+        "Shibaura Institute of Technology",
+        "University of Moratuwa"
+      ],
+      "affiliations_text": "Shibaura Institute of Technology, University of Moratuwa",
+      "score": 4.994997634891206,
+      "score_text": "5.0"
+    },
+    {
+      "id": "2612.35662v1",
+      "rank": 4,
+      "section": "deep",
+      "paper_id": "2026/12/23/261235662v1-online-conformal-risk-control-with-regret-guarantees-via-constrained-online-optimization",
+      "source": "arxiv",
+      "title": "Online Conformal Risk Control with Regret Guarantees via Constrained Online Optimization",
+      "authors": [
+        "Christopher Yeh",
+        "Natalia Zhang",
+        "Yisong Yue",
+        "Adam Wierman"
+      ],
+      "authors_text": "Christopher Yeh, Natalia Zhang, Yisong Yue, Adam Wierman",
+      "abstract": "We study online decision-making under conformal risk constraints, where decisions must remain safe despite potentially adversarial distribution shift. Existing online conformal prediction and online conformal risk control methods provide long-run guarantees on miscoverage or a safety loss, but generally do not account for the quality of the decisions used to achieve them. We introduce an explicit objective for decision quality and characterize performance by regret on this objective, which we call decision regret. Our key perspective is to optimize decision quality while treating risk control as a constraint, connecting online conformal risk control to constrained online optimization and yielding simultaneous sublinear decision regret and long-run safety guarantees for convex decision and safety losses. We further develop algorithms for monotone, potentially discontinuous safety losses, including indicator-type losses common in conformal prediction, and show that the resulting decision-regret and safety guarantees extend to optimized certainty equivalent risk measures such as conditional value-at-risk (CVaR). Experiments across several online decision-making tasks show that explicitly optimizing decision quality can substantially reduce cost while maintaining long-run risk control.",
+      "url": "http://arxiv.org/abs/2612.35662v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.35662v1",
+      "tldr": "This paper reframes online conformal risk control as constrained online optimization to simultaneously optimize decision quality—measured by sublinear decision regret—and maintain long-run safety guarantees, extending to monotone/discontinuous losses and CVaR-type risk measures.",
+      "detailed_reading": {
+        "motivation": "现有在线共形预测与在线共形风险控制方法虽能保证长期误覆盖率或安全损失，但通常只围绕安全反馈调整决策，不显式考虑达到安全所需的决策质量，因此在对抗性分布漂移下可能产生过高的决策成本，甚至出现线性决策遗憾。本文因此研究在长期共形风险约束下同时优化决策质量的问题，目标是相对一个安全的固定事后决策实现次线性遗憾，并保持长期安全风险受控。",
+        "method": "将问题建模为带长期风险约束的在线决策：每轮学习者选择决策λ_t∈Λ，随后环境揭示决策成本ℓ_t与安全损失L_t，目标是在经验安全风险不超过α+o(1)的同时最小化对安全比较器类的静态决策遗憾。方法核心是把在线共形风险控制视为约束在线优化，将安全风险控制作为约束、决策质量作为目标；对凸且Lipschitz的安全损失，归约到带对抗约束的约束在线凸优化并复用相关算法，同时允许比较器在最多v(T)轮违反安全约束；对单调但可能不连续的安全损失（包括共形预测中的指示型0-1损失）设计新的在线算法；进一步通过元算法在更严格可行性假设下消除安全差距，并将保证扩展到优化确定性等价风险度量（如CVaR），其中还包括在线学习OCE变分阈值的元算法。",
+        "result": "在单调、可能不连续的安全损失下，算法同时取得O(√(T(v(T)+1)))的决策遗憾和O(√((v(T)+1)/T))的安全差距；在凸Lipschitz安全损失下，归约方法取得O(√T(1+v(T)))的决策遗憾和Õ(T^{-1/2})的安全差距，所提元算法在更严格可行性假设下可保持次线性决策遗憾并实现零安全差距。三个在线序列决策任务的实验表明，显式优化决策质量的方法相较仅关注安全的基线可显著降低决策成本，同时维持长期风险控制。",
+        "conclusion": "论文表明，将在线共形风险控制重新表述为“以风险控制为约束、以决策质量为优化目标”的约束在线优化问题，可以在对抗性决策成本与安全损失下同时获得次线性决策遗憾和长期安全保证。该视角不仅统一并扩展了凸安全损失下的在线共形风险控制，还覆盖单调不连续和指示型安全损失，并可推广到CVaR等风险度量，为安全关键场景中兼顾安全性与决策效率提供了理论与算法基础。",
+        "key_details": "关键设定包括决策域Λ为紧凸集、决策成本与安全损失可逐轮对抗性变化且不依赖分布或可交换性假设、比较器类可限制为安全固定决策，并用v(T)刻画比较器最多违反安全约束的轮数。安全目标以经验风险衡量，平均风险与CVaR等OCE风险度量均可覆盖，且OCE情形需在线学习变分阈值。实现上，凸Lipschitz情形依赖约束在线凸优化及对偶/投影类更新思路，单调不连续情形需专门算法处理指示型损失，元算法用于收紧安全差距；理论结果为次线性遗憾与渐近消失安全差距。局限性在于部分最优保证依赖凸性、Lipschitz性或更严格可行性假设，较一般的非凸/非Lipschitz安全损失未必直接适用，且实验仅覆盖三个任务。"
+      },
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 4.834973180729875,
+      "score_text": "4.8"
+    },
+    {
+      "id": "2612.35692v1",
+      "rank": 5,
+      "section": "deep",
+      "paper_id": "2026/12/23/261235692v1-generative-auto-encoders-via-picard-iterated-wasserstein-gradient-flows",
+      "source": "arxiv",
+      "title": "Generative Auto Encoders via Picard Iterated Wasserstein Gradient Flows",
+      "authors": [
+        "Sai Sanjay Narayanan",
+        "Gautham Govind Anil",
+        "Karthikeya Polisetty",
+        "Dheeraj Nagaraj",
+        "Sanjay Shakkottai",
+        "Karthikeyan Shanmugam"
+      ],
+      "authors_text": "Sai Sanjay Narayanan, Gautham Govind Anil, Karthikeya Polisetty, Dheeraj Nagaraj, Sanjay Shakkottai, Karthikeyan Shanmugam",
+      "abstract": "Variational Auto-Encoders are trained to reconstruct inputs accurately from latents and to match the latent distribution to a desired prior (typically standard Gaussian). Due to the tradeoff between reconstruction and prior regularization in ELBO-based training, the latent distribution is far from the desired prior, which can result in poor generative quality. Motivated by the problem of shaping a latent distribution to the Gaussian, we introduce the smoothed KL divergence, a geodesically non-convex functional on the space of probability distributions and consider its Wasserstein Gradient Flow (WGF). This WGF requires only the score function of the smoothed distribution and is easily learned via denoising score matching. We prove that it converges to the target distribution (Gaussian) via a Lyapunov decay argument, bypassing Polyak-Lojasiewicz type conditions usually used in this context. We apply the smoothed KL WGF to derive a novel generative modeling algorithm based on autoencoders, called PC-VAE (Picard-Corrected VAE). Our algorithm introduces a time-parameterized neural network in the latent space to represent trajectories, and during training we iteratively update the entire family of trajectories using Picard iteration, to align them with the WGF. Simultaneously, we adapt the decoder to reconstruct from the end-points of the trajectories using autoencoder reconstruction losses. Once trained, generation requires only a single decoder evaluation on a Gaussian sample. We show theoretical guarantees for convergence of the WGF to Gaussian and convergence of the Picard iterates to the WGF solution, under mild assumptions on the initial latent distribution. We also provide a theoretical guarantee for the robustness of Picard iteration to approximation errors. We empirically establish the efficacy of our method on the unconditional datasets CelebA-HQ, LSUN Church and LSUN Bedroom.",
+      "url": "http://arxiv.org/abs/2612.35692v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.35692v1",
+      "tldr": "The paper introduces PC-VAE, an autoencoder-based generative model that aligns latent distributions to a Gaussian by learning latent-space trajectories via Picard iteration on a smoothed KL-divergence Wasserstein gradient flow, with convergence guarantees, single-decoder-evaluation generation, and empirical validation on CelebA-HQ, LSUN Church, and LSUN Bedroom.",
+      "detailed_reading": {
+        "motivation": "基于 ELBO 的变分自编码器在重建项与先验正则项之间存在固有权衡，训练得到的潜在分布往往显著偏离目标标准高斯，导致从先验采样生成时质量下降。作者因此把“将潜在分布塑形为高斯”本身视为核心问题，寻求一种具有收敛保证的分布输运式训练框架，而非仅依赖软性 KL 惩罚来近似先验。",
+        "method": "作者在概率分布空间上引入平滑 KL 散度（smoothed KL divergence），将其视为测地非凸泛函并研究其 Wasserstein 梯度流（WGF）；该流的漂移项只依赖平滑分布的 score 函数，因此可用去噪 score matching 直接学习。基于此提出 PC-VAE：在潜在空间中引入时间参数化神经网络表示一整族输运轨迹，训练时用 Picard 迭代反复更新整条轨迹使其对齐 WGF 解，同时用自编码重建损失把解码器适配到轨迹端点，编码器提供初始潜在分布；推理阶段只需从高斯采样一次并做单次解码器前向即可生成样本。",
+        "result": "理论上证明平滑 KL 的 WGF 在温和初始分布假设下以 Lyapunov 衰减论证收敛到目标高斯（绕开常用的 Polyak–Lojasiewicz 型条件），并证明 Picard 迭代收敛到 WGF 解且对近似误差具有鲁棒性。实验在无条件生成数据集 CelebA-HQ、LSUN Church 与 LSUN Bedroom 上验证了该方法相对于标准 VAE 式训练的有效性与生成质量提升。",
+        "conclusion": "将潜在分布对齐问题重构为 Wasserstein 梯度流并用 Picard 迭代求解，可以在保留自编码重建能力的同时把潜在分布真正推向高斯，从而缓解 ELBO 权衡造成的先验失配。PC-VAE 兼具收敛性理论保证与单次解码器评估的高效采样，为带理论支撑的生成式自编码器提供了新路径。",
+        "key_details": "关键实现要点包括：以平滑 KL（对目标高斯做平滑）构造非凸泛函，其 WGF 仅需 score 因而用去噪 score matching 估计漂移；用时间参数化网络参数化轨迹族，Picard 迭代在外层更新整条轨迹、内层联合最小化 score matching 与自编码重建损失；收敛性依赖 Lyapunov 泛函单调衰减而非 PL 条件，并给出 Picard 迭代对 score/函数逼近误差的鲁棒性界。推断复杂度仅为一次解码器前向，无需多步扩散式采样。局限在于理论假设要求初始潜在分布满足温和正则性条件，实验仅在无条件图像数据集上评测且未报告跨数据集统一的定量指标口径。"
+      },
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 4.6643117475497196,
+      "score_text": "4.7"
+    },
+    {
+      "id": "2612.35533v1",
+      "rank": 6,
+      "section": "deep",
+      "paper_id": "2026/12/23/261235533v1-rethinking-world-models-turning-intermediate-results-into-premises",
+      "source": "arxiv",
+      "title": "Rethinking World Models: Turning Intermediate Results into Premises",
+      "authors": [
+        "Mohan Liu"
+      ],
+      "authors_text": "Mohan Liu",
+      "abstract": "We ask how a neural network should organize its computation, and use this question to examine the design of world models. We propose an ideal state machine that can discover and evaluate intermediate propositions or representations on its own. We then train a neural network to approximate this machine directly. With about one tenth as many parameters as LeWM (1.8M versus 18M) and just one epoch of training, our model improves mean success on the generalization sets of four visual control tasks by 16.25 percentage points. Fitting the state machine to LeWM's representations also substantially improves planning on Push-T. Experiments that intervene on the intermediate propositions show that the machine makes use of what it generates.",
+      "url": "http://arxiv.org/abs/2612.35533v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.35533v1",
+      "tldr": "The paper proposes a recursive state-machine world model that generates, evaluates, and reuses intermediate propositions as premises—supervised by their downstream prediction benefit—and shows a 1.8M-parameter model trained for one epoch improves mean success on four visual control generalization sets by 16.25 percentage points over LeWM.",
+      "detailed_reading": {
+        "motivation": "神经世界模型通常通过固定结构的一次前向计算完成预测，网络结构和可用资源限制了单次推理可组织的计算量。论文追问网络能否在不增加参数的情况下，通过递归生成、评估并把中间命题或表示作为下一步前提来扩展推理能力，并解决此类中间命题通常没有直接标签的问题。",
+        "method": "论文先提出理想状态机，由读取器、生成器、比较器和压缩器在命题空间中反复生成、评价、压缩并复用中间命题，再用神经网络逼近该机器。视觉世界模型采用JEPA式离线无奖励学习，从观测和动作编码得到Z_t与U_t，命题表示为[Z_t,U_t,F_t]，由Writer生成中间命题、Generator产生候选世界变化，在同一外时间步内以共享参数迭代K个内部轮次并输出Z_t+ΔZ_t^K。命题空间按组维护，压缩器重组记忆，门控网络输出保留门与写入门以融合旧记忆、压缩内容和当前命题。训练使用未来预测损失、随机掩码中间状态的掩码预测损失、基于下游预测误差改善的hinge命题价值监督以及逐门独立的目标模仿损失；规划时冻结参数，用CEM在潜空间优化动作序列，并通过MPC在环境反馈后写入观测变化并重规划。",
+        "result": "模型以约1.8M参数、仅为LeWM约十分之一的参数量且只训练一个epoch，在四个视觉控制任务泛化集上的平均成功率提升16.25个百分点，并报告均值成功率82.00%。将状态机拟合到LeWM共享表示上也能显著改善Push-T规划。干预实验显示，在固定权重和轮次时冻结或打乱中间命题会同时损害预测与规划，且递归过程中平均预测误差逐步下降，说明机器确实使用了自己生成的命题。",
+        "conclusion": "世界模型的能力不仅取决于参数量，也取决于如何组织递归计算并把中间结果转化为后续推理前提。通过以下游预测改善来监督命题价值，网络可以在缺少中间标签时学会生成、保留、压缩和更新命题，并以较小参数和训练成本获得更强的泛化控制与规划表现。",
+        "key_details": "命题价值定义为保留旧记忆与写入新命题两条分支的下游误差之差，即V=保留误差减写入误差，价值依赖当前命题空间上下文，同一命题在不同状态下价值不同。门控监督对每个门分别做正负扰动g_i±δ_i且δ_i=g_i(1-g_i)，用下游误差差确定目标并配合tanh归一化，比较器本身无可训练参数；总损失由预测、掩码预测、hinge价值与门模仿项按λ权重组成，目标编码器采用在线参数的指数滑动平均并停止梯度。实现中跨轮共享参数、Z_t与U_t保持固定、命题空间分组有限且训练时变化历史长度并做RMS幅度校准以减小数值漂移；方法为离线无奖励且不依赖目标或物理状态，局限在于命题语义不可解释、有限记忆下的价值是上下文相关且单个写入可能整体有用但局部无益，因此需要独立门控监督。"
+      },
+      "affiliations": [
+        "Harbin Institute of Technology"
+      ],
+      "affiliations_text": "Harbin Institute of Technology",
+      "score": 4.624321206905152,
+      "score_text": "4.6"
+    },
+    {
+      "id": "2612.35705v1",
+      "rank": 7,
+      "section": "deep",
+      "paper_id": "2026/12/23/261235705v1-learning-to-warm-start-the-network-pricing-problem",
+      "source": "arxiv",
+      "title": "Learning to Warm-Start the Network Pricing Problem",
+      "authors": [
+        "Nazim Abdeerhmane Aouni"
+      ],
+      "authors_text": "Nazim Abdeerhmane Aouni",
+      "abstract": "The Network Pricing Problem (NPP) is a bilevel problem in which a leader sets tolls on some arcs of a network and users respond by taking shortest paths. Exact mixed-integer linear programming (MILP) formulations become slow on large networks, and local search depends strongly on where it starts. Because operators often solve similar NPP instances repeatedly, we propose to learn good starting points from previously solved instances. An ensemble of graph neural networks, trained on solutions produced by heuristics, predicts toll vectors for a new instance. A breakpoint coordinate search then refines these predictions, evaluating each candidate with the exact response of the users. On 200 public benchmark instances, under a 60-second budget that includes inference, the learned starting points reach 93.5% of the best-known revenue, 1.5 percentage points above the best method without learning. This gain grows to 3.2 and 3.6 points on two classes of larger networks unseen during training, one of which has a topology absent from the training data, and all three gains are statistically significant. We also find that cheap heuristic labels train better starting points than time-limited MILP labels, and that high-revenue toll vectors are usually concentrated in a single region, so a point regressor is sufficient.",
+      "url": "http://arxiv.org/abs/2612.35705v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.35705v1",
+      "tldr": "The paper proposes using an ensemble of graph neural networks trained on heuristic solutions to predict warm-start toll vectors for the Network Pricing Problem, which are then refined by breakpoint coordinate search, yielding higher revenue under a 60-second budget than classical baselines, especially on larger and unseen network topologies.",
+      "detailed_reading": {
+        "motivation": "网络定价问题（NPP）是领导者设定部分弧段通行费、用户按最短路响应的双层优化问题；精确MILP在大网络上求解缓慢，而局部搜索高度依赖初始通行费向量。实际运营中常重复求解相似NPP实例，因此可从已求解实例中学习高质量起点，以在有限时间内提升收入。",
+        "method": "方法以历史已求解NPP实例为训练数据，用启发式解作为标签训练图神经网络集成回归器，输入新实例的图结构与需求等信息并直接预测通行费向量作为种子；随后执行断点坐标搜索，对每个收费弧依次计算候选断点（包括0和由用户最短路切换产生的断点），用精确的跟随者最短路响应及乐观平局规则评估候选并迭代改进。搜索在多轮无改进、达到最大轮数或时间预算耗尽时停止，推理时间计入总预算。",
+        "result": "在200个公共基准实例上、包含推理的60秒预算下，学习得到的起点达到最佳已知收入的93.5%，比最强无学习基线高1.5个百分点；在两个训练中未见过的更大网络类别上优势扩大到3.2和3.6个百分点，其中一个类别的拓扑未出现在训练数据中，三项提升均统计显著。实验还表明，廉价启发式标签训练出的起点优于限时MILP标签，且高收入通行费向量通常集中在单一区域，因此点回归器已足够。",
+        "conclusion": "将GNN集成预测与断点坐标搜索结合，可在相同墙钟预算下为NPP提供有效的学习型热启动，尤其有利于更大规模和未见拓扑的实例；标签来源和回归器设计对最终解质量有重要影响。该方法依赖历史相似实例和有限时间内的推理与搜索，但整体上为重复求解NPP提供了一条实用且可复现的加速路径。",
+        "key_details": "关键实现包括：用强对偶单层MILP作为精确基线，并利用零通行费最短路计算收费上界G_kj与U_j以保持至少一个最优解；断点坐标搜索每次固定其他收费，只改变单个T_j，在有限断点集合上精确求解一维问题，并以完整通行费向量重新计算所有商品的最短路及乐观平局。实验在60秒总预算下与冷启动MILP、禁忌搜索、多起点搜索、随机种子和最近邻种子比较，并分析标签来源、学习器类型和训练集规模；局限在于方法面向重复或相似实例，性能受训练数据覆盖、标签质量和推理时间预算影响。"
+      },
+      "affiliations": [
+        "École nationale Supérieure d'Informatique (ESI)"
+      ],
+      "affiliations_text": "École nationale Supérieure d'Informatique (ESI)",
+      "score": 4.34094438255486,
+      "score_text": "4.3"
+    },
+    {
+      "id": "2612.35759v1",
+      "rank": 8,
+      "section": "deep",
+      "paper_id": "2026/12/23/261235759v1-development-and-field-evaluation-of-a-single-antenna-rtk-gnss-navigation-system-for-an-over-the-row-ugv-in-cotton-fields",
+      "source": "arxiv",
+      "title": "Development and Field Evaluation of a Single-Antenna RTK-GNSS Navigation System for an Over-the-Row UGV in Cotton Fields",
+      "authors": [
+        "Asifur Rahman",
+        "Hussein Gharakhani",
+        "John Wes Lowe",
+        "Jingdao Chen",
+        "Brian K. Pieralisi",
+        "Md Sazedur Rahman",
+        "Conner Wright"
+      ],
+      "authors_text": "Asifur Rahman, Hussein Gharakhani, John Wes Lowe, Jingdao Chen, Brian K. Pieralisi, Md Sazedur Rahman, Conner Wright",
+      "abstract": "Preharvest plastic contamination in cotton fields creates a need for autonomous ground vehicles capable of navigating crop rows and supporting robotic retrieval. This study developed and field-evaluated a single-antenna real-time kinematic global navigation satellite system (RTK-GNSS) navigation framework for a modified over-the-row unmanned ground vehicle (UGV). A controller combining cross-track error (XTE), the lateral deviation from the reference path, with proportional-derivative (PD) feedback, low-pass filtering (LPF), trajectory-derived heading feedback, steering constraints, and an adaptive-speed approach to predefined target positions (waypoints) was implemented. Straight-line guidance was evaluated on nominal 111 m reference paths at commanded speeds of 0.50, 0.75, and 1.00 m/s at Site A (gravel road) and Site B (cotton field). Waypoint navigation was evaluated at 4, 8, and 16 m spacing. The median absolute unfiltered (raw) XTE was 1.2 cm at Site A and 1.1 cm at Site B, with corresponding 95th-percentile errors of 5.5 and 3.5 cm, respectively. The mean radial waypoint acceptance distances, measured from the UGV position when the target was accepted to the commanded waypoint, were 13.8 cm at Site A and 13.5 cm at Site B, consistent with the predefined 15 cm arrival radius. The results demonstrate centimeter-scale RTK-GNSS-referenced lateral tracking and consistent target acceptance under the tested field conditions, providing a navigation foundation for subsequent integration with robotic plastic contaminant retrieval.",
+      "url": "http://arxiv.org/abs/2612.35759v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.35759v1",
+      "tldr": "This study developed and field-evaluated a single-antenna RTK-GNSS navigation system for a modified over-the-row UGV in cotton fields, achieving centimeter-scale lateral path tracking and consistent waypoint acceptance to support future robotic plastic-contaminant retrieval.",
+      "detailed_reading": {
+        "motivation": "棉花预收获阶段的塑料袋、地膜和包装物等塑料污染会混入籽棉并在加工中破碎，增加清理难度并降低纤维质量，因此需要能在棉行间自主导航并支持机器人回收的地面平台。现有研究多集中于无人机检测，针对过行式UGV在棉田中的专用导航系统开发与田间评估仍较少，本文旨在为后续塑料污染物回收提供厘米级导航基础。",
+        "method": "将Farm-ng Amiga改造为具有1.68 m内部高度和1.83 m内部宽度的过行式UGV，以NVIDIA Jetson Orin Nano运行导航算法，并通过Adafruit Feather M4经CAN总线向底盘发送速度和角速度指令；定位采用ArduSimple simpleRTK2B双频ZED-F9P基准站加车载单天线RTK-GNSS，约5 Hz接收NMEA GGA位置。导航以局部等距圆柱投影建立坐标，基于当前参考段计算有符号横向偏差XTE和参考航向，由连续GNSS位移估计运动航向（位移阈值0.08 m、最近不超过10个航向做圆均值），并将XTE与航向误差经PD反馈、低通滤波、角速度及角增量约束生成转向，同时结合航点到达/保持逻辑和自适应速度控制。田间在A点砾石路和B点棉田的约111 m参考直线上以0.50、0.75、1.00 m/s测试直线跟踪，并以4、8、16 m间距测试航点导航。",
+        "result": "未滤波原始XTE的中位绝对值在A点为1.2 cm、B点为1.1 cm，95分位误差分别为5.5 cm和3.5 cm；航点接受时的平均径向接受距离在A点为13.8 cm、B点为13.5 cm，与预设15 cm到达半径一致。结果表明在测试速度、路面和棉田条件下实现了厘米级横向跟踪与稳定的航点接受。",
+        "conclusion": "单天线RTK-GNSS结合XTE/航向PD反馈、低通滤波、转向约束和自适应速度，可在无IMU条件下为改造过行式UGV提供厘米级直线跟踪和一致的航点导航能力。该导航框架可作为后续集成机械臂和塑料污染物视觉检测回收系统的地面导航基础，但本研究未评估机械臂工作空间、结构载荷和作物接触性能。",
+        "key_details": "系统硬件包括Jetson Orin Nano、Feather M4 CAN桥接器、ArduSimple simpleRTK2B LR双频ZED-F9P基准站/流动站和单车载天线，NMEA GGA经USB以115200 baud传输并以约5 Hz记录，指令以JSON经串口发送且发送间隔0.1 s。控制实现包含局部等距圆柱坐标转换、活动参考段XTE计算、由连续位置位移估计运动航向、PD参数整定、低通滤波、角速度上限和每次更新角指令变化限制，以及航点接受与保持逻辑和自适应减速接近。关键局限是单天线航向由平移方向近似、无IMU且忽略滑移式底盘滑移；测试速度最高1.00 m/s、参考路径约111 m，定位标称精度为0.01 m+1 ppm CEP，实际性能受天线与天空可见性等田间条件影响。"
+      },
+      "affiliations": [
+        "Mississippi State University"
+      ],
+      "affiliations_text": "Mississippi State University",
+      "score": 4.161710941607187,
+      "score_text": "4.2"
+    },
+    {
+      "id": "2612.35751v1",
+      "rank": 9,
+      "section": "deep",
+      "paper_id": "2026/12/23/261235751v1-graph-informed-mlps-exploring-the-utility-verifiability-trade-off-in-graph-learning",
+      "source": "arxiv",
+      "title": "Graph-Informed MLPs: Exploring the Utility-Verifiability Trade-off in Graph Learning",
+      "authors": [
+        "Qinwen Ge",
+        "Ping He",
+        "Anne Tumlin",
+        "Soheil Kolouri",
+        "Taylor Johnson",
+        "Tyler Derr"
+      ],
+      "authors_text": "Qinwen Ge, Ping He, Anne Tumlin, Soheil Kolouri, Taylor Johnson, Tyler Derr",
+      "abstract": "Many real-world systems are inherently relational. Graph neural networks (GNNs) exploit these relationships to improve predictive utility, but their message-passing operations introduce dependencies that make formal verification computationally expensive or even infeasible. Conversely, conventional multilayer perceptrons (MLPs) are generally easier to verify but sacrifice predictive utility by ignoring graph structure. In this work, we investigate whether graph-informed MLPs can provide a favorable balance by retaining relational information without requiring message passing in the learned prediction architecture. We examine two complementary approaches: (i) GNN-to-MLP knowledge distillation, which transfers graph-informed knowledge through training, and (ii) graph feature precomputation, which decouples graph aggregation from learned nonlinear transformations. For the latter, we develop an exact projection-composition formulation that enables formal verification against perturbations of the original node features. Using CORA, we systematically evaluate predictive utility, certified robustness, and verification efficiency across five graph-learning benchmarks. Graph feature precomputation can substantially improve predictive utility while retaining efficient verification under localized perturbations. On CiteSeer, for example, SIGN achieves 71.8\\% accuracy with a 96.0\\% certified rate, compared with 55.2\\% accuracy for a conventional MLP. However, knowledge distillation provides substantial predictive improvements on four of the five benchmarks but yields lower certified rates than conventional MLPs at $\\varepsilon=0.01$, while all-node perturbations reveal significant verification challenges for SIGN arising from input dimensionality. These findings demonstrate that the benefits depend on how relational information is incorporated and the perturbations being verified.",
+      "url": "http://arxiv.org/abs/2612.35751v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.35751v1",
+      "tldr": "This paper investigates graph-informed MLPs using GNN-to-MLP knowledge distillation and graph feature precomputation to balance predictive utility with formal verifiability, finding that precomputed graph features can improve utility while preserving efficient verification under localized perturbations, though the trade-off depends on how relational information is incorporated and the perturbation scope.",
+      "detailed_reading": {
+        "motivation": "真实系统具有关系结构，GNN通过消息传递提升预测效用，但聚合依赖使形式化验证代价高昂甚至不可行；传统MLP易于验证却忽略图结构而损失效用。本文因此考察图信息MLP能否在不保留推理期消息传递的前提下，兼顾图感知预测效用与接近MLP的可验证性。",
+        "method": "研究两条互补路线：其一，GNN到MLP知识蒸馏，用图感知GCN教师训练仅接收节点或图级特征的MLP学生，学生损失为监督损失与温度缩放KL蒸馏项的加权组合，验证只作用于学生；其二，SIGN式图特征预计算，预先用归一化邻接、个性化PageRank和三角邻接的幂构造多分支算子库并拼接为输入，再交给MLP。为验证原始节点特征扰动，作者将选择并拼接预计算特征的线性投影P_i折入SIGN首层权重，形成作用于vec(X)的标准前馈网络，并使用CORA验证框架检查单标签和多标签预测保持规格。",
+        "result": "在CiteSeer上，SIGN取得71.8%准确率和96.0%认证率，而传统MLP准确率为55.2%，表明局部扰动下图特征预计算可显著提升效用并保持高效验证。知识蒸馏在五个基准中的四个显著提升预测性能，但在ε=0.01时认证率低于传统MLP；全节点扰动下SIGN因输入维度高而出现明显验证挑战。",
+        "conclusion": "图信息MLP是平衡预测效用与形式化验证成本的可行方向，但收益取决于关系信息的引入方式以及被验证扰动的范围：预计算图特征在局部扰动下较有优势，知识蒸馏更偏重预测提升却未必改善认证率，全节点扰动会暴露维度带来的验证瓶颈。",
+        "key_details": "实验覆盖ENZYMES、MalNet-Tiny、CiteSeer、ogbn-products和PPI，区分全节点与目标节点ℓ∞扰动，并对GCN考察结构扰动，使用参数匹配MLP控制模型容量并扫描SIGN的124种(p,s,t)配置；PPR参数α=0.05，SIGN拼接邻接、PPR和三角算子的幂。投影组合在数学上无损，但首层变为hidden×Nd，CiteSeer原始d=3703时约3GB，因此采用PCA降维；验证成本随原始特征维度和扰动范围增长，全节点扰动最多涉及Nd维，是主要局限。"
+      },
+      "affiliations": [
+        "Vanderbilt University"
+      ],
+      "affiliations_text": "Vanderbilt University",
+      "score": 4.000192098881421,
+      "score_text": "4.0"
+    },
+    {
+      "id": "2612.35755v1",
+      "rank": 10,
+      "section": "deep",
+      "paper_id": "2026/12/23/261235755v1-a-cuda-centric-fixed-radius-nearest-neighbor-implementation-for-point-clouds",
+      "source": "arxiv",
+      "title": "A CUDA-centric fixed-radius nearest-neighbor implementation for point clouds",
+      "authors": [
+        "Debashish Ratnam",
+        "Xiangyang Ju"
+      ],
+      "authors_text": "Debashish Ratnam, Xiangyang Ju",
+      "abstract": "Fixed-radius nearest-neighbor (FRNN) search is a basic operation in scientific computing and in graph-based machine learning, where it builds the neighborhood graph that downstream models operate on. Existing GPU implementations, such as the widely used uniform-grid FRNN library for PyTorch, are fast, but their performance degrades as the dimension grows. We present libFRNN, an exact, standalone C++/CUDA FRNN library that is substantially faster than this baseline on point clouds with ten to thirty dimensions and a large cap on the number of neighbors per point. Its kernels were optimized with an AI-driven workflow described in a companion paper. Here we describe the resulting implementation, including the application of a principal-axis basis to the uniform grid: a principal component analysis (PCA) rotation aligns the grid axes with the highest-variance directions. The rotation is used only to assign and prune grid cells, and distances are evaluated in the original coordinates, so the output remains exact. On simulated ATLAS Inner Tracker (ITk) events, libFRNN builds identical graphs with a median speedup of 2.98x (up to 3.5x) and reduces peak GPU memory by 44%. Disabling only the rotation makes it 1.43x slower on these events and 1.3-1.6x slower on synthetic inputs with 12 to 32 dimensions and at least $5\\times10^5$ points. On isotropic or uniform data, where no direction dominates, the rotation does not help; at 24 dimensions both grid libraries then scan nearly all points, and libFRNN is up to 1.2x slower than the original library at $10^5$ points and 1.2-1.8x faster at larger point counts. Below about $10^4$ points a tiled brute force is faster than either grid library. libFRNN can replace the original library in the graph-construction step of tracking pipelines based on graph neural networks (GNNs).",
+      "url": "http://arxiv.org/abs/2612.35755v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.35755v1",
+      "tldr": "This paper presents libFRNN, an exact standalone C++/CUDA fixed-radius nearest-neighbor library that uses a PCA-aligned uniform grid for cell assignment and pruning while evaluating distances in the original coordinates, achieving up to 3.5× faster graph construction and 44% lower peak GPU memory on simulated ATLAS ITk events for 10–30-dimensional point clouds.",
+      "detailed_reading": {
+        "motivation": "固定半径近邻（FRNN）搜索是科学计算与图基机器学习的基础操作，用于构建下游模型所依赖的邻域图（如Exa.TrkX粒子径迹重建中的候选图）。现有GPU实现（如PyTorch生态的uniform-grid FRNN）虽快，但在十到三十维、邻居数上限K较大的目标工作负载上性能明显退化，且网格法在高维下优势指数衰减，因此需要一个精确、独立、可替换建图步骤的高性能C++/CUDA实现。",
+        "method": "libFRNN是精确的独立C++/CUDA库，含可选Python绑定：在包围盒上构建均匀网格，用原子计数、Blelloch前缀和与计数排序把参考点和查询点按cell分块；对D>4用PCA旋转（每次调用在参考点上以双精度累加协方差、设备端单线程Jacobi求特征向量）选取四个最高方差主轴作为网格轴，仅用于cell分配与剪枝——以网格坐标下的最小距离下界跳过cell，最终距离仍在原始坐标的全部D维上计算以保证精确性。候选筛选采用混合堆/插入策略，配合按维度重排的早期拒绝、结构数组（SoA）布局、__ldg和__restrict__，并输出紧凑int64边表[2×E]；API提供同步、常驻设备与流异步入口及可复用workspace，Python侧有NumPy接口和用CUDA张量的PyTorch适配器。kernel优化由伴随论文中的AI驱动工作流完成，PCA网格轴与__ldg/__restrict__由作者选定。",
+        "result": "在仿真的ATLAS ITk事件上，libFRNN构建出与非旋转版本完全相同的图，中位加速2.98倍（最高3.5倍），峰值GPU内存降低44%；关闭PCA旋转会使ITk事件变慢1.43倍，在12–32维、至少5×10^5点的合成数据上变慢1.3–1.6倍。留一消融显示PCA网格轴是最大单项增益（ITk上1.43倍；开发事件117.8ms→80.9ms，31.3%），早期维度重排拒绝为1.21倍。但在各向同性/均匀数据上旋转无益：24维时两个网格库都几乎扫描全部点，libFRNN在10^5点时最多慢1.2倍、更大点数时快1.2–1.8倍；约10^4点以下分块暴力搜索比两种网格库都快。PCA拟合开销计入计时，12维约1.3ms、24维约6.4ms。",
+        "conclusion": "libFRNN在十到三十维、K上限较大且数据存在主导方差方向的点云上显著快于原FRNN且输出精确，可直接替换GNN跟踪流水线中的建图步骤。其收益来源于把方差集中到被网格化的四根轴而非降维：ITk嵌入谱平坦，前四个主成分仅占约53%方差，却已高于任意四个原始坐标。但其适用性受数据分布与半径限制：各向同性高维数据上旋转无益，极小规模时暴力搜索更快，且网格法在维数增大时退化与最坏情况二次复杂度的固有局限依然存在。",
+        "key_details": "网格边长δ=max(r/2, max_a E_a/R_max)，R_max=64限制每轴cell数，半径应为网格间距的整数倍；原实现仅网格化前三个坐标，libFRNN对D>4网格化四个PCA主轴，剪枝用网格坐标部分平方距离作为完整距离下界，距离接受从不发生在旋转坐标系中。近邻选择确定性地按平方距离取top-K、平局按目标索引，半径包含边界，同集查询可输出去重无向边，输出边按源分组但源内目标顺序不保证。原FRNN返回稠密[B,N,K]张量并依赖PyTorch，libFRNN改为紧凑边表并为实际度而非K分配内存。实验在A100-SXM4-40GB上经PyTorch适配器运行，两次重复中位差2.2%；PyTorch适配器每次调用同步一次读取边数并新分配workspace。局限性包括PCA求解的开销（24维约6.4ms）、旋转对均匀/各向同性数据无效、高维退化到近O(N^2)，以及近似方法（LSH）虽可扩展但不保证完整性。"
+      },
+      "affiliations": [
+        "University of California, Berkeley",
+        "Lawrence Berkeley National Laboratory"
+      ],
+      "affiliations_text": "University of California, Berkeley, Lawrence Berkeley National Laboratory",
+      "score": 3.9904771352938933,
+      "score_text": "4.0"
+    },
+    {
+      "id": "2612.35715v1",
+      "rank": 1,
+      "section": "quick",
+      "paper_id": "2026/12/23/261235715v1-hamp-hessian-aware-automatic-mixed-precision-qat-for-resource-constrained-ai-systems",
+      "source": "arxiv",
+      "title": "HAMP: Hessian Aware Automatic Mixed Precision QAT for Resource Constrained AI Systems",
+      "authors": [
+        "Abhijeet Manoj Pal",
+        "Adithya Thonse",
+        "Manu Mathew"
+      ],
+      "authors_text": "Abhijeet Manoj Pal, Adithya Thonse, Manu Mathew",
+      "abstract": "Resource constrained AI Systems require aggressive model compression while preserving accuracy. Existing quantization methods are ill suited for this setting. Post Training Quantization (PTQ) fails on small, domain-specific datasets which are prevalent in microcontroller (MCUs) applications. Uniform Quantization Aware Training (QAT) assigns identical bitwidths to all layers regardless of sensitivity. This causes catastrophic accuracy loss on regression tasks and models are not compressed as they could have been. We present HAMP, a fully automatic, deterministic, Hessian aware mixed precision QAT pipeline that assigns hardware constrained bitwidths per layer. It uses a greedy algorithm and automatically selects the target average bitwidth using a binary search over calibration runs. On a regression task, HAMP recovers model performance where uniform 8-bit QAT fails completely (R$^2$: -172 to 0.99). It also achieves 1.03x-1.73x faster inference over uniform 8-bit QAT and 1.3x-5.5x SRAM reduction over float32 baselines for classification datasets. It is validated across 23 datasets spanning classification, regression, anomaly detection and forecasting on commercially available MCU devices. It is also benchmarked at MLPerf Tiny benchmark datasets.",
+      "url": "http://arxiv.org/abs/2612.35715v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.35715v1",
+      "tldr": "HAMP is a fully automatic, deterministic Hessian-aware mixed-precision QAT pipeline that assigns hardware-constrained per-layer bitwidths via greedy sensitivity-based allocation and binary-search calibration, enabling accurate, compressed, and faster MCU deployment across classification, regression, anomaly detection, and forecasting tasks.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Texas Instruments"
+      ],
+      "affiliations_text": "Texas Instruments",
+      "score": 3.952827945953754,
+      "score_text": "4.0"
+    },
+    {
+      "id": "2612.35557v1",
+      "rank": 2,
+      "section": "quick",
+      "paper_id": "2026/12/23/261235557v1-digital-twins-for-manufacturing-machine-tools-architecture-and-validation-principles",
+      "source": "arxiv",
+      "title": "Digital Twins for Manufacturing Machine Tools: Architecture and Validation Principles",
+      "authors": [
+        "Abhishek Hanchate",
+        "Vaishnavi Garudkar",
+        "Alice Queiroz",
+        "Pranav Sundar",
+        "Satish T. S. Bukkapatnam"
+      ],
+      "authors_text": "Abhishek Hanchate, Vaishnavi Garudkar, Alice Queiroz, Pranav Sundar, Satish T. S. Bukkapatnam",
+      "abstract": "Digital twins (DTs) are increasingly used for prediction, monitoring, optimization, and risk-aware decision-making in manufacturing, yet machine-level credibility requirements are often implicit. This paper develops a purpose-dependent architecture, derivation pathway, and validation framework for DTs of manufacturing machine tools. DTs are distinguished from simulations, digital emulators, and digital shadows through physical-asset linkage, automated information flow, state updating, and decision consequence. A machine-tool DT is formulated as a cyber-physical system linking the physical counterpart, sensing, heterogeneous virtual representations, decision and control functions, uncertainty, and intended-use-specific credibility requirements. Derivation strategies for closed- and open-architecture controllers are followed by four validation dimensions: kinematic, electromechanical, structural-dynamic, and process-machine interaction fidelity. The framework is demonstrated on an instrumented Langmuir Systems MR-1 computer numerical control platform. Across six trajectory families, mean planar root-mean-square errors range from 0.37 to 1.10 mm, with 63%-88% of samples within 0.10 mm. A modified Fourier Maximum Modulus Test (FMMT), a function-level hypothesis test, rejects the nominal DT for one steady-state kinematic run but does not reject the feedback-corrected and nuisance-aligned DT. Electrical-current comparisons at four feed settings show agreement in one to three dominant spectral peaks, while amplitude, waveform, and broadband discrepancies remain because the DT omits the idle-condition baseline. The results support initial kinematic credibility and partial frequency-domain electromechanical evidence. Structural-dynamic, process-coupled, cybersecurity, and adaptive-control claims remain outside the present credibility envelope.",
+      "url": "http://arxiv.org/abs/2612.35557v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.35557v1",
+      "tldr": "This paper proposes a purpose-dependent cyber-physical architecture and validation framework for manufacturing machine-tool digital twins—distinguishing them from simulations, emulators, and digital shadows and assessing kinematic and electromechanical fidelity—and demonstrates it on an instrumented CNC platform while explicitly defining the resulting credibility envelope.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Texas A&M University"
+      ],
+      "affiliations_text": "Texas A&M University",
+      "score": 3.924348316614419,
+      "score_text": "3.9"
+    },
+    {
+      "id": "2612.35689v1",
+      "rank": 3,
+      "section": "quick",
+      "paper_id": "2026/12/23/261235689v1-continuous-force-torque-sensor-bias-estimation-integrated-with-payload-identification",
+      "source": "arxiv",
+      "title": "Continuous Force-Torque Sensor Bias Estimation Integrated With Payload Identification",
+      "authors": [
+        "Philippe Nadeau",
+        "Miguel Angel Rogel Garcia",
+        "Jonathan Kelly"
+      ],
+      "authors_text": "Philippe Nadeau, Miguel Angel Rogel Garcia, Jonathan Kelly",
+      "abstract": "Force-torque (FT) sensing is critical for precise, contact-rich robotic applications. Six-axis FT sensors are commonly attached to the wrist of robot manipulators to measure the external wrenches acting on the robot end-effector. However, FT sensors exhibit a bias that drifts over time due to thermal and mechanical stresses, among other factors. The bias is commonly modelled as a constant offset, although this assumption does not hold for long-duration tasks. We propose a framework that continuously estimates the FT sensor bias, its drift, and the payload inertial parameters from estimated sensor motion. We validate our framework in simulation and on real hardware, including two real robots and three FT data sources. Our experimental results demonstrate that the gripper and object inertial parameters can be identified simultaneously, with both the sensor kinematics estimator and the bias-payload estimator being essential for accurate identification. We provide open-source ROS 2 packages of our framework's implementation at http://tiny.cc/ft_unbias.",
+      "url": "http://arxiv.org/abs/2612.35689v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.35689v1",
+      "tldr": "This paper proposes a framework that continuously estimates force-torque sensor bias, its drift, and the inertial parameters of the gripper and grasped payload from estimated sensor motion, validated in simulation and on real robots with open-source ROS 2 packages.",
+      "detailed_reading": null,
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 3.635168222117164,
+      "score_text": "3.6"
+    },
+    {
+      "id": "2612.35575v1",
+      "rank": 4,
+      "section": "quick",
+      "paper_id": "2026/12/23/261235575v1-csforge-towards-autonomous-construction-of-verifiable-environments-for-computer-science-research-agents",
+      "source": "arxiv",
+      "title": "CSForge: Towards Autonomous Construction of Verifiable Environments for Computer Science Research Agents",
+      "authors": [
+        "Shumin Wang",
+        "Yuexiang Xie",
+        "Xiaomeng Chu",
+        "Zhiqiang Wei",
+        "Ruohan Li",
+        "Yaliang Li",
+        "Yanyong Zhang"
+      ],
+      "authors_text": "Shumin Wang, Yuexiang Xie, Xiaomeng Chu, Zhiqiang Wei, Ruohan Li, Yaliang Li, Yanyong Zhang",
+      "abstract": "LLM-based agents are increasingly being developed for end-to-end computer science research (CSR), with further progress depending on reliable environments that can be constructed at scale to support their evaluation and improvement. Existing studies provide essential resources for evaluating research agents, but converting these resources into executable tasks remains challenging, as research objectives, experimental constraints, and evaluation protocols should be made explicit. We introduce CSForge, an automated pipeline that transforms published research papers and their released artifacts into verifiable CSR environments through three stages: paper filtering, task synthesis, and environment deployment. Drawing on human research experience, CSForge formulates structured research tasks and refines their evaluation protocols through iterative attack-and-repair to address shortcut solutions. It then reproduces reference experiments and constructs executable environments, checking their consistency with the source artifacts, reported findings, and repeated runs. Across sampled filter-passing papers from seven CS subfields, 86.8% of construction attempts yield executable environments, and 80.0% yield environments that pass human quality review. Experiments with six frontier models show that, even with access to baseline methods and executable environments, current agents struggle to consistently match or improve upon baseline performance. These findings highlight persistent limitations in research-agent performance across real research tasks and point to opportunities for further improvement. We would like to publicly release the complete CSForge pipeline and the resulting environment dataset to support further research.",
+      "url": "http://arxiv.org/abs/2612.35575v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.35575v1",
+      "tldr": "CSForge is an automated three-stage pipeline that converts published computer science papers and their artifacts into verifiable executable research environments, achieving 86.8% executable and 80.0% human-approved environments while showing that current frontier LLM agents still struggle to consistently match or improve baseline performance on real research tasks.",
+      "detailed_reading": null,
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 3.5374913017161234,
+      "score_text": "3.5"
+    },
+    {
+      "id": "2612.35577v1",
+      "rank": 5,
+      "section": "quick",
+      "paper_id": "2026/12/23/261235577v1-language-model-agents-trained-on-expert-analyses-reconstruct-coherent-x-ray-diffraction-data",
+      "source": "arxiv",
+      "title": "Language-model agents trained on expert analyses reconstruct coherent X-ray diffraction data",
+      "authors": [
+        "David Simonne",
+        "Ewen Bellec",
+        "Vincent Favre-Nicolin",
+        "Tobias U. Schülli",
+        "Ericmoore Jossou",
+        "Sayantan Mondal",
+        "Steven J. Leake"
+      ],
+      "authors_text": "David Simonne, Ewen Bellec, Vincent Favre-Nicolin, Tobias U. Schülli, Ericmoore Jossou, Sayantan Mondal, Steven J. Leake",
+      "abstract": "Coherent X-ray diffraction imaging techniques map strain inside crystals with nanometer spatial resolution, but analyses rely on expert-guided non-convex phase retrieval procedures, where each dataset requires careful tuning of algorithm chains and candidate solutions. Here we show that training supplies judgement to language-model agents, reaching expert results via skills, robust procedures distilled from supervised analyses. Trained at the ESRF beamline ID01, an agent reconstructs complete coherent diffraction imaging datasets, where the expert's own sequence of algorithms without per-scan decisions solved only a quarter of the strained scans. A fresh agent given only the skills repeated the analysis from scratch and, on the scans it solved, matched the expert's fine-tuned results nearly as closely as the trained agent, with 14.6 GPU-hours against 112 for the whole training analysis. The agent now runs for the beamline's users, and their feedback extends its skills.",
+      "url": "http://arxiv.org/abs/2612.35577v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.35577v1",
+      "tldr": "Training language-model agents on expert-distilled skills enables them to autonomously reconstruct coherent X-ray diffraction data at expert level—including strongly strained crystals where fixed recipes fail—with a fresh skills-only agent reproducing the analysis blind at a fraction of the computational cost.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Massachusetts Institute of Technology",
+        "ESRF"
+      ],
+      "affiliations_text": "Massachusetts Institute of Technology, ESRF",
+      "score": 3.5055158028209323,
+      "score_text": "3.5"
+    },
+    {
+      "id": "2612.35675v1",
+      "rank": 6,
+      "section": "quick",
+      "paper_id": "2026/12/23/261235675v1-building-activity-representations-with-pascal-coded-signatures",
+      "source": "arxiv",
+      "title": "Building Activity Representations with Pascal-Coded Signatures",
+      "authors": [
+        "Erlend Aune",
+        "Fabian N. Harang"
+      ],
+      "authors_text": "Erlend Aune, Fabian N. Harang",
+      "abstract": "Activity recordings combine static postures that persist across a window, transient movements distinguished by the ordering and spacing of displacements, and periodic motions concentrated in characteristic frequency bands. When such sequences are represented by path signatures for a linear readout, we ask what each discrete increment should represent and how to expose spacing across time steps or frequency bins without increasing truncation depth. We study a polynomial lift that weights copies of each increment by polynomials in its index before path accumulation, using a normalized Pascal basis. At depth two, the signed area between constant and linearly weighted copies sums products of increments over ordered pairs, weighted by their index separation, exposing movement spacing in time and recovering one quarter of the Gini mean difference on normalized power spectra. We develop the lift's basis and shift algebra, connecting binomial shift equivariance and twisted Chen concatenation to canonical QR orthogonalization and position-only Volterra signatures. We relate the lift to higher-depth ordinary signatures through a depth-three collision under simultaneous clock interpolation and an exact scalar staircase projection through depth $2P-1$ for $P$ polynomial copies. We also show why algebraic span alone does not determine regularized linear predictions. In exploratory experiments on the official subject-disjoint UCI HAR split, a 368-feature linear ridge model combining coded temporal and spectral logsignatures with scale and geometric summaries achieves 98.03% accuracy, essentially matching a 708-feature depth-four staircase control (98.00%). Additional studies on NATOPS gestures, eight-subject DSADS transfer, and single-thread CPU runtime examine how channel interactions, feature width, and regularization govern empirical behavior.",
+      "url": "http://arxiv.org/abs/2612.35675v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.35675v1",
+      "tldr": "The paper introduces a Pascal-coded polynomial lift of path-signature increments that, at depth two, exposes temporal and spectral spacing through index-separation-weighted signed areas, and shows theoretically and empirically that compact linear ridge models using these coded signatures can match deeper ordinary-signature controls on activity-recognition benchmarks.",
+      "detailed_reading": null,
+      "affiliations": [
+        "BI Norwegian Business School",
+        "Norwegian University of Science and Technology (NTNU)",
+        "Cognite",
+        "Simula Research Laboratories"
+      ],
+      "affiliations_text": "BI Norwegian Business School, Norwegian University of Science and Technology (NTNU), Cognite, Simula Research Laboratories",
+      "score": 3.496872056697065,
+      "score_text": "3.5"
+    },
+    {
+      "id": "2612.35687v1",
+      "rank": 7,
+      "section": "quick",
+      "paper_id": "2026/12/23/261235687v1-extending-kernel-fusion-of-dynamic-shapes-in-pytorch",
+      "source": "arxiv",
+      "title": "Extending Kernel Fusion of Dynamic Shapes in PyTorch",
+      "authors": [
+        "Joshveer Grewal",
+        "Cyrus Desai",
+        "Eric Ni",
+        "Sam Desai"
+      ],
+      "authors_text": "Joshveer Grewal, Cyrus Desai, Eric Ni, Sam Desai",
+      "abstract": "Machine learning workloads frequently encounter variable sequence lengths, batch sizes, and image resolutions. While PyTorch's torch.compile supports these dynamic shapes through symbolic dimensions, TorchInductor often generates more kernels than it does for equivalent static shapes, increasing memory traffic and kernel launch overhead. We traced these missed fusions and organized our fixes into a four-category taxonomy: equalities the compiler had already recorded but did not use, equalities that hold only for some inputs, operations that a shape fact proves trivial, and supporting infrastructure. For the first category, every fusion decision now goes through one check that consults the recorded shape facts. For the second, the scheduler guards the most profitable blocked fusion and keeps the unfused graph as a fallback. All 26 shape-proven rewrites reduced the number of Metal launches on an Apple M5, with speedups of up to $9.17\\times$, and 23 of them also shortened compilation. On NVIDIA A40 and RTX PRO 6000 Blackwell GPUs, splitting a normalized tensor into attention heads ran $1.17$--$1.30\\times$ faster for a medium-sized input tensor, and up to $2.32\\times$ faster for a large input tensor size on Blackwell.",
+      "url": "http://arxiv.org/abs/2612.35687v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.35687v1",
+      "tldr": "This paper extends kernel fusion for dynamic shapes in PyTorch’s TorchInductor by using recorded symbolic shape facts, guarding speculative shape equalities with safe fallbacks, and adding shape-proven rewrites, reducing generated kernels and achieving speedups of up to 9.17× on Apple Metal and up to 2.32× on NVIDIA GPUs.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of Michigan"
+      ],
+      "affiliations_text": "University of Michigan",
+      "score": 3.410297264770994,
+      "score_text": "3.4"
+    },
+    {
+      "id": "2612.35743v1",
+      "rank": 8,
+      "section": "quick",
+      "paper_id": "2026/12/23/261235743v1-arva-evaluating-geographic-robustness-in-earth-observation-foundation-models-for-agricultural-deployment",
+      "source": "arxiv",
+      "title": "ARVA: Evaluating Geographic Robustness in Earth-Observation Foundation Models for Agricultural Deployment",
+      "authors": [
+        "Akshith Garapati",
+        "Rajiv Ranjan",
+        "Dharmendra Saraswat",
+        "David I. Inouye"
+      ],
+      "authors_text": "Akshith Garapati, Rajiv Ranjan, Dharmendra Saraswat, David I. Inouye",
+      "abstract": "Earth-observation foundation models (EOFMs) are commonly evaluated with lightweight probes over frozen representations. Their geographic generalization is typically summarized by a single in-distribution to out-of-distribution (ID-OOD) gap, from a probe trained on source regions and tested on a held-out region. This gap depends on evaluation design and cannot tell deployers how to recover from a transfer failure. We introduce ARVA (Agricultural Robustness across Varied Areas), a protocol that scores probes on the same target-region test examples under three label scenarios: source labels only, a fixed budget mixing source and target labels, and target labels only. It also varies how held-out regions are defined, reports every region, and compares each EOFM representation with raw satellite inputs. We show that the ID-OOD gap misses key aspects of what a deployer needs. Target-region labels improve every setting, and replacing a quarter of a fixed label budget with them gains 1.6-14.8 points on four benchmarks and 7.1-17.7 on a fifth. The ID-OOD gap only partly predicts these gains. Beyond labels, the split definition moves scores by up to 20 points, benchmark averages hide near-zero regional performance, and learned representations do not consistently outperform raw inputs. We release ARVA's splits, cached embeddings, and evaluation harness.",
+      "url": "http://arxiv.org/abs/2612.35743v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.35743v1",
+      "tldr": "The paper introduces ARVA, a multi-scenario evaluation protocol for geographic robustness of Earth-observation foundation models in agriculture, showing that standard ID–OOD gaps miss deployment-critical effects of target-region labels, split definitions, and regional variation, while learned representations do not consistently outperform raw satellite inputs.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Purdue University",
+        "Plaksha University"
+      ],
+      "affiliations_text": "Purdue University, Plaksha University",
+      "score": 3.3478173142945873,
+      "score_text": "3.3"
+    },
+    {
+      "id": "2612.35534v1",
+      "rank": 9,
+      "section": "quick",
+      "paper_id": "2026/12/23/261235534v1-tiaoqi-a-solved-game-as-exact-ground-truth-for-concept-discovery-and-its-validators",
+      "source": "arxiv",
+      "title": "TiaoQi: A Solved Game as Exact Ground Truth for Concept Discovery and Its Validators",
+      "authors": [
+        "David Y. Liu"
+      ],
+      "authors_text": "David Y. Liu",
+      "abstract": "Concept-discovery methods return features with names, and the field validates a name against the model, its activations or human labels, never against whether the concept is true. A strongly solved game supplies that ground truth: every position has an exact value, so a claimed concept can be checked against it, and so can the test that validated it. We introduce TiaoQi, a benchmark on Chinese checkers that, to our knowledge, is the first to check every concept claim about a network against exact truth, and the first to use the same truth to grade its own tests, by measuring how often they pass a random direction and how often a passing feature passes again. On it, a standard sparse-autoencoder pipeline returns few but real causal handles on the network's moves: 39-62 features per agent whose overwriting moves the network's play as the concept predicts, where random directions would pass 0-3.8 times under the same rule. The handles fall on the positions of concepts that players of the game name, the features returned for a concept are needed for play as a set, and the count holds across seeds, layers, positions, dictionaries and rule variants. The same truth grades four of the field's validation practices. A control that shuffles the labels passes every dictionary we graded, while a random direction fired at the same rate does not. A pass rule that scores a feature by how it moves the network's value estimate, a common readout, lets 1.8% to 5.5% of random directions through. A single feature's label survives a fresh draw of controls about half the time, so claims belong at the level of counts. What a probe can read from the network and what the network's play uses come apart in both directions.",
+      "url": "http://arxiv.org/abs/2612.35534v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.35534v1",
+      "tldr": "TiaoQi introduces a strongly solved Chinese-checkers benchmark providing exact ground truth to validate both concept-discovery claims and their validation tests, showing that a standard sparse-autoencoder pipeline recovers a few genuine causal handles on network play while several common validation practices prove unreliable.",
+      "detailed_reading": null,
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 3.301246812077006,
+      "score_text": "3.3"
+    },
+    {
+      "id": "2612.35753v1",
+      "rank": 10,
+      "section": "quick",
+      "paper_id": "2026/12/23/261235753v1-unbiased-covariance-biased-spectrum-sampling-in-spectral-regularization",
+      "source": "arxiv",
+      "title": "Unbiased Covariance, Biased Spectrum: Sampling in Spectral Regularization",
+      "authors": [
+        "Fariborz Taherkhani",
+        "Rohola Zandie",
+        "Farhan Khodaee"
+      ],
+      "authors_text": "Fariborz Taherkhani, Rohola Zandie, Farhan Khodaee",
+      "abstract": "Spectral regularizers act on minibatches, but their intended target may be the covariance of an entire molecular library. Repeated activity measurements create unequal state inclusion probabilities, and even an unbiased covariance estimate can yield a biased spectral slope. We specialize finite-population covariance analysis to derive an exact sampling variance and sufficient bounds for log-rank slopes and losses, and construct populations with identical covariance but opposite slope biases. A local curvature expansion identifies the term canceled by two-size extrapolation; at one molecular checkpoint, this retrospective diagnostic reduces absolute slope discrepancy from 0.0300 to 0.0060. In a potency regressor with separate activity-row and uniform-state streams, five paired runs reduce the full-state exponent's standard deviation from 0.0668 to 0.0095, while primary scaffold-held-out RMSE changes from 0.9003 to 0.8953 (nominal paired 95% interval for the change: [-0.0116, 0.0016]) and all-row RMSE increases by 0.0018. These results support geometric control on one molecular split; they do not establish a predictive benefit or a training guarantee from the fixed-checkpoint theory.",
+      "url": "http://arxiv.org/abs/2612.35753v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.35753v1",
+      "tldr": "The paper shows that even unbiased minibatch covariance estimates can produce biased spectral regularization slopes because eigendecomposition and log-rank fitting are nonlinear, and that separating uniform molecular-state sampling from activity-row sampling reduces spectral variability, though it does not establish a clear predictive benefit.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Absentia Labs"
+      ],
+      "affiliations_text": "Absentia Labs",
+      "score": 3.2550547616859498,
+      "score_text": "3.3"
+    },
+    {
+      "id": "2612.35717v1",
+      "rank": 11,
+      "section": "quick",
+      "paper_id": "2026/12/23/261235717v1-generalized-conservative-confidence-bounds-for-the-reliability-of-software-based-systems-with-different-operational-and-test-profiles",
+      "source": "arxiv",
+      "title": "Generalized conservative confidence bounds for the reliability of software-based systems with different operational and test profiles",
+      "authors": [
+        "Peter Bishop",
+        "Andrey Povyakalo"
+      ],
+      "authors_text": "Peter Bishop, Andrey Povyakalo",
+      "abstract": "Assessment of reliability of software-based systems is a critical component of industrial PSA/PRA. The paper presents a substantial generalization of the interval reliability estimate method for a new operational profile that was published earlier. The generalization comprises three conservative estimation algorithms that are applicable given different constraints on the type of prior operational experience that is available. These algorithms eliminate the need for numerical optimization and/or statistical simulation to derive a bound. In addition, the algorithms are applicable whether or not failures were observed in past operation. These estimation methods were validated with numerical simulation using known failure rates and a range of different test and operational profiles. A comparison of the confidence bound estimates showed that the least conservative estimates were produced using a projection method for mapping prior usage observations to the new profile. The results from the new estimation method are consistent with earlier research where a conservative bound was derived for new operational profile when zero failures are observed.\n  This method could enable prior operating experience data to be reused to estimate reliability for any new operational context.",
+      "url": "http://arxiv.org/abs/2612.35717v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.35717v1",
+      "tldr": "This paper presents three conservative analytic algorithms that generalize confidence-bound estimation for software reliability across different operational and test profiles, enabling prior operating experience—even when failures were observed—to be reused to bound reliability in a new operational context without numerical optimization or simulation.",
+      "detailed_reading": null,
+      "affiliations": [
+        "City St George's, University of London"
+      ],
+      "affiliations_text": "City St George's, University of London",
+      "score": 3.173848537527827,
+      "score_text": "3.2"
+    },
+    {
+      "id": "2612.35532v1",
+      "rank": 12,
+      "section": "quick",
+      "paper_id": "2026/12/23/261235532v1-organ-system-representation-learning-for-interpretable-pre-operative-mortality-prediction",
+      "source": "arxiv",
+      "title": "Organ-System Representation Learning for Interpretable Pre-operative Mortality Prediction",
+      "authors": [
+        "Thrisha Rajkumar",
+        "James Pope",
+        "Natalie Blencowe",
+        "Yuki Ng"
+      ],
+      "authors_text": "Thrisha Rajkumar, James Pope, Natalie Blencowe, Yuki Ng",
+      "abstract": "Representation learning can compress complex clinical records into a single patient embedding for downstream tasks such as mortality prediction. The problem is that the learned features have no obvious clinical meaning, making it difficult for clinicians to tell why a model predicts high or low risk for an individual patient. We extend this approach by organising pre-operative data into eight organ systems and using a shared transformer to learn a separate embedding for each system through self-supervised pretraining. We then fine-tune the model to predict in-hospital death within 30 days of the last recorded operation, combining the embeddings with whole-patient information so that clinicians can inspect how each system raises or lowers the predicted risk. In the full INSPIRE cohort of 99,886 patients, the model achieved an AUROC of 0.918 and an area under the precision-recall curve (AUPRC) of 0.353 on 19,978 held-out patients. It outperformed ASA and NEWS2 individually, but the difference in AUPRC compared with seven-variable logistic regression was not statistically significant (paired difference +0.027, 95% CI -0.068 to +0.117). In a mortality-enriched subset of 10,942 patients, an earlier model version produced additive terms that summed exactly to the prediction logit. However, two organ-system terms were more sensitive to other systems' inputs than to their own. This work introduces a way to structure learned patient representations around clinically recognisable organ systems and tests how faithfully the resulting contributions reflect each system's inputs.",
+      "url": "http://arxiv.org/abs/2612.35532v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.35532v1",
+      "tldr": "The paper proposes an organ-system-structured transformer that learns interpretable per-system patient embeddings for pre-operative 30-day in-hospital mortality prediction, achieving AUROC 0.918 on the INSPIRE cohort while decomposing risk into organ-system contributions, though some contributions are not reliably specific to their own organ inputs.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of Bristol",
+        "University Hospitals Bristol and Weston NHS Foundation Trust",
+        "Bristol Medical School"
+      ],
+      "affiliations_text": "University of Bristol, University Hospitals Bristol and Weston NHS Foundation Trust, Bristol Medical School",
+      "score": 3.1738218412497354,
+      "score_text": "3.2"
+    },
+    {
+      "id": "2612.35569v1",
+      "rank": 13,
+      "section": "quick",
+      "paper_id": "2026/12/23/261235569v1-differentiable-thermal-proxies-for-face-to-face-3d-placement-with-pinn-audit",
+      "source": "arxiv",
+      "title": "Differentiable Thermal Proxies for Face-to-Face 3D Placement with PINN Audit",
+      "authors": [
+        "Xiao Wang"
+      ],
+      "authors_text": "Xiao Wang",
+      "abstract": "Face-to-face (F2F) three-dimensional integration im- proves interconnect density yet suffers severe vertical thermal coupling. Conventional global placement (GP) algorithms primar- ily optimize half-perimeter wirelength (HPWL) and cell density, whereas rigorous thermal verification is delayed until place- ment converges completely. After placement convergence, cell relocation can hardly eliminate concentrated thermal hotspots. To tackle this bottleneck, we embed a differentiable thermal proxy into the 3D global placement (GP3D) pipeline. We further propose a decoupled 3D PINN as the post-placement thermal evaluator, using identical die-level heat-source maps for audit. We perform extensive experiments on four standard OpenROAD benchmark circuits. The experimental results indicate that the proposed thermal proxy dynamically reshapes thermal hotspot distributions during placement iterations. HPWL after detailed placement (DP) can be reduced by up to 32%. Meanwhile, the chip 95-percentile temperature Tp95 and peak temperature Tmax characterized by the 3D PINN decrease by a maximum of 18%",
+      "url": "http://arxiv.org/abs/2612.35569v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.35569v1",
+      "tldr": "The paper proposes embedding a differentiable thermal proxy into face-to-face 3D global placement and using a decoupled 3D PINN for post-placement thermal audit, enabling up to 32% post-detailed-placement HPWL reduction and up to 18% lower peak and 95th-percentile temperatures.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Hong Kong Applied Science and Technology Research Institute (ASTRI)"
+      ],
+      "affiliations_text": "Hong Kong Applied Science and Technology Research Institute (ASTRI)",
+      "score": 3.0645155596747875,
+      "score_text": "3.1"
+    },
+    {
+      "id": "2612.35558v1",
+      "rank": 14,
+      "section": "quick",
+      "paper_id": "2026/12/23/261235558v1-stellar-3d-a-structured-thermal-and-warpage-aware-llm-aided-floorplanning-framework-for-3d-ics",
+      "source": "arxiv",
+      "title": "STELLAR-3D: A Structured Thermal- and Warpage-aware LLM-aided Floorplanning Framework for 3D ICs",
+      "authors": [
+        "Haotian Lu",
+        "Jincong Lu",
+        "Shanmukh Racha",
+        "Sheldon X. -D. Tan"
+      ],
+      "authors_text": "Haotian Lu, Jincong Lu, Shanmukh Racha, Sheldon X. -D. Tan",
+      "abstract": "As technology nodes continue to scale, 3D ICs offer compelling advantages over conventional 2D ICs in power efficiency and performance. However, 3D integration introduces strong cross-tier coupling and complex multi-physics interactions, making reliability-aware floorplanning substantially more challenging than its 2D counterpart. In particular, reliability metrics such as hotspot temperature and thermal warpage often compete with conventional floorplanning objectives, necessitating careful trade-offs under expensive multi-physics evaluations. In this paper, we present STELLAR-3D, an LLM-aided closed-loop optimization framework for reliability-aware 3D IC floorplanning that considers coupled multi-physics effects, including hotspot temperature and thermal warpage. STELLAR-3D employs an LLM agent to intelligently generate candidate floorplan modifications and leverages efficient and accurate evaluators to provide quantitative feedback on both reliability and design objectives such as HPWL and legality, enabling iterative refinement toward improved reliability while maintaining competitive design quality. Numerical experiments on multiple benchmarks show that STELLAR-3D improves reliability metrics on small-to-moderate-scale circuits, reducing hotspot temperature and thermal warpageby 3.8% and 3.6%, respectively, while incurring an average HPWL overhead of 9%.",
+      "url": "http://arxiv.org/abs/2612.35558v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.35558v1",
+      "tldr": "STELLAR-3D is an LLM-aided closed-loop 3D IC floorplanning framework that uses an LLM agent and quantitative multi-physics evaluators to iteratively refine placements for reduced hotspot temperature and thermal warpage while maintaining competitive HPWL, achieving 3.8% and 3.6% reliability improvements with about 9% average HPWL overhead.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of California, Riverside"
+      ],
+      "affiliations_text": "University of California, Riverside",
+      "score": 2.9316440551965317,
+      "score_text": "2.9"
+    },
+    {
+      "id": "2612.35561v1",
+      "rank": 15,
+      "section": "quick",
+      "paper_id": "2026/12/23/261235561v1-enhancing-data-preprocessing-layer-for-power-transformer-fault-diagnosis-using-dga-combining-fuzzy-logic-and-duval-triangle-1",
+      "source": "arxiv",
+      "title": "Enhancing Data Preprocessing Layer for Power Transformer Fault Diagnosis Using DGA Combining Fuzzy Logic and Duval Triangle 1",
+      "authors": [
+        "Kim Anh Nguyen",
+        "Huy Hoang Le",
+        "Ba Tu Phung",
+        "Huy Vu Tran"
+      ],
+      "authors_text": "Kim Anh Nguyen, Huy Hoang Le, Ba Tu Phung, Huy Vu Tran",
+      "abstract": "The Duval Triangle 1 method, when combined with fuzzy logic, has been widely utilized in the diagnostics of power transformer faults due to its straightforwardness and interpretability. Nevertheless, the conventional approach is fundamentally constrained by its dependence on only three gas components - methane (CH4), acetylene (C2H2), and ethylene (C2H4) - which limits its diagnostic capability in situations where other gases such as hydrogen (H2) and ethane (C2H6) are crucial. To overcome these limitations, this study introduces two significant enhancements. Firstly, a refined fuzzy logic framework is developed to address zone boundary ambiguities within the Duval Triangle, thereby enhancing classification precision and achieving a diagnostic accuracy of 90%. Secondly, a data preprocessing layer is incorporated, facilitating the analysis of a more comprehensive set of input gases (%CH4, %C2H2, %C2H4, %H2, and %C2H6). This layer performs normalization, outlier detection, and dimensionality adjustment, further elevating diagnostic performance to 97.1%. The proposed improvements are validated using real-world datasets, demonstrating substantial gains in both accuracy and robustness. The results underscore the synergistic advantage of integrating fuzzy logic inference with intelligent data preprocessing, offering a scalable and reliable solution for contemporary transformer condition monitoring.",
+      "url": "http://arxiv.org/abs/2612.35561v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.35561v1",
+      "tldr": "This paper proposes a data preprocessing layer combined with refined fuzzy-logic Duval Triangle 1 diagnosis to handle five dissolved gases, improving power transformer fault diagnosis accuracy from 90% to 97.1%.",
+      "detailed_reading": null,
+      "affiliations": [
+        "The University of Danang"
+      ],
+      "affiliations_text": "The University of Danang",
+      "score": 2.7265509863043293,
+      "score_text": "2.7"
+    }
+  ],
+  "errors": []
+}
