@@ -1,0 +1,703 @@
+{
+  "label": "2026-12-24",
+  "date": "2026-12-24",
+  "generated_at": "2026-12-24T18:20:25",
+  "count": 25,
+  "papers": [
+    {
+      "id": "2612.38014v1",
+      "rank": 1,
+      "section": "deep",
+      "paper_id": "2026/12/24/261238014v1-provably-safe-policy-optimisation-formal-safety-guarantees-for-greedy-policy-deployment-without-test-time-shielding",
+      "source": "arxiv",
+      "title": "Provably Safe Policy Optimisation: Formal Safety Guarantees for Greedy Policy Deployment without Test-Time Shielding",
+      "authors": [
+        "Maksim Anisimov",
+        "Matthew Wicker",
+        "Francesco Belardinelli"
+      ],
+      "authors_text": "Maksim Anisimov, Matthew Wicker, Francesco Belardinelli",
+      "abstract": "In safety-critical tasks, reinforcement learning (RL) agents must achieve a trade-off between reward maximisation and safety at test time. Lagrangian and constrained policy optimisation approaches are aimed at solving this problem but do not provide a formal guarantee of safe deployment. Shielding methods override the policy's unsafe action proposals at exploration and deployment and provide a provable safety guarantee. The learned policy itself may be unsafe, so shielding is essential at test time and incurs the cost of extra latency. We introduce Provably Safe Policy Optimisation (PSPO), a framework that provides a formal guarantee that the learned policy is safe at greedy deployment without test-time shielding. The method uses a shield only during training in order to guarantee safe exploration and safe policy updates. The core idea of PSPO is to internalise the shield in the policy parameters, which in turn provides a safety certificate for the policy. Across six safe RL benchmarks, PSPO is the only method that does not rely on a test-time shield while providing a formal safety guarantee and competitive total reward. Also, our method provides lower test-time latency than shielding methods since it does not rely on a shield during deployment.",
+      "url": "http://arxiv.org/abs/2612.38014v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.38014v1",
+      "tldr": "PSPO is a safe reinforcement learning framework that internalizes a training-time shield into the policy parameters, providing a formal safety guarantee for greedy deployment without test-time shielding and lower deployment latency than shielding-based methods.",
+      "detailed_reading": {
+        "motivation": "在安全关键任务中，强化学习智能体需要在回报最大化与测试时安全之间取得平衡，但拉格朗日法和约束策略优化只能“鼓励”安全更新，既不给出部署时的形式化安全保证，又存在约束滞后。屏蔽（shielding）方法虽能在训练与部署阶段提供可证明的安全保证，可它的保证只针对“被屏蔽后的策略”，名义策略本身仍可能持续提出不安全动作，而且部署时屏蔽层还会带来额外推理延迟。因此遗留的关键问题是：能否给出一种证书，证明学习到的策略在没有测试时屏蔽、直接按贪心方式部署时同样是安全的。",
+        "method": "PSPO 在训练时借助屏蔽，把屏蔽转化为策略参数的约束，从而在部署时不依赖屏蔽。流程如下：首先基于可用的安全抽象 MDP 计算最优风险值 V*_risk 与屏蔽 H(s)，再构造屏蔽诱导数据集 D_sh={(s,H(s)): s∈S_crit}（S_crit 为安全关键状态），用增强行为克隆拟合出安全的初始策略 θ_0，并把它记作最新的安全检查点；训练循环中，每一步都用屏蔽执行 rollout 来保证探索安全，再由任意 RL 更新器（如 PPO）产生候选参数 θ̃；每 ν 次迭代以及最后一次迭代都会触发 SafePolicyUpdate：用局部不变域（LID）框架在参数空间中计算安全参数区域，并把候选更新投影或约束在该区域内，使该检查点在所有安全关键状态下的贪心动作仍落在 H(s) 中；其余迭代允许未认证的中间更新，并保留上一个安全检查点；训练结束后，直接部署不带屏蔽的贪心策略 μ_θ。",
+        "result": "在六个安全 RL 基准上，PSPO 是唯一一个既不依赖测试时屏蔽、又提供形式化安全保证、同时总回报具有竞争力的方法；由于部署阶段不再需要屏蔽层，其测试时延迟低于各类屏蔽方法。与 Lagrangian、CPO、RL-SGF 相比，PSPO 的安全保证针对的是贪心部署的策略本身（不安全状态可达性规格），而不是随机策略的期望代价，并且是形式化保证，不是解析上界或高概率保证。论文同时给出了 PSPO 的严格证明：凡满足安全参数区域约束的策略，其贪心动作在任意安全关键状态下都属于 H(s)。",
+        "conclusion": "PSPO 表明，可以在训练阶段利用屏蔽与 LID 证书对参数空间施加约束，从而将其内部化为安全策略参数，使贪心部署无需测试时屏蔽即可获得形式化安全保障。这解决了屏蔽方法中“保证归属于被屏蔽后的策略”的缺陷，也补上了约束类方法缺乏部署安全证明的不足，在较低部署延迟下实现了回报与安全的兼得。代价是需要安全抽象与屏蔽综合，并只在安全强制检查点提供证书。",
+        "key_details": "关键假设与约束：采用有限离散状态-动作 MDP，要求提供足够做安全推理的安全抽象 MDP 与屏蔽（风险值可由动态规划、线性规划或可靠值迭代求得），安全规格为在初始分布下以不超过 δ 的概率到达不安全状态，且只在安全关键状态 S_crit 要求策略贪心动作与 H(s) 一致。数据层面只使用屏蔽诱导数据集 D_sh 做安全初始化（增强行为克隆），训练过程始终保持屏蔽探索；关键超参是安全强制频率 ν，它决定奖励优化与安全认证之间的权衡；证书仅在强制检查点和最终检查点成立，检查点之间的中间参数未被认证，且安全结论仅针对贪心（确定性）执行而不覆盖随机策略。实现细节与证明见附录，代码与实验配置已开源；训练时额外 LID 计算带来开销，以换取部署阶段零屏蔽延迟。"
+      },
+      "affiliations": [
+        "Imperial College London"
+      ],
+      "affiliations_text": "Imperial College London",
+      "score": 5.530406462890824,
+      "score_text": "5.5"
+    },
+    {
+      "id": "2612.37891v1",
+      "rank": 2,
+      "section": "deep",
+      "paper_id": "2026/12/24/261237891v1-multimodal-context-understanding-for-safe-and-adaptive-autonomous-decision-making",
+      "source": "arxiv",
+      "title": "Multimodal Context Understanding for Safe and Adaptive Autonomous Decision-Making",
+      "authors": [
+        "Ali Salamati",
+        "Swantje Plambeck"
+      ],
+      "authors_text": "Ali Salamati, Swantje Plambeck",
+      "abstract": "We propose a multimodal context-aware extension of proximal policy optimization (PPO) for autonomous systems operating under uncertainty. The framework augments the state representation by integrating physical variables with inferred human cognitive-affective context from multimodal signals, enabling adaptive, context-sensitive decision-making. By embedding risk sensitivity directly into the policy and value functions, the method enables uncertainty-aware optimization of safety, comfort, and efficiency via context-conditioned reward shaping. An advantage function over the augmented state space ensures stable policy improvement under context-dependent dynamics.\n  We evaluate the approach in a longitudinal autonomous driving car-following scenario with varying traffic conditions and latent human states. Compared to PID, vanilla PPO, and a hybrid risk-governed controller, the proposed method achieves improved safety and robustness under dynamic conditions, while maintaining the comfort and stability of policy-gradient methods. The results demonstrate the value of multimodal context integration for safe, adaptive autonomous decision-making.",
+      "url": "http://arxiv.org/abs/2612.37891v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.37891v1",
+      "tldr": "This paper proposes a multimodal context-aware, risk-sensitive extension of PPO that augments physical state with inferred human cognitive-affective context to enable safe, adaptive autonomous decision-making, and shows improved safety and robustness in an autonomous car-following scenario while preserving comfort and stability.",
+      "detailed_reading": {
+        "motivation": "自主系统在动态不确定环境中需同时平衡安全、效率与稳定性，而最优行为往往不仅依赖可观测物理状态，还依赖意图、压力、疲劳等潜在人类上下文。现有强化学习方法通常只基于物理状态优化策略，在分布偏移和人类中心场景下鲁棒性不足，因此需要将多模态上下文显式融入策略优化。",
+        "method": "提出一种上下文感知的PPO扩展：从心率、心率变异性、呼吸率和疲劳指数等多模态生理代理信号推断紧凑上下文表示c_t，并与物理状态s_t拼接为增广状态\\tilde{s}_t=[s_t,c_t]。在增广状态上定义策略比率、裁剪代理目标和优势函数A(\\tilde{s}_t,a_t)=Q(\\tilde{s}_t,a_t)-V(\\tilde{s}_t)，使策略与价值函数同时条件于物理变量和推断的人类上下文。奖励按安全、舒适、效率及上下文塑造项分解，用压力、疲劳、偏好车头时距、舒适与效率优先级系数动态调节各项权重；在纵向跟车仿真中训练，并与PID、原始PPO及风险治理混合控制器对比。",
+        "result": "在包含五种前车速度剖面和四种人类上下文状态的纵向跟车场景中，相比PID、原始PPO和混合风险治理控制器，所提方法在动态条件下取得更好的安全性与鲁棒性，同时保持策略梯度方法的舒适性与稳定性。具体表现为碰撞率、车头时距违规、平均绝对加加速度和速度误差等指标的综合改善，且跨五个随机种子评估。",
+        "conclusion": "将多模态上下文推断结果作为增广状态嵌入PPO的策略与价值函数，并配合上下文条件化奖励塑造，可以有效提升不确定环境下自主决策的安全性和适应性。结果说明上下文信息不是辅助因素，而是实现安全、自适应自动驾驶决策的关键组成部分。",
+        "key_details": "关键实现包括：上下文由生理代理信号映射为平静、压力、疲劳和复合压力-疲劳四类潜在状态；增广状态用于策略比率和优势估计；奖励包含碰撞惩罚、安全车头时距缺口惩罚、加加速度与加速度舒适惩罚、速度跟踪效率项，以及压力调制jerk、疲劳调制正加速度和偏好车头时距偏差等上下文项。仿真采用50秒回合、0.1秒步长、加速度约束[-3.0,+2.0] m/s²、目标速度15 m/s。局限性在于上下文为合成生理代理信号、场景限于一维纵向跟车，且未给出完整超参数与统计显著性细节。"
+      },
+      "affiliations": [
+        "LMU Munich",
+        "Hamburg University of Technology"
+      ],
+      "affiliations_text": "LMU Munich, Hamburg University of Technology",
+      "score": 5.456610865549329,
+      "score_text": "5.5"
+    },
+    {
+      "id": "2612.38032v1",
+      "rank": 3,
+      "section": "deep",
+      "paper_id": "2026/12/24/261238032v1-towards-end-to-end-aerial-robotic-litter-collection",
+      "source": "arxiv",
+      "title": "Towards End-to-End Aerial Robotic Litter Collection",
+      "authors": [
+        "Dylan Seychell",
+        "Stefania Livori",
+        "Luca Abela",
+        "Michael Saliba",
+        "Carl J. Debono",
+        "Gabriel Hili",
+        "Saviour Formosa",
+        "Matthew Montebello",
+        "Konstantinos Makantasis",
+        "Matthias Bartolo"
+      ],
+      "authors_text": "Dylan Seychell, Stefania Livori, Luca Abela, Michael Saliba, Carl J. Debono, Gabriel Hili, Saviour Formosa, Matthew Montebello, Konstantinos Makantasis, Matthias Bartolo",
+      "abstract": "Unmanned aerial vehicles (UAVs) and AI now support automated litter detection, yet detection alone does not establish whether litter can be physically collected. This is a problem we term the detection-to-collection gap. This paper proposes a two-stream architecture that links aerial sensing, AI-based detection and geolocation, resource-aware planning, and robotic retrieval, using the IEEE Spatial Web as a shared representation between agents. The architecture is grounded in a pilot study of 2,579 UAV records across 11 localities in Malta and Gozo, a simulated collection scenario in NVIDIA Isaac Lab, and rotor downwash measurements showing that a Matrice-class aircraft displaces lightweight litter from 5 to 6m. We formulate retrieval as an energy-constrained GO/NO-GO decision under human oversight and identify the open problems that will shape the next phase of development.",
+      "url": "http://arxiv.org/abs/2612.38032v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.38032v1",
+      "tldr": "This paper proposes a two-stream, IEEE Spatial Web–enabled architecture that bridges aerial litter detection and geolocation with resource-aware robotic retrieval—grounded in Maltese UAV survey data, simulation, and rotor-downwash measurements—and frames collection as an energy-constrained, human-supervised GO/NO-GO decision to address the detection-to-collection gap.",
+      "detailed_reading": {
+        "motivation": "无人机与人工智能已能自动检测垃圾，但检测本身无法判断目标是否可被物理采集，论文将此称为“检测到采集差距”，涉及定位、可达性、机械操作和资源约束。作者因此提出连接空中感知与机器人采集的双流架构，并以IEEE Spatial Web作为智能体间共享表示，推动从识别走向可行采集。",
+        "method": "方法将任务分为空中感知流和机器人采集流：感知流执行无人机航测规划、影像获取、AI检测、人工复核与地理定位，并将每个已复核检测转化为共享任务记录，记录包含目标类别、GeoPose、位置不确定性、检测置信度、时间戳及任务状态。采集流进行世界建模、资源感知规划和检索可行性评估，在任务前与执行中依据电池容量、距离、环境、载荷限制与夹爪能力做GO/NO-GO判断，并要求E_approach+E_grasp+E_return+E_reserve≤E_available。系统以IEEE P2874的HSML/HSTP及OGC GeoPose实现空间实体表示与交换，使感知与采集可在不同无人机或机器人平台间解耦协作。验证基于马耳他与戈佐11个地区的18次访问、2579条无人机记录，并在NVIDIA Isaac Lab/Isaac Sim中用采集影像重建乡村环境，改造四旋翼演示并加入瓶子目标、夹爪、采集任务序列和电池感知决策逻辑，同时测量三类DJI平台的旋翼下洗。",
+        "result": "试点数据共2579条无人机记录，其中含垃圾2508条、建筑废弃物905条、大件废弃物148条、动物废弃物136条、人员538条，显示目标类别与环境条件多样。下洗实测中，Matrice 400在5至6米高度即扰动全部测试物品，而较小平台为1至3.5米；较轻的Mavic Air比Mavic 2 Pro在更高处造成位移，表明旋翼几何结构的影响超出整机质量。Isaac Lab原型可模拟不同工况下的电池消耗并构成采集场景测试床，但当前未建模下洗，故现场测量仍是规划约束。论文提出了能量约束GO/NO-GO评估框架及能源预测误差、错误GO率、采集成功率、安全返回率、人工干预/覆盖频率等指标，但尚未报告端到端现场采集的数值验证结果。",
+        "conclusion": "论文通过双流架构和共享空间表示，把空中垃圾检测与机器人检索可行性连接起来，用于弥合检测到采集差距。核心结论是定位误差比检测本身更决定夹爪所需覆盖范围，旋翼下洗主导接近几何，Matrice级无人机需从5至6米以上用悬挂式夹爪采集，且仿真不能替代下洗现场测量。后续工作包括用世界模型预测检索结果、集成协调层并在人工监督下开展现场验证，同时需满足EASA Specific/SORA、U-space、GDPR与欧盟AI法案等安全、空域和隐私监管要求。",
+        "key_details": "关键数据包括18次地区-日期访问、11个地区、2579条记录，类别计数为包含该类的记录数且同一记录可多类共存；人员出现于538条记录，带来GDPR与作业安全约束。共享任务状态包括open、assigned、collected或deferred，并显式携带位置不确定性与检测置信度；GO/NO-GO约束同时考虑可达性、载荷与环境，人工监督作为额外安全屏障。关键实现点是采用轻量、柔顺、具备足够伸展与抓取容差的悬挂式夹爪，以在位移阈值以上完成采集；评估指标覆盖能源预测误差、错误GO率、检索成功率、安全返回率及干预频率。局限包括架构与试点证据尚缺端到端现场采集验证，Isaac Lab未建模下洗，未给出学习模型损失或训练超参，且定位不确定性和下洗等需由实测约束规划。"
+      },
+      "affiliations": [
+        "University of Malta"
+      ],
+      "affiliations_text": "University of Malta",
+      "score": 4.615037361001373,
+      "score_text": "4.6"
+    },
+    {
+      "id": "2612.37979v1",
+      "rank": 4,
+      "section": "deep",
+      "paper_id": "2026/12/24/261237979v1-scheduling-cloud-dnn-inference-in-autonomous-cps",
+      "source": "arxiv",
+      "title": "Scheduling Cloud DNN Inference in Autonomous CPS",
+      "authors": [
+        "Cem Baykal",
+        "Prateek Ganguli",
+        "Tingan Zhu",
+        "Samarjit Chakraborty"
+      ],
+      "authors_text": "Cem Baykal, Prateek Ganguli, Tingan Zhu, Samarjit Chakraborty",
+      "abstract": "A fundamental problem in cloud robotics is to determine when a robot should request remote perception while continuing to control its motion locally. A request consumes communication and computing resources, and its result describes an earlier state of the robot. We study autonomous cyber-physical systems in which an onboard deep neural network (DNN) processes every observation and a cloud DNN provides a second estimate for selected observations. The objective is to reduce the frequency of cloud inference while limiting deviations from a reference trajectory. Existing approaches to robot offloading select a prediction source or allocate a communication budget according to prediction quality and cost. In our formulation, the local controller has already issued a command when the scheduler decides whether to request a correction for subsequent commands. We use this control response to assess the relevance of a change in perception. The proposed Shift-Response Policy (SRP) combines normalized changes in the local estimates and the issued commands to determine a request probability. SRP includes the current sample in its running statistics, whereas a second policy, SRP-o, uses the preceding statistics. We derive conditions under which a delayed correction reduces estimation error and establish bounds on observation age. In closed-loop simulations on seven held-out F1TENTH circuits with a delay of 20 control periods, SRP requested cloud inference on 4.367% of steps, compared with 6.670% for the lowest-rate periodic policy evaluated. This represents a 34.5% reduction in requests per step. The mean maximum cross-track error decreased from 55.824 to 53.067 cm, while the root mean square error increased by 0.088 cm.",
+      "url": "http://arxiv.org/abs/2612.37979v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.37979v1",
+      "tldr": "This paper proposes a causal Shift-Response Policy (SRP) that schedules delayed cloud DNN inference in autonomous cyber-physical systems by combining normalized changes in onboard perception estimates and already-issued control commands, reducing cloud requests by 34.5% versus the lowest-rate periodic baseline on F1TENTH circuits while slightly improving mean maximum cross-track error.",
+      "detailed_reading": {
+        "motivation": "在云机器人自主信息物理系统中，机器人需决定何时请求云端感知、何时仅依靠本地控制；每次请求消耗通信与计算资源，且返回结果对应机器人较早状态。既有卸载方法多按预测质量与成本选择预测源或分配通信预算，而该文设定本地控制器已发出当前命令后，调度器再决定是否为后续命令请求云端校正，因此需要利用控制响应对感知变化的相关性进行评估。目标是在限制相对参考轨迹偏差的同时降低云端推理请求频率。",
+        "method": "系统在每个控制步由本地DNN处理LiDAR扫描并估计左墙距离、赛道宽度和航向误差，在调度器决定q_k后可将当前扫描送入云端DNN，固定延迟L步返回。收到云端结果时，用同一扫描的云端与本地估计差c_s=f^C_s-f^E_s并按对角融合权重校正当前本地估计；SRP与SRP-o将各特征增量和已发出控制命令增量分别用运行统计量归一化，相乘得到感知偏移与控制响应指标，再与运行基线比较以确定可请求时的请求概率。两者均因果运行、每步仅需一次本地DNN推理，启动时发起云端通信并在规定无回复间隔后强制刷新，且限制同时只有一个未完成请求。仿真在7条未参与训练的F1TENTH赛道闭环进行，延迟20个控制周期，并与周期性、随机化、阈值和不确定性基线比较。",
+        "result": "在延迟20个控制周期的闭环仿真中，SRP仅有4.367%的控制步请求云端推理，而评估中最低请求率的周期策略为6.670%，相当于每步请求数降低34.5%。SRP将平均最大横向轨迹误差从55.824 cm降至53.067 cm，但均方根误差增加0.088 cm。",
+        "conclusion": "结果表明，将控制命令响应与本地感知偏移结合来调度云端推理，可在几乎不牺牲闭环跟踪精度的情况下显著减少请求次数，并略改善最坏横向偏差，同时为延迟校正的有效条件及请求间隔、观测年龄界限提供理论分析。该框架适用于本地可独立完成每步控制、云端按需提供延迟校正的自主CPS，但碰撞避免等安全结论仍需额外信息。",
+        "key_details": "该策略不涉及训练损失或离线模型训练，核心是在线运行统计归一化；SRP在评分前纳入当前样本并更新基线，SRP-o则使用此前统计量，请求概率由特征偏移与控制响应乘积相对基线确定。分析给出了延迟校正降低估计误差的条件、融合权重与本地误差持续性之间的关系，以及固定延迟可靠送达下请求间隔和观测年龄上界；实现假设请求可靠且按序返回、传输不延迟本地命令，并允许仅一个未完成请求。实验以平均最大横向误差、RMSE及可用时的碰撞和完赛率为指标，且由于请求会改变后续扫描和调度分布，必须闭环评估而非仅在录制扫描序列上回放。"
+      },
+      "affiliations": [
+        "TUM Institute for Advanced Study",
+        "The University of North Carolina at Chapel Hill"
+      ],
+      "affiliations_text": "TUM Institute for Advanced Study, The University of North Carolina at Chapel Hill",
+      "score": 4.613795343613897,
+      "score_text": "4.6"
+    },
+    {
+      "id": "2612.37962v1",
+      "rank": 5,
+      "section": "deep",
+      "paper_id": "2026/12/24/261237962v1-stability-classification-of-multidimensional-discrete-systems-with-commuting-matrices",
+      "source": "arxiv",
+      "title": "Stability Classification of Multidimensional Discrete Systems with Commuting Matrices",
+      "authors": [
+        "Alain Bourget",
+        "Tyler McMillen"
+      ],
+      "authors_text": "Alain Bourget, Tyler McMillen",
+      "abstract": "We establish a complete stability classification for multidimensional discrete systems \\[ x_α=\\sum_{k=1}^m A_k x_{α-e_k} \\] with pairwise commuting coefficient matrices, under uniformly bounded boundary data prescribed on the open coordinate faces and attractivity understood in the sense of Pringsheim convergence. The classification is expressed in terms of the joint spectrum and the structure of the corresponding joint generalized eigenspaces. We show that the system is asymptotically stable when the maximum $\\ell^1$-norm of its joint characters is less than one, and unstable when this maximum exceeds one. At the critical threshold, the system is neutrally stable if and only if every critical joint block is semisimple; otherwise, it is unstable. The proof of instability in the nonsemisimple critical case combines a reduction to two-dimensional invariant subquotients with probabilistic estimates for negative multinomial distributions, including cases of cancellation among the nilpotent coefficients. Our results extend previous classifications for two-dimensional systems and simultaneously diagonalizable matrix families to arbitrary commuting families in any finite dimension.",
+      "url": "http://arxiv.org/abs/2612.37962v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.37962v1",
+      "tldr": "The paper provides a complete stability classification for multidimensional discrete systems with pairwise commuting coefficient matrices, characterized by the joint spectrum and joint generalized eigenspace structure: systems are asymptotically stable when the maximal torus spectral radius is below 1, unstable above 1, and at the critical threshold neutrally stable exactly when all critical joint blocks are semisimple, extending prior results to arbitrary finite dimensions.",
+      "detailed_reading": {
+        "motivation": "多维离散系统（Fornasini–Marchesini 型递推）的稳定性不仅取决于系数矩阵，还依赖边界数据与收敛方式；已有结果主要覆盖二维情形或可同时对角化的矩阵族。本文希望在边界数据一致有界、按 Pringsheim 意义收敛的设定下，把完整稳定性分类推广到任意有限维、两两交换但不必可对角化的系数矩阵族。",
+        "method": "研究对象为 x_α=Σ_{k=1}^m A_k x_{α-e_k}，其中 A_k 两两交换，边界取各开坐标面上的有界数据。先用同时酉三角化定义联合谱与联合特征 a，并证明最大环面谱半径等于 max_a ||a||_1；再利用联合广义特征空间分解 C^n=⊕_a E_a，将每个块写成 A_k|_{E_a}=a_k I+N_k。对临界块，通过旋转归一化、约化到二维不变子商，并结合边界表示中的多项系数及负多项分布的概率估计分析增长；当零幂系数存在抵消时，改用二阶和四阶矩估计证明总绝对系数质量无界。",
+        "result": "分类结果为：当 ρ_T=max_a ||a||_1<1 时系统渐近稳定，当 ρ_T>1 时不稳定；在临界情形 ρ_T=1 下，系统中性稳定当且仅当每个临界联合块都是半单的，否则不稳定。特别地，单个环面铅笔临界特征值的半单性不足以保证 Lyapunov 稳定，必须考察联合广义特征空间结构。该结论同时覆盖任意维数与任意交换矩阵族，并推广了二维系统及可同时对角化矩阵族的已有分类。",
+        "conclusion": "论文给出了交换系数矩阵多维离散系统在一致有界边界数据和 Pringsheim 收敛意义下的完整稳定性判据，其核心由联合谱的 l1 范数和临界联合广义特征块是否半单决定。临界非半单情形即使出现零幂项抵消仍可判定为不稳定，从而证明无需任何系数矩阵可对角化即可完成分类。",
+        "key_details": "关键实现点包括：边界数据取 ℓ∞(H;C^n)，Lyapunov 稳定等价于解对所有 α 的一致有界性，吸引性等价于所有有界边界下按 Pringsheim 收敛；联合谱 a 由共同特征向量定义，临界条件为 ||a||_1=1；每个联合块上的 N_k 是两两交换的零幂算子，半单即所有 N_k=0。证明中的技术难点是任意维数下临界块的多个方向交互及零幂系数抵消，解决方式是二维不变子商约化配合负多项分布的一阶、二阶与四阶矩估计；结论依赖交换性和有限维设定，非交换矩阵族及更强边界/收敛条件不在本文覆盖范围内。"
+      },
+      "affiliations": [
+        "California State University, Fullerton"
+      ],
+      "affiliations_text": "California State University, Fullerton",
+      "score": 4.580389012369854,
+      "score_text": "4.6"
+    },
+    {
+      "id": "2612.37989v1",
+      "rank": 6,
+      "section": "deep",
+      "paper_id": "2026/12/24/261237989v1-higher-order-lie-group-solvers-for-protein-backbone-generative-models",
+      "source": "arxiv",
+      "title": "Higher-order Lie group solvers for protein backbone generative models",
+      "authors": [
+        "Barbora Barancikova",
+        "Cristopher Salvi"
+      ],
+      "authors_text": "Barbora Barancikova, Cristopher Salvi",
+      "abstract": "Samples from flow matching models of protein backbones are obtained by evaluating a large network repeatedly along the solution of an ODE on a Lie group. In Euclidean diffusion and flow matching models, higher-order solvers are widely used to reduce the number of network evaluations. Motivated by this, we study higher-order Lie group solvers for pretrained backbone models, namely Runge-Kutta-Munthe-Kaas methods, two new exponential versions of them, and Lie group Adams-Bashforth methods. We measure the per-sample convergence of these solvers on five pretrained models. A higher-order solver is however only useful in practice if it also reaches the distribution of converged samples with fewer function evaluations, which we measure with FrameSig-MMD. We study each solver on the ODE as trained and under inference annealing of the rotations, the inference-time modification which these models currently need to reach a competitive designability, at the cost of skewing the sampled distribution towards fewer and more regular backbone shapes. On the ODE as trained, the best of the Adams-Bashforth and exponential methods match converged samples in distribution with typically several times fewer evaluations than first-order Lie-Euler steps on the same ODE. Under inference annealing, the ODE is harder to integrate accurately for every method, and the advantage is smaller on most models. Multistep and exponential Lie group solvers therefore bring a sampling speed-up similar to the one observed for Euclidean diffusion models, though it is likely to be most beneficial upon the natural reduction or elimination of inference-time modifications as backbone models improve.",
+      "url": "http://arxiv.org/abs/2612.37989v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.37989v1",
+      "tldr": "This paper shows that higher-order Lie group solvers—especially Adams–Bashforth and new exponential Runge–Kutta–Munthe-Kaas variants—can sample pretrained protein backbone flow matching models with several times fewer network evaluations than first-order Lie–Euler steps on the trained ODE, although this speed-up is smaller under inference annealing.",
+      "detailed_reading": {
+        "motivation": "蛋白主链流匹配模型（如 FoldFlow、FrameFlow、ReQFlow）的采样需要在 Lie 群 SO(3)^N×R^{3N} 上反复评估大网络并积分 ODE，默认的一阶 Lie–Euler 采样器通常需要数百次函数评估，推理成本高。欧氏扩散与流匹配模型已广泛使用高阶求解器减少网络调用，但面向预训练主链模型的 Lie 群高阶求解器此前尚未被系统提出和比较，且实践中还需考虑这些模型常用的旋转推理退火会改变 ODE 行为。因此，本文旨在评估无需重训练的高阶 Lie 群求解器能否在样本收敛和分布意义下以更少函数评估逼近收敛样本。",
+        "method": "作者在五个预训练流匹配主链模型（FoldFlow-Base、FoldFlow-OT、FoldFlow-2、FrameFlow 以及以 QFlow 场作为训练场的 ReQFlow）上，将采样视为 Lie 群上的左平凡化 ODE，并比较一阶 Lie–Euler、Runge–Kutta–Munthe–Kaas 方法（RKMK-2/Heun 与 RKMK-4）、两种由欧氏指数积分器推广得到的新型指数型 Lie 群方法以及二/三阶 Lie 群 Adams–Bashforth 多步法（AB2、AB3）。由于网络使用自条件化，作者将自条件输入固定为网络在同一状态下的零输入预测 f_θ(t,g,0)，从而得到良定义的一阶 ODE 场，但每次场评估需两次网络调用。评估包括逐样本与由同一先验样本充分积分得到的收敛样本比较，以及用 FrameSig-MMD 衡量生成分布逼近收敛样本分布所需的函数评估次数；同时分别在训练场和将旋转方程中的 1/(1−t) 替换为常数 10 的推理退火场上进行测试。",
+        "result": "在训练得到的 ODE 场上，表现最好的 Adams–Bashforth 与指数型 Lie 群求解器在分布意义下匹配收敛样本时，通常比同一 ODE 上的一阶 Lie–Euler 少用数倍网络函数评估；逐样本收敛性也被用于验证这一优势。启用旋转推理退火后，ODE 对所有方法都更难精确积分，且大多数模型上高阶方法的相对优势明显缩小。不同预训练模型和不同求解器之间存在差异，但总体结论是在未退火的训练场上多步法和指数法能稳定带来采样加速。",
+        "conclusion": "研究表明，无需任何重训练，多步与指数型高阶 Lie 群求解器即可为预训练蛋白主链流匹配模型带来与欧氏扩散模型类似的数量级采样加速，并显著减少网络函数评估次数。然而，当前主链模型为获得有竞争力的可设计性往往依赖推理退火，而退火会使 ODE 更难积分、削弱高阶求解器的优势，并把生成分布推向更少且更规则的主链形状。因此，这些求解器最有益的时机是随着主链模型进步而自然减少或取消推理时修改。",
+        "key_details": "关键实现点包括：在乘积 Lie 群上以指数映射局部参数化 σ，将 RKMK 方法写成 σ 的向量空间积分；多步 Adams–Bashforth 需先把历史评估通过 log(g_n^{-1}g_{n−j}) 与右 Jacobian 逆变换到当前切空间；SO(3) 上 dexp 的可逆性要求单步旋转角小于一整圈，因此步长不能任意大；自条件化固定为 f_θ(t,g,0) 会增加评估成本；FrameSig-MMD 对旋转平移不变且无需预训练网络，使用 529 条 PDB 真实链和 102 条独立校准链，并由 pySigLib 计算；实验以其他先验抽取的收敛样本模拟数据分布，且未直接优化可设计性。局限性在于推理退火下加速收益缩小、计算负担因自条件化而上升，且结论依赖当前五个预训练模型与 PDB 分布。"
+      },
+      "affiliations": [
+        "Imperial College London"
+      ],
+      "affiliations_text": "Imperial College London",
+      "score": 4.442931833247998,
+      "score_text": "4.4"
+    },
+    {
+      "id": "2612.37874v1",
+      "rank": 7,
+      "section": "deep",
+      "paper_id": "2026/12/24/261237874v1-neural-cellular-automata-for-combinatorial-optimization",
+      "source": "arxiv",
+      "title": "Neural Cellular Automata for Combinatorial Optimization",
+      "authors": [
+        "Idriss Malek",
+        "Abdessalam Ed-dib"
+      ],
+      "authors_text": "Idriss Malek, Abdessalam Ed-dib",
+      "abstract": "Popular heuristics for solving combinatorial optimization problems on graphs, such as greedy descent, simulated annealing, and Langevin-based samplers, often rely on local search and sampling methods. These methods use hand-designed rules to explore the space of feasible solutions. In contrast, neural solvers learn a distribution over the space of feasible solutions, with the goal of assigning more mass to low-energy samples. However, they do not consistently outperform strong sampling methods and can show a significant decrease in performance on unfamiliar graph families. In this work, we investigate whether a learned neural local rule can compete with both traditional heuristics and neural solvers while also transferring to unseen graph families. We introduce Neural Cellular Automata for Combinatorial Optimization (NCA-CO), in which each variable updates its state based on its neighbors' states using a small neural network shared across the graph. To train this neural rule without labels, we optimize the expected objective value at the end of a multi-step rollout, allowing worsening moves that contribute to a lower final energy. Across seven benchmarks, NCA-CO achieves the best or joint-best result in 20 of 21 time-matched comparisons with the baselines. The learned rule also transfers better to unseen graph families than other neural solvers. Code and pretrained models: https://github.com/Idriss-Malek/NCACO",
+      "url": "http://arxiv.org/abs/2612.37874v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.37874v1",
+      "tldr": "NCA-CO introduces a shared neural local update rule trained through multi-step rollout optimization, enabling graph combinatorial optimization that matches or outperforms traditional heuristics and neural solvers while transferring better to unseen graph families.",
+      "detailed_reading": {
+        "motivation": "图上组合优化常用贪心下降、模拟退火和 Langevin 采样等启发式，但它们依赖人工设计的局部搜索与采样规则；神经求解器试图学习可行解分布并把概率质量集中到低能量区域，却往往不能稳定优于强采样方法，且在新图族上性能下降明显。本文因此研究：能否学习一种共享的神经局部规则，在竞争力上同时匹配传统启发式和神经求解器，并更好地迁移到未见图族。",
+        "method": "NCA-CO 把每个图变量的状态看作细胞状态，每一步依据该变量及其邻居状态，用全图共享的小型神经网络计算增量，并以随机触发机制决定哪些变量更新，再通过投影保持可行状态。推理时从随机初态出发执行多步 rollout，并在访问过的可行解中保留最优目标值；训练无需标签，直接优化多步 rollout 结束时的期望目标值，从而允许中途出现变差移动以换取更低的最终能量。训练维护一个持久的（实例，状态）池，通过温度扰动、重置部分变量以及重连图结构后保留状态等方式生成训练样本，再展开 rollout 计算损失。",
+        "result": "在七个基准上，NCA-CO 在 21 组时间匹配比较中有 20 组取得最佳或并列最佳结果，说明学习到的局部规则能够与强传统启发式和神经求解器竞争。同时，该规则在未见图族上的迁移表现优于其他神经求解器，表明局部共享更新比依赖特定图族统计的神经求解器具有更好的泛化性。",
+        "conclusion": "作者表明，无需标签、仅通过多步 rollout 的目标期望训练一个共享神经局部规则，即可在组合优化中同时获得强经验性能和跨图族迁移能力。NCA-CO 提供了一种介于传统局部搜索与学习型求解器之间的方案：它保留局部更新和随机触发的可解释结构，同时用端到端目标优化替代人工规则。",
+        "key_details": "关键实现包括：全图共享的小型邻域神经网络、基于邻居状态的同步/异步感知、Bernoulli 触发概率 p_fire、状态投影 Π、多步 rollout 与最优访问解选择，以及无标签的 rollout 末目标期望损失。训练使用持久状态池并混合温度扰动、局部重置和图重连等扰动，以增强样本多样性；对比采用时间匹配设置。局限性在于规则仅依赖局部邻域，可能限制全局协调能力，rollout 会带来推理时延，且结论基于七个基准，未给出全局最优保证。"
+      },
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 4.404404776535829,
+      "score_text": "4.4"
+    },
+    {
+      "id": "2612.37969v1",
+      "rank": 8,
+      "section": "deep",
+      "paper_id": "2026/12/24/261237969v1-deep-reinforcement-learning-for-planetary-exploration-deploying-iot-networks-during-descent-to-titan",
+      "source": "arxiv",
+      "title": "Deep Reinforcement Learning for Planetary Exploration: Deploying IoT Networks During Descent to Titan",
+      "authors": [
+        "Francisco J. Parrado-García",
+        "Javier Vales-Alonso"
+      ],
+      "authors_text": "Francisco J. Parrado-García, Javier Vales-Alonso",
+      "abstract": "Titan's dense atmosphere and methane-based hydrological cycle make Saturn's largest moon a major exploration target, yet thick haze hides its surface until the final kilometers of descent, preventing prior deployment planning. Conventional missions are limited to single-site or sequential exploration, missing the simultaneous wide-area in situ coverage needed to study spatially distributed, time-varying processes. To address this, we propose dropping an IoT mesh network of small sensor nodes and gateways from a descending probe to monitor broad regions concurrently, including priority sites like shorelines. This deployment requires coupled, sequential steering and release decisions in real time. To compute them for an unpowered, gridfin-steered probe, we investigate deep reinforcement learning (DRL) policies. These policies are trained and evaluated in a procedural Titan simulator combining synthetic terrains (hydrocarbon lakes, dry basins, and importance maps), uncertain polar winds, point-mass ballistics, and multihop radio connectivity. Effective policies are learned rapidly through a model-based DRL approach, the footprint world model (FWM), which fits compact models only for probe motion and landing drift while evaluating survival, connectivity, and coverage directly from known physical rules. Measuring guaranteed importance (weighted-surface value covered at 90% confidence) across over 3,000 unseen terrains, FWM outperforms the strongest hand-designed controllers by 30% on average and 47% on the worst tenth. By contrast, DreamerV3, a state-of-the-art DRL agent that infers network formation from images and scalar rewards, slightly trails those controllers, whereas FWM surpasses it by 44% using under one-thirtieth of its 13.5-million-step training budget.",
+      "url": "http://arxiv.org/abs/2612.37969v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.37969v1",
+      "tldr": "The paper proposes a physics-informed model-based deep reinforcement learning agent, the Footprint World Model (FWM), to make real-time steering and release decisions for deploying an IoT mesh sensor network during a probe’s descent to Titan, outperforming hand-designed controllers by 30% on average and DreamerV3 by 44% while using far less training.",
+      "detailed_reading": {
+        "motivation": "土卫六（Titan）的浓密雾霾使地表在最后几公里下降段之前不可见，因此无法在任务前完成精细投放规划；传统任务受限于单点或顺序探测，无法对湖岸等分布广泛、随时间变化的地表与大气交换过程实现同时广域原位覆盖。为此作者提出在下降过程中抛撒物联网网状传感器节点与网关，但这要求在不确定极区风场下实时做出舵面转向与抛撒耦合的连续决策，且决策不可逆、控制权限有限；在线优化因需对每个候选方案做蒙特卡洛弹道与连通性评估而算力不可行，固定规则控制器虽满足实时性却难以泛化。",
+        "method": "作者构建程序化生成 Titan 仿真环境，包含合成地形（碳氢化合物湖泊、干涸盆地与科学重要性图）、不确定极区风场（用先期投放的风探空估测风廓线）、点质量弹道与多跳无线电连通性模型，并在 3000 多个未见地形上评估。RL 建模中，状态/观测为地形、重要性图、风场与剩余节点和网关，动作为联合转向与释放决策，奖励基于落地后地面网络的部署质量，即以 90% 置信度衡量的加权覆盖“保证重要性”。核心方法为足迹世界模型（FWM）：仅对探测器运动与节点落点漂移拟合紧凑模型，而存活、连通与覆盖直接由已知物理规则计算；策略先用该简化模型生成的数百万次快速下降离线训练，仅在完整仿真器中做少量（数千次）下降来拟合与周期更新。基线为多种手工设计的规则控制器以及从图像与标量奖励自行推断建网过程的 DreamerV3。",
+        "result": "在 3000 多个未见地形上以 90% 置信度加权表面价值的“保证重要性”评分为指标，FWM 平均比最强手工设计控制器高 30%，在最差十分位地形上高 47%；DreamerV3 的表现还略低于这些手工控制器，而 FWM 在仅用其 1350 万步训练预算的三十分之一以下的情况下超过 DreamerV3 达 44%。",
+        "conclusion": "结果表明，把已知的物理与建网规则嵌入世界模型（物理启发的基于模型 DRL）可在大幅降低仿真器交互成本的同时显著提升实时下降段物联网部署的可靠覆盖，优于纯无模型世界模型智能体与人工规则控制器，并为单次下降即完成广域分布式探测提供了可实时执行的策略方案，与 Dragonfly 等移动平台形成互补。",
+        "key_details": "参考载荷配置为 150 个 1 kg 节点与 10 个 5 kg 网关；伞降抛弃后自 z0≈15 km 开始导航与投放阶段，时长约 30 min，控制间隔为数十秒，此后进入至少一个 Titan 日（约 16 个地球日）的运行阶段；地表约 1.5 bar、94 K、重力为地球的 1/7，使气动阻力主导节点与探测器的缓慢下落，而风速随高度升高，故释放高度越高漂移越远；湖岸是最高优先级区却也是流失节点风险最高的释放区。评估目标是最大化部署分数的低分位数，而非其均值，以在不利风况下保证覆盖可靠性；局限在于全流程基于合成程序化地形与点质量简化动力学，缺乏真实 Titan 实测风场与地形验证，且 3000 多地形评估虽覆盖多样场景但仍受生成器先验分布约束。"
+      },
+      "affiliations": [
+        "Universidad Politécnica de Cartagena"
+      ],
+      "affiliations_text": "Universidad Politécnica de Cartagena",
+      "score": 4.381696795626496,
+      "score_text": "4.4"
+    },
+    {
+      "id": "2612.37792v1",
+      "rank": 9,
+      "section": "deep",
+      "paper_id": "2026/12/24/261237792v1-navinone-joint-capability-learning-for-sequential-multi-object-navigation",
+      "source": "arxiv",
+      "title": "NavInOne: Joint Capability Learning for Sequential Multi-Object Navigation",
+      "authors": [
+        "Jing Zuo",
+        "Hongcan Xiao",
+        "Wanqi Yin",
+        "Beichen Wen",
+        "Oscar Qian",
+        "Liang Pan",
+        "Lei Yang",
+        "Zhongang Cai",
+        "Yonggang Qi"
+      ],
+      "authors_text": "Jing Zuo, Hongcan Xiao, Wanqi Yin, Beichen Wen, Oscar Qian, Liang Pan, Lei Yang, Zhongang Cai, Yonggang Qi",
+      "abstract": "Completing a sequence of object searches requires more than choosing the next movement: an agent must carry useful experience from one search to the next and decide whether each target has been reached. Learning these decisions separately can overlook their dependence on the same evolving observations and task context. We present NavInOne, an all-in-one agentic navigation framework built around joint supervision of action selection, spatial understanding, goal organization, and completion assessment. These capabilities share a single multimodal model, whose predictions guide subsequent searches through persistent spatial memory and a visual check before each proposed stop is accepted. A runtime harness maintains this memory and task state and executes the model's decisions. For training, we develop NavInOne-Spatial: 19,977 exploration trajectories spanning 212 spatially annotated indoor scenes, paired with five question-answer tasks that connect exploratory behavior with spatial and task-level judgments. On LHPR-VLN, joint training yields 11.40% full-episode success versus 4.39% for separately trained capability-specific models operating within the same harness, a 2.6$\\times$ success rate. NavInOne outperforms the strongest evaluated LHPR-VLN baseline by 6.14% and MOPA by 7.81%-12.57% across four MultiON 2.0 settings. Experiments with larger models and additional training data also yield higher full-episode success. These findings highlight the potential of joint capability learning for long-horizon, multi-goal navigation. Code and data will be released.",
+      "url": "http://arxiv.org/abs/2612.37792v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.37792v1",
+      "tldr": "NavInOne is an all-in-one multimodal navigation framework that jointly learns action selection, spatial understanding, goal organization, and completion assessment—supported by persistent spatial memory and visual stop verification—to improve full-episode success in long-horizon, sequential multi-object navigation, outperforming separately trained modular models and strong baselines on LHPR-VLN and MultiON 2.0.",
+      "detailed_reading": {
+        "motivation": "顺序多目标导航不仅要求智能体选择下一步动作，还要求在连续多次搜索之间保留有用经验，并自行判断当前目标是否已到达；而完整指令只在回合开始时给出一次，执行过程中没有任何子目标成功与否的反馈。既有方法要么把动作选择与目标完成判定分开学习，要么由外部专门模型或技能库分别承担规划、建图和执行，忽略了这些决策其实共同依赖同一组持续变化的观测与任务上下文。本文因此追问：能否把获取证据、保留经验并据此行动的能力放在一起联合学习，从而提升整条目标序列的完成成功率。",
+        "method": "NavInOne 用单个多模态模型 π_θ 在统一对话接口和因果语言建模损失下联合学习五类问答任务：动作预测、子目标分解、语义区域识别、同区域判断与目标可见性判断。训练数据 NavInOne-Spatial 包含 212 个带空间标注的室内场景（126 个 HM3D 与 86 个 MP3D，均排除测试场景）和 19,977 条 DFS 引导的探索轨迹；标注流程先在楼层俯视图上人工标注区域实例与范围，再与导航网格关联，导出区域级拓扑图，然后根据该拓扑做深度优先探索，收集目标出现前的探索演示，并把多视角全景按区域实例配对，生成同区域判断的正负样本，由成功 STOP 前后的时间窗对可见性标签进行弱监督。训练时冻结视觉编码器，仅更新语言模型与多模态投影层，对 LHPR-VLN 与 MultiON 两类数据源按等有效采样权重、五类任务按各自采样率混合。推理时，运行时 harness 在回合初始化阶段让模型把整条指令分解成有序子目标序列；在每个动作块边界，模型先用当前三视图与历史画面识别语义区域，再把当前全景与该类别候选区域节点存储的全景比对，以区分同类别的不同房间实例，据此在持久记忆 M_t 中新增节点或匹配已有节点，并把跨区域转移记录为边；随后模型以当前子目标、当前观测、历史前视图和记忆文本为条件预测最多 5 步的动作块（前进、左转、右转或 STOP），由 harness 逐条执行；在真正执行 STOP 前，同一模型还要对最近至多 5 个时刻的三视图做目标可见性校验，若判定不可见则丢弃剩余动作缓冲并重新请求动作块，若确认可见才执行 STOP 并进入下一子目标，同时保留空间记忆。",
+        "result": "在 LHPR-VLN 上，联合训练取得 11.40% 的整回合成功率，而同一运行时 harness 下分别训练的能力专用模型只取得 4.39%，相当于约 2.6 倍提升，直接验证了联合训练中互补监督的贡献。NavInOne 在该基准上比所评估的最强基线高出 6.14%，在 MultiON 2.0 的四个设置下比 MOPA 高出 7.81% 至 12.57%。此外，模型规模扩大与训练数据增加时，整回合成功率持续上升，显示出方法具备扩展性。",
+        "conclusion": "结果表明，把动作选择、空间理解、目标组织和完成判定纳入同一多模态模型的联合监督，并配合持久空间记忆与 STOP 前的视觉复核，能够有效缓解长时程多目标搜索中因经验无法跨目标复用、以及过早或过晚切换子目标而造成的失败，说明联合能力学习是长时程多目标导航的一条有效路径。作者同时指出仍有明显改进空间，因为整回合绝对成功率还处在较低水平，代码与数据将开放。",
+        "key_details": "关键实现与约束：动作以长度 1 至 5 的动作块输出，STOP 无论成败都会结束当前子目标，动作预算耗尽也会结束回合，且执行过程中不提供子目标成功反馈或新指令；空间关联使用在 30 度间隔下采集的 12 视角全景，但不消耗导航动作；可见性校验使用最近至多 5 个时刻的三视图，被拒后丢弃剩余动作缓冲并重新规划。训练-推理存在一处不一致，训练时的记忆文本由轨迹标注构建，推理时的记忆由模型自身的区域判断累积而成。同区域判断的正样本取自同一区域实例的不同位置全景，负样本取自同一语义类别的不同实例，以区分同类但不同实例的房间，避免把重访误判为进入新的同类房间。可见性采用弱监督，仅把成功 STOP 附近的窗口标为正、较早窗口标为负并剔除中间过渡带；而且“最近画面中看到目标”并不等价于满足评测器的距离阈值，这是该复核机制的固有限制。评测使用 LHPR-VLN-114 子集，即从 205 个测试回合中剔除标注目标在真值终点不可见的回合后保留 114 个，每回合最多允许 2000 步，并与官方定义的 SR、ISR、CSR、CGT 指标对齐。"
+      },
+      "affiliations": [
+        "SenseTime Research",
+        "Nanyang Technological University",
+        "Beijing University of Posts and Telecommunications",
+        "ACE Robotics"
+      ],
+      "affiliations_text": "SenseTime Research, Nanyang Technological University, Beijing University of Posts and Telecommunications, ACE Robotics",
+      "score": 4.377990102505583,
+      "score_text": "4.4"
+    },
+    {
+      "id": "2612.37772v1",
+      "rank": 10,
+      "section": "deep",
+      "paper_id": "2026/12/24/261237772v1-emergence-of-a-minimal-world-model-in-model-free-agents-shaped-by-the-body-it-helps-regulate",
+      "source": "arxiv",
+      "title": "Emergence of a minimal world model in model-free agents -- shaped by the body it helps regulate",
+      "authors": [
+        "Mathis Immertreu",
+        "Achim Schilling",
+        "Thomas Kinfe",
+        "Patrick Krauss"
+      ],
+      "authors_text": "Mathis Immertreu, Achim Schilling, Thomas Kinfe, Patrick Krauss",
+      "abstract": "Animals remember where they found water and return when thirsty. Such behaviour requires integrating information about the external world and the body's internal state. Whether model-free reinforcement learning agents spontaneously develop such interacting representations remains largely unexplored. We probed and edited the recurrent state of agents trained to survive in a partially observable multi-agent environment under a homeostatic reward. The state encoded the agent's bodily condition, position, recent path and out-of-view resources. Removing the encoded path disrupted forward movement, while rotating it redirected movement. Weakening the representation of a familiar water source reduced the likelihood of drinking there next. Conversely, perceived thirst accelerated returns to remembered water, and perceived need increased the persistence of spatial memories even under identical external observations. Model-free reinforcement learning can thus give rise to a minimal world model that supports bodily regulation and is itself shaped by the needs it helps satisfy.",
+      "url": "http://arxiv.org/abs/2612.37772v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.37772v1",
+      "tldr": "Model-free reinforcement-learning agents trained to survive spontaneously develop a minimal, causally active world model encoding bodily state, position, path, and out-of-view resources, which supports homeostatic regulation and is itself shaped by the agent’s needs.",
+      "detailed_reading": {
+        "motivation": "动物能记住水源位置并在口渴时返回，这要求对外部世界与身体内态进行整合；但无模型强化学习智能体是否自发形成这种交互式表征仍不清楚，且已有关于位置编码、地图形成与规划的证据来自彼此独立的研究，缺乏对同一小型循环智能体的因果性检验及身体需求如何调节该模型的探讨。",
+        "method": "在部分可观测的多智能体生存环境 Neural MMO 中，用 PPO 训练64单元LSTM智能体，输入为3×3邻域观测与自身健康、食物、水状态，奖励为健康变化，并用滑动记忆跨步传递；随后对循环状态做线性探针解码，目标包括智能体位置、距出生点的位移、8至32步前的位移以及视野外的主水源与最近食物位置，基线为当前观测（或近k步观测）加跨记录打乱的状态配对，指标为基线误差中被真实状态消除的比例（增益），并设每步重置状态的同网络无记忆对照；进而在行为过程中对状态记忆施加移除、旋转与位移编辑（与同样大小但对读出不可见的盲写对照），同时人为改变智能体感知到的水或食物水平，测量对行进方向、返回喝水概率、记忆保持与存活的影响；对四种地图类型（结构化/非结构化 × 64/45资源格）各分析5个独立训练智能体，训练2000次更新，并在三类地图上从第25次更新起追踪训练动态。",
+        "result": "循环状态编码了身体条件、位置、最近路径与视野外资源，且超出当前观测所能提供的信息：无记忆对照的增益接近零（0.00–0.13），证明增益来自记忆而非从输入即时计算；记忆是有界的，出生位移增益从年龄8时的0.56–0.60降至年龄64时的0.02–0.21，而主水源与最近食物的增益在年龄16至256间稳定于0.22–0.35，8步前路径偏移在下落后长期维持并高于对照；因果编辑显示移除编码路径会破坏前进，旋转该路径使后续8步行进方向随之转动约相同角度，弱化熟悉水源的偏移表征会降低随后在该处饮水的概率；感知口渴可加速返回记忆中的水源，感知口渴与饥饿均提高空间记忆的保持力（即使外部观测完全相同）；路径编码在100–300次更新内达峰后持久性下降24–68%，结构化地图上这一下降与智能体定居于规律返水routine相伴，而非结构化地图上不会出现，有记忆的智能体比无记忆对照更常且更直接地返回主水源并存活更久。",
+        "conclusion": "无模型强化学习能够自发生成一个最小世界模型：它有时间上有界的记忆、超出当前观测的内容、用于控制行为并被智能体的身体需求所调节，同时其内容随训练与环境（地图结构、网络宽度）而改变；这些结果支持身体内稳态信号参与自我模型并产生跨行为域协同影响的观点。",
+        "key_details": "关键实现包括：64单元LSTM与PPO、Neural MMO的3×3局部观测加健康/食物/水内态、以健康变化为奖励；线性探针在留出地图上评估并用状态跨记录打乱的基线扣除，得到可解释的“增益”指标；记忆对照为每步重置状态的同一网络；编辑实验保持16步并与未编辑状态副本对比，包含等大小盲写对照以排除扰动本身的影响；需求条件按水与食物水平划为thirsty/hungry/sated分组；四类地图（structured/unstructured 64与45）各5个种子以均值±标准差报告；局限性在于世界模型是隐式且有界的、并非显式规划的动力学模型，表征随训练与环境漂移，结论基于特定生存环境与网络规模，且行为效应为群体统计而非单次轨迹的决定性证据。"
+      },
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 4.26806613152399,
+      "score_text": "4.3"
+    },
+    {
+      "id": "2612.37926v1",
+      "rank": 1,
+      "section": "quick",
+      "paper_id": "2026/12/24/261237926v1-dreamjepa-scaling-observation-fidelity-from-traffic-maps-to-cameras",
+      "source": "arxiv",
+      "title": "DreamJEPA: Scaling Observation Fidelity from Traffic Maps to Cameras",
+      "authors": [
+        "Mats Ole Kurz",
+        "Raphael Schwinger",
+        "Sven Tomforde"
+      ],
+      "authors_text": "Mats Ole Kurz, Raphael Schwinger, Sven Tomforde",
+      "abstract": "Learning a sufficient representation is a key ingredient of successful world modelling. Such a representation encodes the information that downstream tasks need and can omit detail that these tasks do not need. Joint-embedding predictive architectures (JEPAs) are a promising approach to learning such representations. They predict the embeddings of future observations instead of reconstructing the observations, so their encoder does not need to keep detail that does not help this prediction. In this work, we investigate to what extent reconstruction-free representation learning focuses on the information relevant for world modelling when the observations change from privileged 2D map renderings to camera images of 3D driving scenes. For this comparison, we introduce DreamJEPA, a DreamerV3 agent that replaces the pixel decoder with a JEPA objective, a Sketched Isotropic Gaussian Regularization (SIGReg) term, and a floor on the spread of the encoder output to learn sufficient representations for world modelling, with one configuration for all benchmarks. On 15 CarDreamer driving tasks, DreamJEPA outperforms DreamerV3 on camera observations, with an interquartile mean success rate of 68.7% against 47.3%, while it falls behind on the simpler bird's-eye-view maps (77.3% against 88.5%). With the same configuration, DreamJEPA is competitive with DreamerV3 and R2-Dreamer on the 26 Atari 100k games (interquartile mean human-normalized score 0.41 against 0.34 and 0.47).",
+      "url": "http://arxiv.org/abs/2612.37926v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.37926v1",
+      "tldr": "DreamJEPA, a DreamerV3 variant that replaces pixel reconstruction with JEPA next-embedding prediction, SIGReg, and a variance floor, outperforms DreamerV3 on camera-based driving tasks but trails it on privileged bird’s-eye-view maps while remaining competitive on Atari 100k.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Kiel University"
+      ],
+      "affiliations_text": "Kiel University",
+      "score": 4.194647572150197,
+      "score_text": "4.2"
+    },
+    {
+      "id": "2612.37981v1",
+      "rank": 2,
+      "section": "quick",
+      "paper_id": "2026/12/24/261237981v1-pretrain-then-calibrate-enhancing-optimality-feasibility-tradeoff-in-chance-constrained-contextual-optimization",
+      "source": "arxiv",
+      "title": "Pretrain-Then-Calibrate: Enhancing Optimality-Feasibility Tradeoff in Chance-Constrained Contextual Optimization",
+      "authors": [
+        "Haixiang Lan",
+        "Tianyu Wang",
+        "Henry Lam"
+      ],
+      "authors_text": "Haixiang Lan, Tianyu Wang, Henry Lam",
+      "abstract": "Contextual optimization, or decision-focused learning, aims to learn context-based decision rules for downstream decision-making tasks. In addition to maintaining statistical efficiency like in conventional supervised learning, this problem entails delicate interplays with optimization tractability and the effectiveness of data-optimization integration. In this paper, we consider \\emph{chance-constrained} contextual optimization where, in addition to an optimality criterion, the decision rule also satisfies a high-probability-enforced risk criterion. Natural attempts to integrate chance-constraint methods with established contextual optimization pipelines suffer from a high price of optimality in exchange for an adequate feasibility guarantee. This motivates us to propose a \\emph{pretrain-then-calibrate} framework to significantly enhance the optimality-feasibility tradeoff. Specifically, our framework translates any heuristic decision rules into rigorous statistically feasible rules via what we call a \\emph{feasibility calibrator}, constructed from a careful interpolation against a safe reference rule to possess certifiable joint feasibility-optimality guarantees. At a high level, our approach exploits the low-dimensional interpolation from readily obtainable good heuristics, and is advantageously model-agnostic, modular and consequently implementation-friendly. Furthermore, our pretrain-then-calibrate framework yields solutions that achieve good objective performance and moderate feasibility guarantees in practice, leading to improved optimality-feasibility tradeoffs across a variety of empirical studies. In synthetic and real-data experiments on inventory control and portfolio optimization, our solutions lead to significantly lower operational costs than a range of benchmarks, including conformal and (distributionally) robust optimization methods, without sacrificing feasibility.",
+      "url": "http://arxiv.org/abs/2612.37981v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.37981v1",
+      "tldr": "This paper proposes a model-agnostic “pretrain-then-calibrate” framework that converts heuristic decision rules into statistically feasible chance-constrained contextual optimization policies via interpolation with a safe reference rule, substantially improving the optimality–feasibility tradeoff and lowering operational costs in inventory control and portfolio optimization.",
+      "detailed_reading": null,
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 4.182679149138025,
+      "score_text": "4.2"
+    },
+    {
+      "id": "2612.37803v1",
+      "rank": 3,
+      "section": "quick",
+      "paper_id": "2026/12/24/261237803v1-when-decodable-grid-states-fail-to-compose",
+      "source": "arxiv",
+      "title": "When Decodable Grid States Fail to Compose",
+      "authors": [
+        "Zhiyuan Tao"
+      ],
+      "authors_text": "Zhiyuan Tao",
+      "abstract": "Can a model compute the right intermediate result and still fail to use it? Models often struggle to combine operations they have learned individually. We investigate where these failures arise in Transformers that execute sequences of operations on synthetic grids. On previously unseen pairs of familiar operations, the model's own output head recovers the correct intermediate grid in 98.2% of trials, yet final accuracy is only 43.5%. We freeze the model and feed its intermediate prediction back through the original input encoder. This simple intervention raises final accuracy to 81.9%, close to what the model achieves when given the correct intermediate grid. In separate training experiments, we find that learning to transform continuous hidden states also improves composition without requiring explicit intermediate predictions. Our findings reveal a gap between the information a model can decode from its intermediate states and its ability to use that information in subsequent computation.",
+      "url": "http://arxiv.org/abs/2612.37803v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.37803v1",
+      "tldr": "The paper shows that Transformers can often decode the correct intermediate grid from their hidden states yet fail to use that state for subsequent operations, revealing a gap between decodability and compositional usability that is largely fixed by re-encoding the model’s own intermediate prediction.",
+      "detailed_reading": null,
+      "affiliations": [
+        "William & Mary"
+      ],
+      "affiliations_text": "William & Mary",
+      "score": 4.142422360623287,
+      "score_text": "4.1"
+    },
+    {
+      "id": "2612.37934v1",
+      "rank": 4,
+      "section": "quick",
+      "paper_id": "2026/12/24/261237934v1-stoda-structured-tiling-via-orthogonal-design-adapters",
+      "source": "arxiv",
+      "title": "STODA: Structured Tiling via Orthogonal Design Adapters",
+      "authors": [
+        "Harshavardhan Adepu",
+        "Vikas Singh"
+      ],
+      "authors_text": "Harshavardhan Adepu, Vikas Singh",
+      "abstract": "Modern foundation models increasingly rely on functional decomposition, representing complex mappings as mixtures of simpler primitives. Sparse Mixture-of-Experts (MoE) architectures provide an efficient realization of this principle, but often suffer from expert collapse. Existing load-balancing heuristics encourage statistical uniformity, yet do not enforce functional diversity by construction. We propose STODA: Structured Tiling via Orthogonal Design Adapters, a framework that partitions the global mapping space using algebraic structures derived from Orthogonal Designs. Each expert follows a lightweight view-core-unview architecture: a fixed Hurwitz-Radon (HR) view transform, a learnable core module, and an inverse mapping. The anti-commutativity and skew-symmetry of the HR family provide a tractable algebraic mechanism for expert diversification: at the generator level they yield orthogonal token views and non-degenerate mixing, while for linearized cores they identify collapse conditions and balanced cross-term structure under routed mixtures. To validate the framework under strict resource constraints, we study STODA in the Parameter-Efficient Fine-Tuning (PEFT) setting for diffusion models. Empirically, STODA matches or surpasses state-of-the-art methods while requiring dynamic computation and fewer active parameters.",
+      "url": "http://arxiv.org/abs/2612.37934v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.37934v1",
+      "tldr": "STODA is a Mixture-of-Experts framework that uses Orthogonal Design algebra — specifically Hurwitz-Radon view transforms in a lightweight view-core-unview expert architecture — to guarantee functional diversity among experts and prevent expert collapse, matching or outperforming state-of-the-art methods in parameter-efficient fine-tuning of diffusion models while using fewer active parameters.",
+      "detailed_reading": null,
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 4.061064220885225,
+      "score_text": "4.1"
+    },
+    {
+      "id": "2612.37893v1",
+      "rank": 5,
+      "section": "quick",
+      "paper_id": "2026/12/24/261237893v1-reparameterizing-hybrid-markov-logic-networks-to-handle-covariate-shift-in-representations",
+      "source": "arxiv",
+      "title": "Reparameterizing Hybrid Markov Logic Networks to handle Covariate-Shift in Representations",
+      "authors": [
+        "Anup Shakya",
+        "Abisha Thapa Magar",
+        "Somdeb Sarkhel",
+        "Deepak Venugopal"
+      ],
+      "authors_text": "Anup Shakya, Abisha Thapa Magar, Somdeb Sarkhel, Deepak Venugopal",
+      "abstract": "We utilize Hybrid Markov Logic Networks (HMLNs) to combine embeddings learned from a Deep Neural Network (DNN) with symbolic relational knowledge. Since a DNN may not always learn optimal embeddings, we develop a mixture model to reduce variance in the HMLN parameterization. Further, we perform inference in our model that is robust to covariate shifts that may occur in the DNN embeddings by reparameterizing the HMLN. We evaluate our approach on Graph Neural Networks and show that our approach outperforms state-of-the-art methods that combine relational knowledge with DNN embeddings when we introduce covariate shifts in the embeddings. Further, we demonstrate the utility of our approach in inferring latent student knowledge in a cognitive model called Deep Knowledge Tracing.",
+      "url": "http://arxiv.org/abs/2612.37893v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.37893v1",
+      "tldr": "The paper proposes a mixture-model reparameterization of Hybrid Markov Logic Networks that reduces uncertainty from DNN-learned embeddings and remains robust to covariate shift, outperforming state-of-the-art neuro-symbolic methods on graph neural networks and improving Deep Knowledge Tracing for latent student knowledge inference.",
+      "detailed_reading": null,
+      "affiliations": [
+        "The University of Memphis",
+        "Adobe Research"
+      ],
+      "affiliations_text": "The University of Memphis, Adobe Research",
+      "score": 3.8995030766487355,
+      "score_text": "3.9"
+    },
+    {
+      "id": "2612.37948v1",
+      "rank": 6,
+      "section": "quick",
+      "paper_id": "2026/12/24/261237948v1-slice-portable-intermittent-neural-inference-with-application-controlled-persistence",
+      "source": "arxiv",
+      "title": "SLICE: Portable Intermittent Neural Inference with Application-Controlled Persistence",
+      "authors": [
+        "Bobby Labonite",
+        "Gonzalo Hartstein",
+        "Sepehr Tabrizchi",
+        "Arman Roohi"
+      ],
+      "authors_text": "Bobby Labonite, Gonzalo Hartstein, Sepehr Tabrizchi, Arman Roohi",
+      "abstract": "Energy-harvesting sensor nodes need neural inference that is efficient and survives power failures. Embedded frameworks like TensorFlow Lite Micro (TFLM) run quantized models efficiently but cannot resume an interrupted inference. Existing intermittent frameworks often couple persistence with computation, increasing NVM traffic, energy overhead, and memory wear while limiting hardware portability. We observe that stop and recovery points need not coincide. We present SLICE, a portable inference framework that separates where computation can stop, what must be preserved there, and when the application preserves it. An efficient int8 engine with static model deployment and hardware-accelerated kernels executes a model in resumable work units behind an explicit cursor; a separate library saves only the live state at a unit boundary on demand and restores it after power returns; and a new platform needs only an NVM backend and, optionally, accelerated kernels. On an FRAM-based MSP430FR5994, SLICE runs 5.9-14.3x faster than a CPU-based TFLM port and 1.16-4.58x faster than Lupe's default checkpoint-enabled build, supports CNNs with up to 2.4x as many weights as evaluated intermittent frameworks and 11% more than TFLM, and accommodates ResNet-8, which none of the evaluated baselines can fit at -O2. On an MRAM-based Ambiq Apollo4, it runs 1.58x faster than TFLM with CMSIS-NN kernels. With SRAM activations under injected power failures (one checkpoint per inference), it writes 88-116x fewer NVM words than Lupe and 322-3,409x fewer than TAILS, HAWAII, and SONIC, and with failure warnings, writes stay proportional to failures with almost no repeated work. On the Apollo4, a SLICE-based camera pipeline preserves acquisition progress across two physical power failures and completes inference.",
+      "url": "http://arxiv.org/abs/2612.37948v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.37948v1",
+      "tldr": "SLICE is a portable intermittent neural inference framework that decouples fine-grained resumable int8 execution from application-controlled checkpointing, enabling fast, power-failure-resilient inference across FRAM- and MRAM-based microcontrollers while drastically reducing NVM writes and supporting larger models.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of Illinois Chicago"
+      ],
+      "affiliations_text": "University of Illinois Chicago",
+      "score": 3.7628681225653504,
+      "score_text": "3.8"
+    },
+    {
+      "id": "2612.37900v1",
+      "rank": 7,
+      "section": "quick",
+      "paper_id": "2026/12/24/261237900v1-spectral-latent-world-models-for-cadence-flexible-planning",
+      "source": "arxiv",
+      "title": "Spectral Latent World Models for Cadence-Flexible Planning",
+      "authors": [
+        "Manoj Alwani",
+        "Baishali Chaudhury",
+        "Himanshu Sharma",
+        "Chun-Hao Liu",
+        "Jae Oh Woo",
+        "Sungmin Hong",
+        "Divya Bhargavi"
+      ],
+      "authors_text": "Manoj Alwani, Baishali Chaudhury, Himanshu Sharma, Chun-Hao Liu, Jae Oh Woo, Sungmin Hong, Divya Bhargavi",
+      "abstract": "Latent world models for planning are grid-locked in time: an autoregressive predictor trained at frameskip 5 emits latents only on its 5-frame grid, and predicting all action-prefix latents in one parallel pass lands them on the same block boundaries, so a controller replanning on a finer clock must round or interpolate. We present Spectral WM, which emits a whole chunk of future latents in one forward pass as temporal DCT coefficients in a basis fixed to the window's full raw-frame resolution, a curve rather than a sequence of hops, so a state at any raw-frame offset is a single inverse-transform readout at identical cost. A single Spectral WM checkpoint, deployed without retraining, holds its success as replanning is refined from every 25 frames to every frame, leading the strongest autoregressive off-grid strategy at every-frame replanning by +5.8 pp on average. The same trunk with a plain five-latent head and linear interpolation (Direct) matches Spectral WM (at 91.8) and has lower off-grid latent error, so the robustness comes from one-shot chunk prediction; the DCT curve adds a native off-grid readout at identical cost, but no measurable gain in success. Rerun in one harness at the on-grid cadences, Spectral WM has the best average of five predictors in every planner and cadence block, within seed noise of Direct; its margin over the released Fast-LeWM checkpoint is significant pooled across environments under Standard CEM, not in most environments on their own. It plans ~3.6x faster than LeWM. Fine-cadence replanning also needs a stationary scoring deadline: a receding one costs LeWM and Fast-LeWM 8-64 pp at their worst cadence.",
+      "url": "http://arxiv.org/abs/2612.37900v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.37900v1",
+      "tldr": "Spectral WM replaces grid-locked autoregressive latent prediction with a one-shot temporal DCT chunk predictor that can read out future latent states at any raw-frame offset, enabling cadence-flexible planning and ~3.6× faster planning, though ablations show the main robustness gain comes from one-shot chunk prediction rather than the spectral curve itself.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Amazon Web Services"
+      ],
+      "affiliations_text": "Amazon Web Services",
+      "score": 3.6993080185998735,
+      "score_text": "3.7"
+    },
+    {
+      "id": "2612.37991v1",
+      "rank": 8,
+      "section": "quick",
+      "paper_id": "2026/12/24/261237991v1-learning-when-to-stop-a-convergence-predictor-cascade-with-cold-start-exits-for-industrial-active-learning",
+      "source": "arxiv",
+      "title": "Learning When to Stop: A Convergence-Predictor Cascade with Cold-Start Exits for Industrial Active Learning",
+      "authors": [
+        "Akshay Koul",
+        "Sugumar Murugesan",
+        "Xiaoyu Chu",
+        "Prithvi Sen"
+      ],
+      "authors_text": "Akshay Koul, Sugumar Murugesan, Xiaoyu Chu, Prithvi Sen",
+      "abstract": "Industrial text-classification fleets are built and maintained through an active-learning loop that solicits human labels until a stopping rule declares the model converged. The deployed rule, a windowed entropy-stability rule, cannot fire until several labeling iterations have elapsed, so every session pays a fixed labeling cost even when the model is stable from the outset. We replace this rule with a learned per-iteration convergence predictor, trained offline on logged sessions with hindsight pseudo-labels, combined with a survival-style evidence accumulator and a plateau fallback. The resulting three-stage cascade can stop at any iteration, including iteration 0, and is strictly additive: in deployment it can only stop a session earlier than the existing rule, never later. Evaluated retrospectively on 351 logged sessions, the cascade cuts per-session human labeling effort by an expected 66% while keeping both false-stop risk and downstream-metric risk within tolerance, and it makes cold-start exits that no windowed rule can make. In an incremental deployment in our classifier-authoring pipeline, covering more than 100 classifiers so far, the cascade has reduced labeling effort by 79%.",
+      "url": "http://arxiv.org/abs/2612.37991v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.37991v1",
+      "tldr": "This paper proposes a learned per-iteration convergence-predictor cascade that can stop industrial active-learning sessions at any iteration—including iteration 0—cutting human labeling effort by an expected 66% retrospectively and 79% in deployment while keeping false-stop and downstream-metric risks within tolerance.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Amazon"
+      ],
+      "affiliations_text": "Amazon",
+      "score": 3.6587143701972673,
+      "score_text": "3.7"
+    },
+    {
+      "id": "2612.38039v1",
+      "rank": 9,
+      "section": "quick",
+      "paper_id": "2026/12/24/261238039v1-towards-generalist-6-dof-grasp-quality-estimation-via-equivariant-heterogeneous-graph-networks",
+      "source": "arxiv",
+      "title": "Towards Generalist 6-DoF Grasp Quality Estimation via Equivariant Heterogeneous Graph Networks",
+      "authors": [
+        "Jibao Yuan",
+        "Zixiang Zhao",
+        "Wensong Xu",
+        "Shaofei Chen"
+      ],
+      "authors_text": "Jibao Yuan, Zixiang Zhao, Wensong Xu, Shaofei Chen",
+      "abstract": "6-DoF grasping in clutter requires both pose generation and quality estimation. Modern detectors achieve strong pose generation, yet inaccurate quality estimation remains the primary bottleneck to reliable execution. While post-hoc re-ranking alleviates this bottleneck, existing methods rely on detector-specific pose distributions, which limits generalization. We develop GENRE, an efficient, scalable multi-detector training and benchmarking framework. Within GENRE, we propose GE-HGN, a lightweight, plug-and-play generalist estimator that models gripper-surface geometry with an equivariant heterogeneous graph network. On GraspNet-1Billion, it beats 18 baselines and raises average precision (AP) by +13.7/+11.1 on RealSense/Kinect. On EconomicGrasp, it adds +11.3/+11.0 to 63.3/56.2. In zero-shot transfer, it gains +14.8/+10.7 on unseen detectors, +4.6/+4.4 on GraspClutter6D, and +14.3% in real-world success.",
+      "url": "http://arxiv.org/abs/2612.38039v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.38039v1",
+      "tldr": "The paper introduces GENRE, a multi-detector training and benchmarking framework, together with GE-HGN, a lightweight plug-and-play equivariant heterogeneous graph network that generalizes 6-DoF grasp quality estimation across detectors, improving re-ranking AP and zero-shot transfer to unseen detectors and real-world grasping.",
+      "detailed_reading": null,
+      "affiliations": [
+        "National University of Defense Technology"
+      ],
+      "affiliations_text": "National University of Defense Technology",
+      "score": 3.572080358266836,
+      "score_text": "3.6"
+    },
+    {
+      "id": "2612.37870v1",
+      "rank": 10,
+      "section": "quick",
+      "paper_id": "2026/12/24/261237870v1-order-or-not-tabpfn-in-mixed-variable-bayesian-optimization-for-engineering-design",
+      "source": "arxiv",
+      "title": "Order or Not: TabPFN in Mixed-Variable Bayesian Optimization for Engineering Design",
+      "authors": [
+        "Christophe Hatterer",
+        "Rosen Ting-Ying Yu",
+        "Faez Ahmed"
+      ],
+      "authors_text": "Christophe Hatterer, Rosen Ting-Ying Yu, Faez Ahmed",
+      "abstract": "Bayesian optimization (BO) uses surrogate models to reduce the number of expensive evaluations in engineering design. These problems combine continuous geometry with ordered catalog levels or unordered material and component choices, but the benefit of pretrained tabular surrogates in these mixed spaces remains unclear. We compare frozen TabPFN and Gaussian process (GP) surrogates across 13 configurations on 33 analytical benchmarks: 8 ordinal engineering, 4 new categorical engineering and 21 synthetic problems. The categorical engineering constructions add material, cross-section or head-type choices to established design formulations. Each configuration is evaluated with 10 seeds and 200 sequential evaluations after initialization, using plain, trust-region or HEBO search. We assess the recorded benchmark penalty responses through shared empirical targets, paired final responses and problem-level uncertainty. Under plain search, TabPFN reaches the ordinal engineering target in 43 of 80 runs, compared with 25 for GP, and finishes with a lower response in 50 paired runs, versus 6 GP wins and 24 ties. Within HEBO, the corresponding target counts are 62 and 50, although the advantage depends on target construction and problem composition. On categorical engineering, each HEBO configuration improves the final response over its plain counterpart in 38 of 40 runs, while the surrogate preference remains unresolved. These results identify where TabPFN helps on the tested suite and show why surrogate choice must be assessed together with the search configuration. The benchmark constructions and evaluation protocol support further mixed-variable engineering comparisons.",
+      "url": "http://arxiv.org/abs/2612.37870v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.37870v1",
+      "tldr": "This paper benchmarks frozen TabPFN against Gaussian process surrogates for mixed-variable Bayesian optimization across ordinal and categorical engineering design problems and shows that TabPFN can improve ordinal-problem target attainment, especially under certain search configurations, while its advantage on categorical problems remains unresolved and depends on the surrounding search method.",
+      "detailed_reading": null,
+      "affiliations": [
+        "ETH Zürich",
+        "Massachusetts Institute of Technology"
+      ],
+      "affiliations_text": "ETH Zürich, Massachusetts Institute of Technology",
+      "score": 3.503033043678351,
+      "score_text": "3.5"
+    },
+    {
+      "id": "2612.37880v1",
+      "rank": 11,
+      "section": "quick",
+      "paper_id": "2026/12/24/261237880v1-motion-boundary-detection-with-pooled-global-context-early-exit-and-continual-learning-on-compmo",
+      "source": "arxiv",
+      "title": "Motion Boundary Detection with Pooled Global Context: Early Exit and Continual Learning on CompMo",
+      "authors": [
+        "Andreas Hirnsperger",
+        "Bertram Taetz"
+      ],
+      "authors_text": "Andreas Hirnsperger, Bertram Taetz",
+      "abstract": "We study TA-HRM, a fast-slow architecture with pooled global attention for detecting semantic boundaries in 3D motion. On CompMo, a fixed one-cycle exit was fastest on the same multidepth-supervised backbone and nearly matched the best deployable test F1@5 in both full-sequence and final-stage continual evaluation. Neither the learned halt-continue head nor a confidence rule showed a clear F1 gain over one cycle in paired test-sequence resampling. With frozen weights and the same decoder, overlapping attention windows improved the local Transformer from 0.8096 to 0.8162 IID F1@5 and raised recall near the original window edges, at about 31% higher forward latency. In shared-output domain-incremental evaluation, the window midpoint alone achieved 0.400 macro-F1@5, highlighting a positional prior in the annotation-defined task.",
+      "url": "http://arxiv.org/abs/2612.37880v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.37880v1",
+      "tldr": "This paper evaluates TA-HRM, a fast–slow architecture with pooled global attention for 3D motion boundary detection on CompMo, finding that a fixed one-cycle exit is fastest and nearly best, learned or confidence-based exits do not clearly improve F1@5, overlapping attention windows modestly improve a local Transformer at higher latency, and the window midpoint alone provides a notable positional prior in continual evaluation.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Wiener Neustadt University of Applied Sciences",
+        "IU International University of Applied Sciences"
+      ],
+      "affiliations_text": "Wiener Neustadt University of Applied Sciences, IU International University of Applied Sciences",
+      "score": 3.42318304493122,
+      "score_text": "3.4"
+    },
+    {
+      "id": "2612.37938v1",
+      "rank": 12,
+      "section": "quick",
+      "paper_id": "2026/12/24/261237938v1-from-passive-phantoms-to-sensorized-testbeds-physical-simulators-for-robot-assisted-surgery",
+      "source": "arxiv",
+      "title": "From Passive Phantoms to Sensorized Testbeds: Physical Simulators for Robot-Assisted Surgery",
+      "authors": [
+        "Malak Mansour",
+        "Edoardo Fazzari",
+        "Abdalla Swikir",
+        "Cesare Stefanini"
+      ],
+      "authors_text": "Malak Mansour, Edoardo Fazzari, Abdalla Swikir, Cesare Stefanini",
+      "abstract": "Physical simulators for robot-assisted surgery are moving from passive phantoms, which allow practice without onboard skill assessment, toward sensorized testbeds that measure tool-tissue interaction. Recording tissue forces by clinical robots is limited; therefore, these measurements are needed for assessment, feedback, and AI training. No review describes the stages of this transition or what to report at each. We searched PubMed and Semantic Scholar and included 151 studies (2003-2026) using robotic instruments on physical models or tissue. We use three frameworks: five stages for what a platform measures (passive, characterized against tissue, instrumented, sensorized, and data or autonomy testbeds), six evidence levels for what has been shown, and our \\PHYSIM{} framework (Purpose and procedure, Haptic response of the material, Yielding organ, Sensorization and signal quality, Interpretability and feedback, Maintenance and reproducibility) for what to report. Two gaps emerged. First, sensors were common in generic tasks but rare in procedure-specific models and missing from patient-specific ones, where procedural risks lie. Second, most sensorized platforms reached low evidence levels; of the 22 studies reporting transfer or patient and economic outcomes, 18 used passive phantoms. Sensorizing procedure-specific models is the clearest next step, and a platform's claims should match its stage and evidence level.",
+      "url": "http://arxiv.org/abs/2612.37938v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.37938v1",
+      "tldr": "This review of 151 studies proposes frameworks for stages, evidence levels, and reporting of physical simulators in robot-assisted surgery, and finds that sensorization is common in generic tasks but rare in procedure-specific and absent in patient-specific models, recommending that future work sensorize procedure-specific models and align platform claims with their achieved stage and evidence level.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Mohamed Bin Zayed University of Artificial Intelligence"
+      ],
+      "affiliations_text": "Mohamed Bin Zayed University of Artificial Intelligence",
+      "score": 3.392528787100075,
+      "score_text": "3.4"
+    },
+    {
+      "id": "2612.37997v1",
+      "rank": 13,
+      "section": "quick",
+      "paper_id": "2026/12/24/261237997v1-tensor-geometry-of-shared-representations-information-realizability-and-learning",
+      "source": "arxiv",
+      "title": "Tensor Geometry of Shared Representations: Information, Realizability, and Learning",
+      "authors": [
+        "Zhongpai Gao"
+      ],
+      "authors_text": "Zhongpai Gao",
+      "abstract": "How much accuracy do tasks lose when they must use the same representation? We measure this cost by comparing the best joint prediction with what each task can achieve on its own. Consider two lists of $d$ independent standard normal variables. One task asks for the table of all products between the lists and the other for its transpose. Either task alone needs one factor per row and one per column. Together they must agree on how to arrange the cells, but each fits its own coefficients. We allow each task to add up to $d^{α+o(1)}$ weighted output patterns and $d^{ω+o(1)}$ tables of row and column products. If $(\\max\\{α-1,0\\})^2+ω^2<1$, the smallest average squared error approaches half the error of predicting zero. Solving one task and ignoring the other already achieves this limit. On or above the boundary, exact prediction is possible within these exponents. Both results hold for real coefficients and for integer coefficients with modular corrections. We derive error bounds under limits on observations, memory and training. A separate example shows how a finite test for Gaussian features can miss a cost of sharing. Finally, for systems of linear equations, we give sharp bounds on how far the joint error can vary when smaller experiments agree and how much a decision based on those experiments can cost.",
+      "url": "http://arxiv.org/abs/2612.37997v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.37997v1",
+      "tldr": "This paper quantifies the cost of forcing tasks to share a representation, showing for Gaussian product-table tasks a sharp threshold at \\((\\max\\{\\alpha-1,0\\})^2+\\omega^2=1\\): below it, the best shared error approaches half the zero-prediction error and is already achieved by solving one task while ignoring the other, whereas on or above it exact prediction is possible—alongside bounds under observation, memory, and training limits and examples of how finite Gaussian-feature tests can miss sharing costs and how joint errors can vary across compatible linear systems.",
+      "detailed_reading": null,
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 3.390760525237387,
+      "score_text": "3.4"
+    },
+    {
+      "id": "2612.37968v1",
+      "rank": 14,
+      "section": "quick",
+      "paper_id": "2026/12/24/261237968v1-inventory-position-reduction-for-battery-offers-under-linear-ramp-dispatch",
+      "source": "arxiv",
+      "title": "Inventory-Position Reduction for Battery Offers Under Linear-Ramp Dispatch",
+      "authors": [
+        "Fanxing Ning",
+        "Jianguo Zhu"
+      ],
+      "authors_text": "Fanxing Ning, Jianguo Zhu",
+      "abstract": "A battery in Australia's National Electricity Market ramps linearly to a new power target every 5 min and is settled on the energy under the ramp, so half of each target's energy settles at the next interval's price. Step valuation treats each target as constant power over its interval and prices this energy at the current price; dynamic programming needs the present power as a second state variable to price it correctly. This paper proposes the inventory-position reduction, which replaces both state variables by the stored energy left after a hypothetical linear ramp to zero and prices each target at a weighted mean of its own price and the next expected price. The reduction is exact when no feasible ramp crosses zero and the feasible targets depend on power only through this position. Otherwise, on a fixed price path, a linear program plus a dual-based reversal premium bounds the physical optimum. Closed-form switching prices show how the next price shifts the offer threshold between targets. In a 1004-day simulation, the reduction earns 7.0% more profit than step valuation in the four mainland regions and is noninferior to two-dimensional dynamic programming with a median of 81% less computing time.",
+      "url": "http://arxiv.org/abs/2612.37968v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.37968v1",
+      "tldr": "The paper proposes an inventory-position reduction that collapses battery offer optimization under linear-ramp settlement to a single state based on stored energy after a hypothetical ramp to zero, pricing ramp-settled energy using current and next expected prices; it is exact under specified conditions and, in a 1004-day NEM simulation, earns 7.0% more profit than step valuation while matching two-dimensional dynamic programming with a median 81% reduction in computing time.",
+      "detailed_reading": null,
+      "affiliations": [
+        "The University of Sydney"
+      ],
+      "affiliations_text": "The University of Sydney",
+      "score": 3.3037857031732036,
+      "score_text": "3.3"
+    },
+    {
+      "id": "2612.37828v1",
+      "rank": 15,
+      "section": "quick",
+      "paper_id": "2026/12/24/261237828v1-a-tell-is-not-a-cartel-when-informative-prices-look-like-algorithmic-collusion",
+      "source": "arxiv",
+      "title": "A Tell Is Not a Cartel: When Informative Prices Look Like Algorithmic Collusion",
+      "authors": [
+        "Rohan Pandey",
+        "Shree Murthy"
+      ],
+      "authors_text": "Rohan Pandey, Shree Murthy",
+      "abstract": "When one pricing algorithm knows more about demand than its rival, its prices can reveal what it knows. It is tempting to conclude that the algorithms coordinate by signalling: the rival's price becomes informative about demand, and profits fall when the signal is scrambled. We test this account with deep reinforcement learners in a continuous-time logit duopoly. We first prove that competitive prices pass through at most one fifth of a demand shift, while joint-monopoly prices pass through at least twice as much as competitive ones, and that short-sighted competitors leave the same informational traces as signalling firms. We then train zero-patience twins, which cannot collude by construction. They show more information in the uninformed firm's price than patient learners ($0.78$ against $0.45$ nats) and broadly similar losses under scrambling, while earning less than competitive profits. Replacing only the price the rival sees, and not the price customers pay, changes the collusion index of finished policies by about $0.02$ or less in our baseline markets. The profit advantage of one-sided information is itself fragile: it is significant at all five noise levels in our main grid, but falls from $0.29$ to $0.04$ when one of them is repeated on fresh seeds, and it never reliably exceeds that of shared information. A placebo signal leaves open whether information matters during learning. On their own, informative prices are not evidence of collusion, and tests for signalling need a control that cannot collude.",
+      "url": "http://arxiv.org/abs/2612.37828v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.37828v1",
+      "tldr": "In a deep reinforcement-learning logit duopoly, informative rival prices and profit losses under signal scrambling do not by themselves evidence algorithmic collusion, because zero-patience learners that cannot collude reproduce those informational traces and scrambling losses, while intervening on only the price the rival sees barely changes collusion.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Independent Researcher"
+      ],
+      "affiliations_text": "Independent Researcher",
+      "score": 3.018609819199982,
+      "score_text": "3.0"
+    }
+  ],
+  "errors": []
+}
