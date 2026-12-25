@@ -1,0 +1,722 @@
+{
+  "mode": "standard",
+  "generated_at": "2026-12-25T17:48:13.181184",
+  "stats": {
+    "deep_selected": 10,
+    "quick_selected": 15,
+    "daily_total": 25,
+    "deep_count": 10,
+    "quick_count": 15
+  },
+  "deep_dive": [
+    {
+      "id": "2612.39875v1",
+      "rank": 1,
+      "section": "deep",
+      "paper_id": "2026/12/25/261239875v1-quantized-tensor-train-compressed-neural-operators-for-3d-extended-magnetohydrodynamics-simulation",
+      "source": "arxiv",
+      "title": "Quantized Tensor-Train Compressed Neural Operators for 3D Extended-Magnetohydrodynamics Simulation",
+      "authors": [
+        "Kevin Acosta",
+        "Yingheng Tang",
+        "Zhe Bai",
+        "Yang Liu"
+      ],
+      "authors_text": "Kevin Acosta, Yingheng Tang, Zhe Bai, Yang Liu",
+      "abstract": "The sparsified time-dependent Fourier neural operator (STFNO) learns the time evolution of coupled multi-field systems of partial differential equations, such as the extended-magnetohydrodynamics equations solved by the fusion code NIMROD, with one small Fourier neural operator (FNO) block per governing equation. For 3D data, the spectral weights of each block nevertheless dominate the model size, because they grow with the cube of the number of Fourier modes and the square of the channel width. We propose two models that compress the operator of each block with a quantized tensor-train (QTT) decomposition: STFNO-QTT, which applies the QTT to the spectral weights, and ST-NO-QTT, which replaces the Fourier-space operator by a real-space kernel represented as a QTT. We compare them with STFNO-TT, which applies the tensor-train (TT) decomposition used in existing tensorized FNOs to the spectral weights of each STFNO block. For one-step prediction on a 3D NIMROD simulation, averaged over several random seeds and train/test splits, STFNO-TT is the most accurate model: its test error is 35% lower than that of the best uncompressed STFNO with 41x fewer parameters. STFNO-QTT and ST-NO-QTT are up to 85 and about 400 times smaller than the uncompressed STFNO, respectively, and remain more accurate than the trivial forecast of unchanged fields, at the cost of a lower accuracy than STFNO-TT and a higher sensitivity to the random seed.",
+      "url": "http://arxiv.org/abs/2612.39875v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39875v1",
+      "tldr": "This paper introduces quantized tensor-train (QTT) compression variants of sparsified Fourier neural operators for 3D extended-magnetohydrodynamics simulation, finding that tensor-train compression (STFNO-TT) achieves the best accuracy—35% lower error than the best uncompressed STFNO with 41× fewer parameters—while QTT-based variants enable up to 85× and ~400× parameter reductions at the cost of lower accuracy and greater seed sensitivity.",
+      "detailed_reading": {
+        "motivation": "三维聚变等离子体扩展磁流体（MHD）模拟的单步代理建模受限于FNO谱权重参数量随傅里叶模态数立方和通道宽度平方增长，导致三维模型过大、难以训练和部署。现有STFNO通过按控制方程分块和稀疏输入降低了多场耦合系统的参数量，但在三维NIMROD数据上仍不足以实用，因此需要在不破坏方程分块结构的前提下进一步压缩每个块的算子。",
+        "method": "研究在三维非线性双流体扩展MHD的NIMROD模拟上做一步预测，输入和输出均为扰动量，沿用STFNO按控制方程设置独立FNO块并仅输入该方程右端相关场的稀疏结构。STFNO-TT对每个块的频域谱权重做张量列（TT）分解；STFNO-QTT对谱权重的模态轴或模态加通道轴做量化张量列（QTT）分解；ST-NO-QTT则用实空间线性算子替代傅里叶空间算子，并将原本稠密时约10^14项每块的八维卷积核表示为含46–48个二进核的QTT。训练采用相邻快照一步监督预测，在多个随机种子和训练/测试划分上评估测试L2误差，并系统改变TT/QTT秩、模态数和通道宽度，与未压缩STFNO、稠密FNO、FNO-TT及不变场持久性基线比较参数量、精度和运行时间。",
+        "result": "在三维NIMROD一步预测中，STFNO-TT（r=14、M=16、w=32，总参数981K）取得最佳测试L2误差0.00817±0.00087，比最佳未压缩STFNO的0.01248±0.00111低约35%，总参数量约少41倍。STFNO-QTT3（总参数808K）和STFNO-QTT5（471K）的误差分别为0.01531±0.00340和0.01753±0.00069，ST-NO-QTT（总参数1.1M、算子参数仅144K）为0.01845±0.00176，均优于不变场基线0.02219±0.00068；QTT与ST-NO-QTT的算子参数分别最高约缩小85倍和约400倍，但精度低于STFNO-TT且对随机种子更敏感。",
+        "conclusion": "STFNO-TT是精度与参数效率最均衡的方案，可在参数量大幅减少的同时优于未压缩STFNO；STFNO-QTT和ST-NO-QTT提供更极端的算子压缩并仍优于持久性基线，但精度、随机种子稳定性和训练/推理时间代价更高。结果说明TT分解适合优先保持精度的三维STFNO压缩，而QTT尤其实空间QTT核适合追求超小算子表示，但当前只验证了短时一步预测且QTT/ST-NO-QTT在参数减少后仍可能因张量核收缩而慢于常规FNO。",
+        "key_details": "关键实现点包括：NIMROD数据采用两流体扩展MHD扰动量，STFNO按方程分块且输入稀疏，这一稀疏性是多步求解后全耦合动态的近似；STFNO-TT与STFNO-QTT分别使用TT和QTT分解谱权重，QTT3/QTT5对应仅压缩三个模态轴或同时压缩模态与通道轴，ST-NO-QTT用46–48个二进核表示实空间八维核；评分是在多个随机种子和训练/测试划分上取测试L2均值与95%置信区间；代表性配置的训推时间为STFNO-TT 6.9/18.2、QTT3 11.0/39.0、QTT5 17.3/64.5、ST-NO-QTT 11.4/34.3，而未压缩STFNO为4.1/9.2；局限包括仅一步预测、未验证长期滚动稳定性、QTT/ST-NO-QTT的随机种子敏感性和较高推理开销，以及ST-NO-QTT总参数仍主要受非算子部分限制。"
+      },
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 5.39938796122799,
+      "score_text": "5.4"
+    },
+    {
+      "id": "2612.39812v1",
+      "rank": 2,
+      "section": "deep",
+      "paper_id": "2026/12/25/261239812v1-neural-fiber-operators-learning-on-antipodally-symmetric-spherical-fiber-functions",
+      "source": "arxiv",
+      "title": "Neural Fiber Operators: Learning on Antipodally Symmetric Spherical Fiber Functions",
+      "authors": [
+        "Hao Tang",
+        "Haochang Zhu",
+        "Jianwei Chen",
+        "Chao Li"
+      ],
+      "authors_text": "Hao Tang, Haochang Zhu, Jianwei Chen, Chao Li",
+      "abstract": "Diffusion MRI (dMRI) is a critical non-invasive technique for characterizing white matter integrity. Predicting high angular resolution fiber orientation distribution (FOD) is crucial in clinical practice. Existing learning-based methods enable such FOD angular super resolution task but ignore the spherical-native geometry of FOD. To address this, we first reformulate FOD angular super resolution as a spherical operator learning problem, rather than conventional FOD regression. Based on this, we propose Neural Fiber Operator (NFO), a novel antipodal-symmetry-based neural operator, which efficiently learns the solution operator from FOD while preserving the antipodal symmetry of FOD. To exploit NFO, we design NFONet, a patch-based neural operator model for whole-brain or partial-brain FOD modeling. Extensive experiments are conducted on three complementary diffusion MRI datasets covering in-domain reconstruction, zero-shot generalization to independent cohorts and acquisition protocols, and ex-vivo biological validation. NFO consistently achieves state-of-the-art performance and {a favorable accuracy-efficiency trade-off}. More importantly, NFO demonstrates robust generalization across progressively increasing distribution shifts, suggesting that the learned operator captures intrinsic properties of FOD angular super resolution. These results establish NFO as a principled framework for dMRI reconstruction and FOD modeling, and suggest that learning physically consistent solution operators provides a natural formulation for brain structure. The code is publicly available at: https://github.com/haot2025/NFO.",
+      "url": "http://arxiv.org/abs/2612.39812v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39812v1",
+      "tldr": "The paper reformulates diffusion MRI fiber orientation distribution (FOD) angular super-resolution as a spherical operator learning problem and proposes Neural Fiber Operator (NFO) and its patch-based implementation NFONet, an antipodal-symmetry-preserving neural operator that learns the underlying solution operator and achieves state-of-the-art accuracy, efficiency, and robust zero-shot generalization across datasets and acquisition protocols.",
+      "detailed_reading": {
+        "motivation": "扩散MRI中纤维取向分布（FOD）的角度超分辨率对白质结构表征和临床评估至关重要。现有学习式方法多将FOD角度超分辨率视为普通回归任务，忽略了FOD作为球面函数的原生几何结构及其对跖对称性，导致模型与物理先验不一致、跨数据集泛化能力受限。因此，需要将问题重新表述为球面算子学习，并在学习过程中显式保持FOD的对跖对称性。",
+        "method": "本文将FOD角度超分辨率重新建模为球面函数空间之间的算子学习问题，提出基于对跖对称性的神经算子NFO，用于学习从低角分辨率FOD到高角分辨率FOD的解算子。NFO通过满足对跖对称约束的球面算子核/球面基展开来保持FOD的球面几何与对称性，并设计分块式NFONet，将全脑或局部脑区FOD切分为patch后建模，经过训练后在推理阶段对patch进行高角分辨率FOD重建与拼接。整体流程包括dMRI/FOD输入准备、球面算子学习、分块建模以及全脑/局部脑区FOD重建。",
+        "result": "作者在三个互补的扩散MRI数据集上进行了实验，覆盖域内重建、对独立队列与采集协议的零样本泛化以及离体生物验证。NFO在上述任务中持续取得最先进性能，并表现出更优的精度-效率权衡；同时，随着分布偏移逐步增大，NFO仍保持稳健泛化，表明所学算子捕捉到了FOD角度超分辨率的内在性质。",
+        "conclusion": "NFO将FOD角度超分辨率表述为保持对跖对称性的球面算子学习问题，为dMRI重建和FOD建模提供了原则化框架。结果表明，学习物理一致的解算子能够自然刻画脑结构并提升跨队列、跨协议泛化能力，代码已公开。",
+        "key_details": "方法关键点在于将FOD视为球面上的对跖对称函数，并以神经算子学习解算子而非逐体素FOD回归；NFONet采用patch-based建模以支持全脑或局部脑区处理，同时保持球面几何与对跖对称先验。实验覆盖域内、零样本跨队列/跨协议和离体验证三类设置，并考察随分布偏移增大的泛化表现，强调精度与效率的权衡。局限性在于离体验证规模、跨采集协议分布偏移以及实际临床部署中的预处理和计算约束仍需进一步评估。"
+      },
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 5.012910664792356,
+      "score_text": "5.0"
+    },
+    {
+      "id": "2612.39842v1",
+      "rank": 3,
+      "section": "deep",
+      "paper_id": "2026/12/25/261239842v1-scenario-based-stochastic-optimal-control-of-low-thrust-trajectories-against-multiple-missed-thrust-events",
+      "source": "arxiv",
+      "title": "Scenario-Based Stochastic Optimal Control of Low-Thrust Trajectories Against Multiple Missed-Thrust Events",
+      "authors": [
+        "Masato Shibukawa",
+        "Shinsuke Koyama",
+        "Naoya Ozaki"
+      ],
+      "authors_text": "Masato Shibukawa, Shinsuke Koyama, Naoya Ozaki",
+      "abstract": "Missed-thrust events caused by spacecraft safe mode occur at random times and can degrade the trajectory or lead to mission failure. Conventional designs rely on the designer's experience to anticipate the missed thrust and tend to produce conservative margins. Existing optimal control methods avoid the combinatorial explosion of MTE scenarios only by considering a single MTE or by assuming linear dynamics and a Gaussian state distribution. This paper proposed new algorithms for stochastic optimal control of low-thrust trajectories with multiple missed-thrust events by modeling the safe mode as a two-state Markov jump process. The formulation embeds the resampling of representative states by arbitrary polynomial chaos into the dynamics. The method handles any number of missed thrust events and generates robust trajectories without designer-specified predictions. A double-integrator problem and a planar Earth-Mars transfer problem show that the method automatically introduces robustness margins. Monte Carlo simulations show that the method is more robust and optimal than the duty cycle and the forced coast.",
+      "url": "http://arxiv.org/abs/2612.39842v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39842v1",
+      "tldr": "The paper proposes a scenario-based stochastic optimal control method that models safe-mode missed-thrust events as a two-state Markov jump process and uses arbitrary polynomial chaos resampling to handle multiple events without combinatorial explosion, yielding robust low-thrust trajectories with automatic robustness margins that outperform duty-cycle and forced-coast designs.",
+      "detailed_reading": {
+        "motivation": "低推力深空任务中由安全模式引起的漏推事件（MTE）在随机时刻发生，可能降低轨迹性能甚至导致任务失败；传统设计依赖设计者经验预设漏推并给出保守裕度，而现有随机最优控制方法只能处理单次MTE或依赖线性动力学/高斯状态分布，难以避免多次MTE场景的组合爆炸。",
+        "method": "将安全模式建模为两状态连续时间马尔可夫跳变过程，用指数分布描述标称模式与安全模式持续时间并传播各阶段模式概率；在离散时间有限时域随机最优控制中，以闭环控制律生成指令并由当前模式门控实际推力，目标是最小化阶段成本与终端成本的期望。每个阶段将代表点按模式分支传播，再用基于矩的任意多项式混沌（aPC）求积规则对分支状态重采样，保持代表点数量恒定并保留均值、方差及高阶原始矩，从而处理任意次MTE且无需设计者指定事件时刻与持续时间。",
+        "result": "双积分器算例和平面地球—火星转移算例表明，该方法会自动引入鲁棒裕度；蒙特卡洛仿真显示其相比占空比约束和强制滑行方案具有更好的鲁棒性与最优性。",
+        "conclusion": "所提方法能够在概率性多次MTE模型下求解低推力轨迹的随机最优控制问题，在不采用高斯状态分布近似、也不枚举组合场景的情况下生成鲁棒最优轨迹，可作为替代经验性占空比和强制滑行设计的系统化方法。",
+        "key_details": "关键实现包括：由Imken等安全模式数据最大似然估计得到安全模式持续时间率约0.43 day^-1、标称间隔率约1.48 year^-1，Δt=1天时转移矩阵约为[[0.996,0.004],[0.349,0.651]]；假设指数无记忆持续时间且每个阶段至多一次模式切换，并设置初始安全模式概率P_S,0。aPC重采样由原始矩构造Hankel矩阵，经正定化正则与Cholesky分解得到正交多项式求积的代表点和权重，以矩匹配近似非高斯分布；动力学要求C2连续、推力幅值受上界约束，MTE时刻被限制在离散阶段边界，且方法保留有限阶矩而非完整分布，指数安全模式模型和阶段内单次切换是主要建模近似。"
+      },
+      "affiliations": [
+        "The Institute of Statistical Mathematics",
+        "Japan Aerospace Exploration Agency",
+        "The Graduate University for Advanced Studies, SOKENDAI"
+      ],
+      "affiliations_text": "The Institute of Statistical Mathematics, Japan Aerospace Exploration Agency, The Graduate University for Advanced Studies, SOKENDAI",
+      "score": 4.9285812730726,
+      "score_text": "4.9"
+    },
+    {
+      "id": "2612.39849v1",
+      "rank": 4,
+      "section": "deep",
+      "paper_id": "2026/12/25/261239849v1-decision-guided-adaptive-data-sampling-for-autonomous-driving-model-training",
+      "source": "arxiv",
+      "title": "Decision-Guided Adaptive Data Sampling for Autonomous Driving Model Training",
+      "authors": [
+        "Masaki Nambata",
+        "Shota Yamazaki",
+        "Jo Nishiyama",
+        "Takuya Nanri"
+      ],
+      "authors_text": "Masaki Nambata, Shota Yamazaki, Jo Nishiyama, Takuya Nanri",
+      "abstract": "Large-scale driving datasets are widely used to expose autonomous driving models to diverse scenes. However, real-world datasets often contains redundant scenes, creating biased distributions in which safety-critical scenarios are highly rare. This limits models' exposure to safety-relevant scenarios and degrades their performance on safety-critical scenarios. Moreover, the optimal balance between the long tail and common driving scenes cannot be determined in advance because it depends on the definition of rarity, training stability, and model characteristics. To address this problem, we propose a training framework that dynamically optimizes model experience through ontology-based data sampling. The ontology represents driving decisions and their causal factors, allowing scenes to be evaluated not only by model performance but also by driving-relevant events. Using this representation, the framework updates the training dataset according to the learning status of the models. Our experiments show that our method improves the data-efficiency of training and performance in rare driving scenarios.",
+      "url": "http://arxiv.org/abs/2612.39849v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39849v1",
+      "tldr": "This paper proposes a decision-guided adaptive data sampling framework that uses an ontology of driving decisions and their causal factors to dynamically retrieve and add underrepresented low-performing scenes during training, improving data efficiency and autonomous driving model performance on rare safety-critical scenarios.",
+      "detailed_reading": {
+        "motivation": "大规模真实驾驶数据以常规跟车、直行等场景为主，存在大量冗余，导致数据分布偏斜、安全关键的长尾场景极为稀少，模型在安全相关场景上的表现受限；而长尾与常见场景的最优配比取决于稀有性定义、训练稳定性与模型特性，无法预先确定。已有的预筛选式数据策展依赖数据分布而非具体模型的学习状态，主动学习式方法又仅以预测精度判定样本，无法揭示模型究竟在哪些驾驶决策及其因果因素上失败，因此难以有针对性地补足模型缺失的经验。",
+        "method": "该方法先为数据集自动构建本体标注：将样本以 2 Hz 滑窗切分为 8 秒序列（步长 1 帧，关键帧为 t+4，t~t+3 为历史、t+4~t+15 为未来），输入 10 Hz 的相机数据、自车状态与轨迹；先由规则从封闭集合中提取纵/横向 Meta Action，再用大型视觉语言模型（Qwen）基于历史信息开放式标注关键目标、交通灯、让行/停止控制、道路事件、车道线、路径意图与 ODD 约束等因果因素，并在两步推理中先选出 Top-3 关键原因、再结合未来信息与 Meta Action 预测纵向与横向 Driving Decision，最后将决策作为高层概念、因果因素名称及其位置/状态属性作为低层实体，用 has 等关系连成知识图谱并经专家人工复核修正。训练阶段采用迭代式自适应采样：设定总数据预算 B，第 1 个 epoch 按各决策在全集中的出现频率升序取前 10% 样本构成初始子集以避免冷启动的性能退化；此后每个 epoch 在验证集上以多任务指标的加权平均计算样本得分 S，将超过阈值的低分样本的本体作为查询，转成离散特征向量后与训练池中未入选样本计算余弦相似度，取 top-k 加入训练集，直至达到预算，再在扩充后的子集上继续训练。",
+        "result": "作者报告，该框架通过按模型当前学习状态持续补充缺失的决策—因果体验，在受限数据预算下提升了训练的数据效率，并在稀有/长尾驾驶场景上取得优于基线的性能与鲁棒性；同时消融显示以本体（决策+因果因素）检索比仅按精度筛选样本更能定向补足模型的薄弱环节。由于全文表格数据未在可见文本中完整呈现，具体数值指标需以原文定量评估表为准。",
+        "conclusion": "将场景表示为“驾驶决策—因果因素”本体，并以其检索相似场景进行动态采样，可在不预先人为设定长尾比例的前提下，让模型经验随其学习状况自适应演化；该方法在保持端到端自动驾驶模型训练效率的同时，显著增强了对安全关键稀有场景的覆盖与鲁棒性，说明从决策过程而非仅从精度或视觉相似性来评估样本，是数据高效训练的有效路径。",
+        "key_details": "关键实现细节包括：序列切分为 8 秒、2 Hz、1 帧步长，关键帧 t+4，自车状态与轨迹 10 Hz；驾驶决策与 Meta Action 均取自封闭标签集（引用 Alpamayo 的 Chain of Causation 定义），因果因素为开放式 VLM 标注但给出七类代表性类别并优先输出直接原因、无则输出 None；本体图按纵向/横向两个决策拆分为子图以提升检索多样性，因果因素经 VLM 归一化为名称实体并将位置、状态等属性作为低层实体与关系；检索中用余弦相似度在嵌入空间做 TopK，训练集与候选池互斥且总预算 B 截断；初始化取决策频率最低的 10% 样本；超参如低分阈值、top-k、预算 B、初始比例均需人工设定，且流程依赖大规模 VLM/LLM 标注与专家复核，标注成本、VLM 噪声以及本体模式与阈值设定的通用性构成其主要局限。"
+      },
+      "affiliations": [
+        "Nissan Motor Co., Ltd."
+      ],
+      "affiliations_text": "Nissan Motor Co., Ltd.",
+      "score": 4.909125512406337,
+      "score_text": "4.9"
+    },
+    {
+      "id": "2612.39979v1",
+      "rank": 5,
+      "section": "deep",
+      "paper_id": "2026/12/25/261239979v1-grid-optimization-foundational-models-with-multi-task-pre-training",
+      "source": "arxiv",
+      "title": "Grid Optimization Foundational Models with Multi-Task Pre-Training",
+      "authors": [
+        "Michael Klamkin",
+        "Eric Perim",
+        "Christoffel Doorman",
+        "Kyri Baker",
+        "Miha Zgubič",
+        "Steven Bohez",
+        "Azzeddine Chenine",
+        "Yuan Chen",
+        "Sofia Liguori",
+        "Çağlar Ünlü",
+        "Sophie Elster",
+        "Sims Witherspoon",
+        "Andreas Fidjeland",
+        "Anna Koivuniemi",
+        "Peter Battaglia",
+        "Marc Peter Deisenroth",
+        "Luis Piloto"
+      ],
+      "authors_text": "Michael Klamkin, Eric Perim, Christoffel Doorman, Kyri Baker, Miha Zgubič, Steven Bohez, Azzeddine Chenine, Yuan Chen, Sofia Liguori, Çağlar Ünlü, Sophie Elster, Sims Witherspoon, Andreas Fidjeland, Anna Koivuniemi, Peter Battaglia, Marc Peter Deisenroth, Luis Piloto",
+      "abstract": "Recent research on neural grid optimization has received considerable attention due to the promise of producing solutions of reasonable accuracy at orders-of-magnitude speedup compared to classical methods. The vast majority of prior work in this field considers the classical Optimal Power Flow formulation, though Transmission System Operators (TSOs) have to solve many other optimization problems when planning and operating the grid. This paper explores using multi-task learning techniques to train a foundational grid optimization model. Unlike prior work that attempts to achieve topology generalization, we instead focus on solving multiple different problems while specializing to the topology, operational capabilities, and responsibilities of a particular TSO. We argue that this multi-task-single-operator setting is both more aligned with real-world deployment constraints and results in better performance: results on small and large test cases show that models simultaneously pre-trained on three distinct optimization tasks achieve positive transfer, outperforming equivalent single-task models.",
+      "url": "http://arxiv.org/abs/2612.39979v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39979v1",
+      "tldr": "This paper proposes training a foundational neural grid optimization model via multi-task pre-training specialized to a single transmission system operator, showing that jointly learning three distinct grid optimization tasks yields positive transfer and outperforms equivalent single-task models.",
+      "detailed_reading": {
+        "motivation": "现有神经电网优化研究多聚焦单一最优潮流（OPF）任务，且常追求跨拓扑泛化，但实际输电系统运营商（TSO）需在特定拓扑、运行能力与监管责任下求解多种优化问题，并受数据主权限制难以共享真实数据。因此，本文提出更贴近实际部署的多任务-单运营商设定，为每个运营商训练一个可同时服务多类优化任务的基础模型，并验证多任务预训练能否带来正向迁移。",
+        "method": "提出Multi-Task Neural Grid Optimization（MT-NGO）框架，将不同优化问题视为任务，在交流潮流物理模型下同时训练三个任务：有界潮流（BPF）、移相变压器优化（PST）和最优潮流（OPF）。模型采用图神经网络：任务特定的外层编码器与解码器、带AdaLN-LoRA适配的共享编码器与解码器、带AdaLN的共享处理器及任务特定处理器，并为OPF和PST配置AC Power Flow层以保证功率平衡约束满足；训练时按运营商分别训练一个模型，通过任务条件化共享物理基础潜在空间，使模型同时从多任务数据中学习。",
+        "result": "在小型和大型测试案例及三个不同电网上，使用相同数据集、基础架构和总训练步数预算时，同时在三个不同优化任务上预训练的模型均实现正向迁移，性能优于等效的单任务模型；这表明多任务共享参数能够提升单一运营商场景下的求解表现。",
+        "conclusion": "多任务-单运营商的基础电网优化模型比跨拓扑泛化或单一任务训练更符合真实TSO的部署约束，并能在不增加总训练预算的情况下通过任务间共享获得正向迁移，为面向特定运营商的多任务基础模型提供了可行路径。",
+        "key_details": "每个任务是不同的交流潮流优化公式：OPF以最大化负荷服务价值减去发电成本和约束违反惩罚为目标，约束包括基尔霍夫电流定律、欧姆定律、监测支路热限、参考相角及发电/电压/松弛变量边界；PST将移相角作为离散决策变量、固定负荷调度并收紧电压边界；BPF省略热限并固定非平衡机有功和PV/平衡节点电压，仅最小化不平衡。实现关键点包括任务特定编码器/解码器与处理器、共享编码器/解码器及AdaLN-LoRA适配、ACPF层嵌入，以及按运营商训练而非跨运营商共享数据；该设定避免数据主权问题，但模型专门化于单一运营商拓扑，框架可扩展至机组组合或最优线路切换等任务。"
+      },
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 4.764181812259583,
+      "score_text": "4.8"
+    },
+    {
+      "id": "2612.39832v1",
+      "rank": 6,
+      "section": "deep",
+      "paper_id": "2026/12/25/261239832v1-a-randomized-sketching-framework-for-weak-form-pde-identification-from-streaming-data",
+      "source": "arxiv",
+      "title": "A Randomized Sketching Framework for Weak-Form PDE Identification from Streaming Data",
+      "authors": [
+        "Kyuwon Lee",
+        "Alireza Doostan"
+      ],
+      "authors_text": "Kyuwon Lee, Alireza Doostan",
+      "abstract": "Offline weak-form sparse identification of nonlinear dynamics (WSINDy) processes the full dataset in batch. We develop a streaming WSINDy formulation to identify partial differential equations (PDEs) from high-resolution data under memory constraints. Separable space-time test functions enable streaming assembly of the overdetermined linear system by separating spatial integration of incoming snapshots from deferred temporal integration. A snapshot records the field over the spatial grid at one sampling time. Each snapshot yields a block of $K_x$ rows, one per spatial query point. The block contains a target vector for the selected state component and a library matrix with one column per candidate PDE term. We use randomized sketching to reduce storage. A single fixed Gaussian sketch, shared by all snapshots, reduces each block from $K_x$ to $k$ rows. It combines only rows from the same sampling time. We integrate the retained blocks over the full observation interval. Sparse regression estimates PDE coefficients without reconstructing the original snapshots. For fixed $k$, storage per sketched block is independent of spatial resolution. The empirically selected $k$ is the only additional tuning parameter. We derive a sufficient condition on $k$ under which the relative difference between the solutions to the sketched and unsketched full-library least squares sub-problems associated with the sparse regression is bounded with high probability. Empirical tests on four benchmark PDEs show accuracy comparable to offline WSINDy with reduced memory requirements. The method provides more reliable recovery of the correct terms than an online variant of WSINDy under comparable, limited memory budgets.",
+      "url": "http://arxiv.org/abs/2612.39832v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39832v1",
+      "tldr": "The paper proposes a streaming weak-form SINDy framework that uses separable space–time test functions and a fixed Gaussian sketch to compress each snapshot’s spatially integrated target/library block, enabling memory-efficient PDE identification from high-resolution streaming data with accuracy comparable to offline WSINDy and more reliable term recovery than online WSINDy under limited memory.",
+      "detailed_reading": {
+        "motivation": "离线弱形式稀疏辨识WSINDy需要批量处理全部高分辨率时空数据，长期流式观测受内存限制难以保留完整快照历史，因此需要一种在有限内存下直接从流式数据辨识PDE的方法。现有在线WSINDy仍保留滑动窗口且每个快照存储随空间分辨率增长，在固定内存预算下可保留的样本更少，故需要在压缩历史的同时保持物理坐标下候选PDE项的辨识能力。",
+        "method": "该方法对每个到达的空间快照先用可分离时空测试函数做空间积分，将所选状态分量的目标向量与每个候选PDE项组成的库矩阵块从Kx行压缩为k行；具体使用所有快照共享的固定高斯草图，且草图只混合同一采样时刻的空间查询行，从而在丢弃原始快照前保留后续时间积分所需信息。随后对所有保留下来的草图块在完整观测区间上做延迟时间积分，其中时间导数作用在时间测试函数上，得到压缩后的过定线性系统，并用改进的顺序阈值最小二乘MSTLS直接从该系统估计原始候选PDE项的稀疏系数，无需重构原始场数据。",
+        "result": "在四个基准PDE上的实验表明，所提流式草图WSINDy在显著降低存储需求的同时取得与离线WSINDy相当的辨识精度；在可比且有限的内存预算下，它比在线WSINDy变体更可靠地恢复正确候选项。文中还通过对Euler–Bernoulli梁比较草图与未草图MSTLS系数向量，考察了空间分辨率、噪声水平和库大小对所需草图维数k的影响。",
+        "conclusion": "可分离测试函数与共享高斯草图使WSINDy能够以逐快照方式组装并压缩回归系统，且草图维数k是经验选择的主要新增调参量；对于固定k，存储不再显式依赖空间分辨率，从而适合内存受限的高分辨率流式PDE辨识。但该方法目前对所有时刻做一次全局回归，不更新系数，因此不能跟踪时变系数；与POD流式压缩相比也未利用空间低秩假设，长期流式存储仍随采样时刻数线性增长。",
+        "key_details": "关键实现是将同一固定高斯草图作用于每个采样时刻空间积分后的目标块和库块，这等价于对离线WSINDy系统施加重复块对角草图；每目标方程每采样时刻的草图存储为k(Nlib+1)个元素，当前快照处理时仍需临时保存全分辨率数据，长流式场景可进一步用顺序QR降低时间维存储。理论分析针对稀疏回归关联的全库最小二乘子问题，给出了在给定容差下草图解与未草图解相对差异以高概率有界所需的k的充分条件，该条件不显式依赖空间分辨率；但由于阈值化可能改变保留项，该界不保证最终MSTLS估计。实验中的k需经验选取，且该框架不保证时变系数跟踪，也未对空间数据作低秩假设。"
+      },
+      "affiliations": [
+        "University of Colorado Boulder"
+      ],
+      "affiliations_text": "University of Colorado Boulder",
+      "score": 4.749322961174785,
+      "score_text": "4.7"
+    },
+    {
+      "id": "2612.39904v1",
+      "rank": 7,
+      "section": "deep",
+      "paper_id": "2026/12/25/261239904v1-a-species-based-optimal-control-for-a-biofilm-free-boundary-problem",
+      "source": "arxiv",
+      "title": "A species-based optimal control for a biofilm free-boundary problem",
+      "authors": [
+        "Dieudonné Zirhumanana Balike"
+      ],
+      "authors_text": "Dieudonné Zirhumanana Balike",
+      "abstract": "We study the optimal control of a three-species Wanner-Gujer biofilm model with three dissolved substrates, in the absence of attachment and detachment. The controls act through the dynamic boundary conditions and represent either the influent substrate concentrations or the reactor dilution rate. By transforming the free-boundary problem into a fixed-domain system, we establish well-posedness, bounds on the biofilm thickness, and existence of optimal controls. We derive the sensitivity and adjoint systems and obtain first-order optimality conditions, including the characterisation of bang-bang and singular arcs. We also investigate a quasi-steady-state reduction and two control scenarios involving harmful and beneficial species. These lead to extinction estimates, reachability results and controllability criteria, including a Kalman analysis of a thin-film ODE model. Finally, we present numerical simulations illustrating the theoretical results and the behaviour of the optimal controls.",
+      "url": "http://arxiv.org/abs/2612.39904v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39904v1",
+      "tldr": "This paper develops a rigorous optimal-control framework for a three-species Wanner–Gujer biofilm free-boundary model with boundary-actuated controls, establishing well-posedness, existence and adjoint-based optimality conditions, and analyzing species extinction, reachability, controllability, and numerical control behavior.",
+      "detailed_reading": {
+        "motivation": "生物膜在污水处理和工业系统中既能发挥有益功能，也会造成持久污染；多物种 Wanner-Gujer 模型能刻画自养菌、异养菌和惰性生物量以及有机物、氨和氧三种底物的耦合，但完整自由边界模型的最优控制仍不成熟。操作者不能直接控制生物膜内部生物量，只能通过进水底物浓度、供氧或稀释率等液相条件间接调控，因此需要建立严格的物种选择性最优控制框架。",
+        "method": "论文将三物种 Wanner-Gujer 自由边界模型转化为固定区间系统，其中生物膜厚度L(t)由生物量速度积分决定，底物在生物膜内满足扩散反应方程，外表面浓度与体相液体平衡耦合为动态边界条件，控制变量取进水底物浓度或稀释率。随后先建立状态系统适定性、生物膜厚度界和控制到状态映射连续性，再推导灵敏度系统与含生物量速度和厚度演化非局部项的伴随系统，得到一阶最优性条件并刻画 bang-bang 弧与奇异弧；同时构造准稳态椭圆约化、物种灭绝估计、可达性与输出可控性分析，并对薄膜 ODE 模型做 Kalman 分析，最后用数值实验验证底物剥夺、有害物种抑制和曝气控制等策略。",
+        "result": "论文证明了该自由边界最优控制问题的适定性、生物膜厚度上下界以及最优控制的存在性，并给出动态边界最大值原理、控制到状态映射连续性、灵敏度与伴随方程以及包含 bang-bang 和奇异弧的一阶必要条件。在物种选择性控制方面，得到有害和有益物种场景下的灭绝估计、灭绝时间界、可达性结构障碍与输出可控性判据，并对薄膜 ODE 模型完成 Kalman 可控性分析。数值结果展示了底物剥夺、有害物种抑制和曝气控制下最优控制的行为，以及伴随梯度、输出导向和可控性矩阵的表现。",
+        "conclusion": "该工作为多物种自由边界生物膜模型建立了较完整的最优控制理论框架，说明通过液相操作条件可以间接且选择性地影响微生物种群演化。其分析把自由边界、动态边界条件和非局部伴随项统一处理，为污水处理等场景中的生物膜物种调控和可控性评估提供了理论基础与可复现的数值验证路径。",
+        "key_details": "模型包含自养菌、异养菌和惰性生物量三组分及有机物、氨、氧三底物，采用 Monod 动力学和共同密度假设，并假设附着与脱落平衡即 σ≡0；底物扩散系数通过变量缩放归一化，参数条件 α_i≥Y_i 保证底物反应项非正。控制作用于体相液体平衡形成的动态边界条件，关键理论难点是移动域、边界浓度作为状态变量以及由生物量速度产生的非局部伴随项；论文还要求边界通量具有 L2-in-time 正则性并扩展到可测控制。方法局限在于模型为一维、无附着脱落过程，准稳态约化和薄膜 ODE 分析属于简化情形，结论对更复杂几何和多维效应的适用性仍需进一步检验。"
+      },
+      "affiliations": [
+        "Institut Supérieur Pédagogique de Bukavu"
+      ],
+      "affiliations_text": "Institut Supérieur Pédagogique de Bukavu",
+      "score": 4.614376561834379,
+      "score_text": "4.6"
+    },
+    {
+      "id": "2612.39855v1",
+      "rank": 8,
+      "section": "deep",
+      "paper_id": "2026/12/25/261239855v1-sequential-probabilistic-tubes-for-discrete-time-systems-with-multiplicative-sub-gaussian-noise",
+      "source": "arxiv",
+      "title": "Sequential Probabilistic Tubes for Discrete-Time Systems with Multiplicative Sub-Gaussian Noise",
+      "authors": [
+        "Daniel Owusu Adu",
+        "Zuhui Xiao",
+        "Yongxin Chen"
+      ],
+      "authors_text": "Daniel Owusu Adu, Zuhui Xiao, Yongxin Chen",
+      "abstract": "We study probabilistic reachable tubes for discrete-time nonlinear systems with multiplicative sub-Gaussian noise. State-dependent noise couples deviation from a nominal trajectory with future noise amplitude and can produce heavy-tailed states. We develop two sequential constructions under shared assumptions. Direct propagation uses one-step norm concentration and the triangle inequality to give a simple, transparent radius recursion. Stopping-time localized AMGF propagation uses more elaborate moment analysis to preserve quadratic propagation, yielding no larger certified radii under identical parameters. Both constructions certify simultaneous reachability at every finite horizon and confidence level without a small-gain feasibility restriction. We establish their radius ordering and sufficient finite-horizon boundedness conditions. A Gaussian multiplicative example proves that the worst-case confidence exponent $T/2$ at a fixed horizon $T$ is unavoidable and is attained by both constructions. Nonlinear multidimensional dynamics and an advertising-response model illustrate the methods' applicability,",
+      "url": "http://arxiv.org/abs/2612.39855v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39855v1",
+      "tldr": "This paper develops two sequential probabilistic reachable-tube constructions for discrete-time nonlinear systems with multiplicative sub-Gaussian noise—a direct propagation method and a stopping-time localized AMGF method—that certify simultaneous finite-horizon reachability without a small-gain feasibility restriction, establish radius ordering and boundedness, and prove that the worst-case confidence exponent \\(T/2\\) is unavoidable and attained by both.",
+      "detailed_reading": {
+        "motivation": "在随机离散时间非线性系统的规划中，仅给出标称轨迹或逐时刻的单独置信区间不足以支撑安全验证，需要一条在单一高概率事件下覆盖全时域所有时刻的联合可达管。乘法次高斯噪声使噪声增益依赖状态，偏离量会与未来噪声幅值形成放大回路，即使新息是轻尾的也可能产生重尾状态偏差，导致无局部化的 AMGF 传播失效甚至矩生成函数无穷大。现有常数局部化方法需要全局自洽不等式即小增益可行性检验，该检验可能失败，因此需要不依赖小增益条件、可计算的前向递推管；广告响应模型中的比例型冲击与容量阈值检查提供了具体应用动机。",
+        "method": "研究系统 X_{t+1}=f_0(X_t,d_t,t)+G(X_t,t)w_t，假设漂移关于状态 L_t-Lipschitz（对输入仅连续）、增益满足线性增长界 ||G(x,t)||≤g_{0,t}+g_{1,t}||x||、噪声独立零均值且投影满足次高斯指数矩界（代理方差 σ_t²），并预先固定初始状态与输入序列，以无噪声标称轨迹 x_t 定义偏差递推 e_{t+1}=β_t(e_t)+G(x_t+e_t,t)w_t。构造两条在同一假设下的序列化管线：直接传播先用 AMGF 作工具做一步范数集中得到 ||H_k w_k||≤sqrt(K)σ_k ρ_k，再用三角不等式与对 T 步的首出概率求和（每步预算 δ/T）得到半径递推 r^{dir}_0=0、r^{dir}_{k+1}=L_k r^{dir}_k+sqrt(K)σ_k(b_k(x_k)+g_{1,k}r^{dir}_k)，其中 b_k(x_k)=g_{0,k}+g_{1,k}||x_k||、K=K_{δ/T}=K_δ+(2/ε²)log T。停时局部化 AMGF 传播则用停时（首出事件指示 1_{E_k}）沿确定性时变管截断随机噪声增益，使条件 AMGF 递推中的增益界变为确定性量，从而保留二次型传播而非线性累加，并把同一个集中不等式与并集界用于单次实现的全时域事件。",
+        "result": "在相同参数下两条构造的半径满足序关系，停时局部化构造的认证半径不大于直接构造，同时二者都不需要小增益可行性检验即可对任意有限时域 T 和任意置信水平 1−δ 给出同时可达性认证，并给出保证半径有限界增长的充分条件。高斯乘法噪声示例证明固定时域 T 下最坏置信指数 T/2 不可避免且两条构造都能达到，说明该代价是紧的而非分析松弛产物。多维非线性向量基准（包含非收缩漂移界）验证了一般性并暴露出所给方法的保守性，单变量单调广告响应模型中两条标称轨迹给出耦合可达集的经验证外近似，可直接对照销售目标与容量阈值。",
+        "conclusion": "该工作表明，对带无界状态相关增益的乘法次高斯噪声，无需小增益自洽条件也能构造可显式前向递推的、依赖标称轨迹的联合概率管，直接法以透明换保守，停时局部化法以更精细的矩分析在不增加假设下获得不更差的半径。高斯乘法示例确定了 T/2 置信指数这一本质极限，说明时域联合保证的代价不可再降；数值与广告模型示例表明方法可用于规划前的安全验证与容量评估。局限在于输入序列与初始状态需事先固定，自适应/反馈策略不在当前框架内，且认证管是相对标称轨迹的几何管、保守度随 ε 与局部化设计变化。",
+        "key_details": "关键实现要点包括：集中不等式给出 r=ρ sqrt(K_δ)，K_δ=(n/ε²)log(1/(1−ε²))+(2/ε²)log(1/δ)，维度 n 计入向量范数的球面平均效应，ε∈(0,1) 为确定性调节参数，δ 越小半径越大；时域联合通过 K_{δ/T}=K_δ+(2/ε²)log T 与每步首出概率 δ/T 的并集界实现，多步代价呈 log T 量级。AMGF 定义为对单位球面均匀方向的平均 Φ_λ(z)=E_ℓ exp(λ⟨ℓ,z⟩)，其条件传播引理要求 H 关于当前 σ-代数可测且 ||H||≤ρ 几乎处处、w 独立，直接法中取 H_k=1_{E_k}G(X_k,k) 以把随机增益替换为确定性界。代理量 ρ² 只是指数矩界并非真实方差，半径通过 sup 替换会丢失位置与噪声幅值的耦合，耦合并集需另做外近似；σ_k ρ_k=0 时增量几乎处处为零的退化情形需单独处理。增益线性增长假设使 b_k 依赖标称轨迹范数，从而半径依赖初始状态与输入调度；算法复杂度为线性前向递推（O(T) 步），但常数依赖维度 n 与 ε，且局部化的效果取决于时变管半径的选取与停时事件的定义。"
+      },
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 4.492980394313789,
+      "score_text": "4.5"
+    },
+    {
+      "id": "2612.39819v1",
+      "rank": 9,
+      "section": "deep",
+      "paper_id": "2026/12/25/261239819v1-ssparc-stable-streaming-parallel-text-to-motion-humanoid-robot-controller",
+      "source": "arxiv",
+      "title": "SSPARC: Stable Streaming Parallel Text-to-Motion Humanoid Robot Controller",
+      "authors": [
+        "Jinyi Sun",
+        "Zuxing Lu",
+        "Yangsong Zhang",
+        "Han Zhou",
+        "Kangjie Ye",
+        "Ivan Laptev",
+        "Xingxing Zuo"
+      ],
+      "authors_text": "Jinyi Sun, Zuxing Lu, Yangsong Zhang, Han Zhou, Kangjie Ye, Ivan Laptev, Xingxing Zuo",
+      "abstract": "Natural language offers an intuitive interface for controlling humanoid robots, yet real-world interaction demands more than executing isolated prompts: a robot must incorporate newly arriving instructions on the fly while concurrently coordinating independent actions across body parts. However, existing generator-tracker approaches still face two key limitations: kinematic motion generators struggle to jointly support streaming and multi-track composition directly in robot space without retargeting artifacts, while whole-body controllers often degrade on unfamiliar generated compositions and lack autonomous recovery from falls. We present Stable Streaming Parallel Text-to-Motion Humanoid Robot Controller (SSPARC), a unified framework that translates online multi-track language timelines directly into physically executable whole-body humanoid motion. Our generator operates natively in humanoid motion space via a part-aware causal autoencoder and an interval-aware rectified-flow denoiser, refined with root-smoothness fine-tuning to suppress token-boundary discontinuities. To close the distribution gap between generated references and physical control, we augment the controller's motion library with streams from the frozen generator and train a single unified whole-body policy through a differentiable world model, integrating hidden-reference fall recovery with a fall-state curriculum. On HumanML3D-G1, our generator approaches ground-truth text alignment (R@3 of 0.866 vs. 0.876) and reduces FID by over $40\\times$ relative to the strongest robot-native baseline (0.015 vs. 0.621). In physics simulation, SSPARC achieves 97.1% and 95.2% execution success on HumanML3D-G1 and BABEL-G1 with the lowest root-relative MPJPE (16.8 and 18.0 mm), and transfers zero-shot to a physical Unitree G1 for live streaming multi-track control, autonomous fall recovery, and motion resumption.",
+      "url": "http://arxiv.org/abs/2612.39819v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39819v1",
+      "tldr": "SSPARC is a unified framework that converts online multi-track natural-language timelines directly into physically executable whole-body humanoid motion using a robot-native streaming motion generator and a single unified whole-body policy that supports robust execution and autonomous fall recovery.",
+      "detailed_reading": {
+        "motivation": "自然语言是人形机器人直观控制接口，但真实交互要求机器人能在运动中在线接收新指令，并同时协调不同身体部位的独立动作，即在线多轨时间线控制。现有生成器-跟踪器方案存在两大局限：运动学生成器难以直接在机器人空间联合支持流式与多轨组合且易产生重定向伪影，全身控制器又常在不熟悉的生成组合上退化并缺乏自主跌倒恢复能力。",
+        "method": "SSPARC将在线多轨语言时间线直接转换为物理可执行的全身人形运动：生成器在Unitree G1机器人运动空间中以部件感知因果自编码器压缩六个体段，并用区间感知整流流去噪器在滑动窗口内流式生成，随后通过根平滑微调抑制token边界不连续。生成器冻结后，其流式多轨输出与重定向动捕数据共同扩充控制器运动库，再用可微世界模型训练单一统一全身策略，并将隐藏参考跌倒恢复与跌倒状态课程融入同一策略，以平衡起身可靠性和爬行、躺卧等低姿态保真。部署时生成器以30 fps异步输出参考并保留约1.3 s前瞻缓冲，50 Hz控制器跟踪执行，实现新指令只更新未发射token的在线多轨控制。",
+        "result": "在HumanML3D-G1上，生成器文本对齐接近真值，R@3为0.866对0.876，并将FID相对最强机器人原生基线降低超过40倍，达到0.015对0.621。物理仿真中，SSPARC在HumanML3D-G1和BABEL-G1上的执行成功率分别为97.1%和95.2%，根相对MPJPE为最低的16.8 mm和18.0 mm。系统还零样本迁移到物理Unitree G1，完成实时流式多轨控制、自主跌倒恢复与运动恢复。",
+        "conclusion": "SSPARC表明，直接在机器人运动空间进行流式多轨生成，并用生成流增强统一全身控制器，可显著缩小生成参考与物理执行之间的分布差距。该框架在仿真中实现高成功率与低跟踪误差，并在真机上展示了在线多轨语言控制、跌倒后自主起身和继续执行时间线的可行性。",
+        "key_details": "关键实现采用30 fps、378维Unitree G1帧表示，其中根特征5维、身体特征373维，身体按运动链分为躯干、头、左右臂和左右腿六部分；每4帧组成7.5 Hz块，每部位压缩为8维latent，根保留20维，动作计划latent为16维，形成84维token。流式生成使用N个token的滑动窗口和逐token独立流时间，新到达指令只影响尚未发射的token，训练中包含每部位重建损失和根平滑微调。控制器以50 Hz运行，训练时使用L=32步可微世界模型想象rollout，并在track、rec和blend模式间切换，配合跌倒重置概率退火课程与隐藏参考恢复。局限是完整超参和规模化真机统计未在预览中给出，真机结果以零样本演示为主，且方法依赖冻结生成器与可微世界模型训练流程。"
+      },
+      "affiliations": [
+        "Zhejiang Chenjing Intelligent Technology Co., Ltd.",
+        "Mohamed bin Zayed University of Artificial Intelligence"
+      ],
+      "affiliations_text": "Zhejiang Chenjing Intelligent Technology Co., Ltd., Mohamed bin Zayed University of Artificial Intelligence",
+      "score": 4.416192300997176,
+      "score_text": "4.4"
+    },
+    {
+      "id": "2612.39859v1",
+      "rank": 10,
+      "section": "deep",
+      "paper_id": "2026/12/25/261239859v1-a-stochastic-optimization-perspective-on-evolution-strategies",
+      "source": "arxiv",
+      "title": "A Stochastic Optimization Perspective on Evolution Strategies",
+      "authors": [
+        "Hippolyte Labarrière",
+        "Cesare Molinari",
+        "Lorenzo Rosasco",
+        "Silvia Villa"
+      ],
+      "authors_text": "Hippolyte Labarrière, Cesare Molinari, Lorenzo Rosasco, Silvia Villa",
+      "abstract": "Evolution strategies (ES) are among the most effective zeroth-order methods in practice. Yet their design largely relies on heuristic arguments, and theoretical results remain scattered across the literature. Here, we take a unifying stochastic optimization perspective, placing ES within the broader framework of continuous optimization. Specifically, we view ES as \\emph{adaptive smoothing}: the minimization of $f$ is lifted to the minimization of its expectation under an elliptical location-scale search distribution, whose location and scale are both optimized, and an entropic regularization makes the lifted problem well posed. We first establish structural properties of the lifted objective: existence and localization of minimizers, inheritance of Lipschitz continuity, smoothness and convexity from $f$, and an inequality converting any accuracy on the lifted objective into an accuracy on $f$. We then derive explicit second moment and variance bounds for score-function gradient estimates (finite differences, mirrored sampling and leave-one-out baselines) for Lipschitz and smooth functions, without convexity. These bounds show that the noise grows with the distance to the solution, violating the bounded variance assumption typically used to obtain convergence guarantees, but still satisfying a Blum-Gladyshev condition. Plugging them into projected stochastic gradient descent yields explicit convergence rates and oracle complexities for covariance-adapting ES in the convex setting.",
+      "url": "http://arxiv.org/abs/2612.39859v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39859v1",
+      "tldr": "This paper provides a unifying stochastic optimization framework for evolution strategies as entropy-regularized adaptive smoothing over elliptical location-scale search distributions, deriving structural properties, explicit gradient-estimate variance bounds, and convergence rates with oracle complexity for covariance-adapting ES in the convex setting.",
+      "detailed_reading": {
+        "motivation": "进化策略在零阶黑盒优化中表现突出，但其设计多依赖启发式，理论保证分散且缺乏统一框架。现有非凸分析常假设梯度估计方差有界，而本文指出该假设在ES的score-function估计下一般不成立，因此需要从随机优化视角重新刻画ES的平滑化本质与噪声结构。",
+        "method": "本文将ES建模为熵正则化的自适应平滑：把对f的最小化提升为对椭圆位置-尺度搜索分布下期望目标的最小化，并加入熵项得到L(μ,Σ)=E_{x∼Φ_{μ,Σ}}[f(x)]-β log|Σ|且β>0，该目标等价于最小化搜索分布与Gibbs测度之间的KL散度。随后建立提升目标的结构性质，并针对有限差分、镜像采样、镜像有限差分和留一基线等score-function梯度估计，在仅假设f为Lipschitz或光滑而不假设凸性的条件下推导二阶矩与方差上界，再将这些估计代入带谱约束投影的随机梯度下降，分析凸情形下的收敛率与oracle复杂度。",
+        "result": "结构分析表明熵正则化使提升问题良定，极小值存在并远离退化尺度，且f的Lipschitz连续性、光滑性和凸性可被提升目标继承；对凸f还得到把提升目标精度转化为原目标精度的不等式，显示正则化偏差至多为βd。梯度估计的二阶矩和方差界对高斯与拉普拉斯等基础分布给出显式常数，并说明估计噪声随到解的距离增长，因此不满足有界方差假设但满足Blum-Gladyshev条件；将其代入投影随机梯度下降后，得到协方差自适应ES在凸Lipschitz和光滑设定下的显式收敛率与oracle复杂度。",
+        "conclusion": "本文为ES提供了统一的随机优化理论基础，将其解释为熵正则化自适应平滑而非单纯启发式搜索。该视角给出了提升目标的结构保证、无梯度梯度估计的显式噪声模型以及凸设定下的收敛保证，同时指出有界方差假设不适用于此类ES估计，并说明方差界可作为分析非凸ES、自然梯度更新及其他群体方法的构建模块。",
+        "key_details": "关键建模细节包括搜索分布采用标准化椭圆位置-尺度族，基础密度需局部绝对连续、尾矩条件到六阶有限且有限矩；熵正则参数β控制探索与精度权衡，β→0时解逼近f的极小点并起冷却作用；目标与Gibbs测度的KL最小化等价。噪声界覆盖普通、有限差分、镜像采样、镜像有限差分和留一基线估计，常数显式依赖基础密度并给出高斯/拉普拉斯的精确值和通用下界。约束在于方差仅在Σ条件数或f的Lipschitz性附加限制下可能有界；收敛结果限于凸情形，实际ES中的秩权重、步长/协方差路径、重启等机制未被联合分析，非凸情形主要提供建模块。"
+      },
+      "affiliations": [
+        "Istituto Italiano di Tecnologia",
+        "Università degli Studi di Genova"
+      ],
+      "affiliations_text": "Istituto Italiano di Tecnologia, Università degli Studi di Genova",
+      "score": 4.403768140052583,
+      "score_text": "4.4"
+    }
+  ],
+  "quick_skim": [
+    {
+      "id": "2612.39951v1",
+      "rank": 1,
+      "section": "quick",
+      "paper_id": "2026/12/25/261239951v1-when-does-gradient-descent-find-the-fastest-algorithm-energy-dynamics-and-catalysis",
+      "source": "arxiv",
+      "title": "When Does Gradient Descent Find the Fastest Algorithm? Energy, Dynamics, and Catalysis",
+      "authors": [
+        "Wenkai Han"
+      ],
+      "authors_text": "Wenkai Han",
+      "abstract": "When several algorithms fit the data, does weight decay decide which one training learns? In bilinear networks each hidden unit computes one product, making any zero-error network an explicit algorithm such as 8-product schoolbook or 7-product Strassen matrix multiplication. Inspired by physical chemistry, we study matrix, algebra, group, and $SO(3)$ operators, showing how weight decay and dynamics jointly select an algorithm via thermodynamics, kinetics, and catalysis. Thermodynamically, saving multiplications often requires larger cancelling weights, so standard $L_2$ decay favors schoolbook matrix multiplication, whereas deeper per-unit factorization favors fewer products beyond an exact crossover proved across all 7-product $2\\times 2$ schemes. Kinetically, continuous training overrides this preference in both directions. We prove for all $n\\times n$ matrices that schoolbook rules remain local minima at every width, trapping nearby gradient flow and empirically locking in Adam even when fast schemes cost less. Conversely, small-initialization gradient descent grows units sequentially and escapes via a saddle-plateau timing race even when $L_2$ decay prefers schoolbook, yet curvature walls and multi-step plateaus stall it on targets like $3\\times 3$ matrices. Drawing on crystal vacancies, deleting one unit, refitting on the unchanged loss, and keeping the step only if the objective drops crosses this barrier when fewer products cost less, recovering Strassen and 23-product $3\\times 3$ schemes without presetting rank. Extended to $SO(3)$-equivariant layers up to $l\\le 4$, this matches proved lower bounds on five paths, cuts layer products by 37% to 47%, and speeds up matched compiled PyTorch layers by $1.6\\times$ to $3.2\\times$ on GH200 GPUs.",
+      "url": "http://arxiv.org/abs/2612.39951v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39951v1",
+      "tldr": "This paper shows that weight decay thermodynamics and training dynamics jointly determine whether bilinear networks learn standard or fast algorithms—with schoolbook rules often favored or locally trapped—and introduces “vacancy catalysis” to escape these barriers, recovering Strassen/23-product $3\\times3$ schemes and cutting $SO(3)$-equivariant layer products by 37–47% with $1.6\\times$–$3.2\\times$ speedups.",
+      "detailed_reading": null,
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 4.219742339545122,
+      "score_text": "4.2"
+    },
+    {
+      "id": "2612.39858v1",
+      "rank": 2,
+      "section": "quick",
+      "paper_id": "2026/12/25/261239858v1-route-enumeration-and-string-removal-search-for-integrated-passenger-and-parcel-transportation",
+      "source": "arxiv",
+      "title": "Route Enumeration and String Removal Search for Integrated Passenger and Parcel Transportation",
+      "authors": [
+        "Quang Minh Pham",
+        "Van Duc Dao",
+        "Quoc Khanh Nguyen"
+      ],
+      "authors_text": "Quang Minh Pham, Van Duc Dao, Quoc Khanh Nguyen",
+      "abstract": "Serving an additional passenger or parcel request can reduce net benefit, so taxis may remain idle and requests may be left unserved. We represent each direct passenger trip as one event, enumerate feasible per-taxi routes when tractable, and select compatible routes through set packing. Complete enumeration and a valid upper bound equal to the best feasible benefit can certify optimality. Otherwise, retained routes support adaptive large neighborhood search (ALNS) and slack induction by string removals (SISR). The heuristic phases modify served requests and route order, recombine archived routes, and periodically reassign fixed routes to taxis. They preserve a feasible incumbent without claiming global optimality.",
+      "url": "http://arxiv.org/abs/2612.39858v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39858v1",
+      "tldr": "The paper proposes an integrated taxi routing method for passenger and parcel requests that enumerates feasible per-taxi routes and selects compatible ones via set packing for exact optimization when tractable, otherwise uses ALNS and string-removal search with route recombination to produce high-benefit feasible plans while allowing idle taxis and unserved requests.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Vietnam National University, Hanoi"
+      ],
+      "affiliations_text": "Vietnam National University, Hanoi",
+      "score": 4.134717619486202,
+      "score_text": "4.1"
+    },
+    {
+      "id": "2612.39879v1",
+      "rank": 3,
+      "section": "quick",
+      "paper_id": "2026/12/25/261239879v1-numerical-integration-of-geodesic-shooting-equations-for-invariant-sobolev-metrics-on-curve-and-surface-spaces",
+      "source": "arxiv",
+      "title": "Numerical integration of geodesic shooting equations for invariant Sobolev metrics on curve and surface spaces",
+      "authors": [
+        "Samundra Regmi",
+        "Emmanuel Hartman",
+        "Andreas Mang",
+        "Nicolas Charon"
+      ],
+      "authors_text": "Samundra Regmi, Emmanuel Hartman, Andreas Mang, Nicolas Charon",
+      "abstract": "In this work, we address the issue of numerically computing geodesics in the shape space of parametrized curves and surfaces when equipped with an invariant Sobolev metric. This family of Riemannian metrics has a long standing history, notably in the field of shape analysis, and has played an important role in multiple applications to areas such as computer vision, computational anatomy or shape optimization. Despite significant advances on the mathematical study of these metrics' properties and of their corresponding geodesics, there has been comparatively less work on numerical aspects. Most of the proposed approaches for integrating the initial value problem associated to the geodesic equations have been derived from the principles of discrete geodesic calculus. They typically require solving high-dimensional nonlinear systems of equations at each time step, which can become computationally expensive and possibly unstable in high sampling regimes. While parametric representations (Fourier, splines, ...) have been considered to alleviate this issue, it limits generality and flexibility. The approach we propose instead directly operates over curve or surface meshes, by relying on the discrete Hamiltonian geodesic equations, whose solutions can then be obtained via adequate time integrators. Beyond solving the initial value problem, we derive a geodesic shooting scheme for the boundary value problem. We also illustrate how these methods can further be used to approximate parallel transport in shape spaces. Extensive numerical experiments on curve and surface data are provided as empirical validation for each of the proposed schemes.",
+      "url": "http://arxiv.org/abs/2612.39879v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39879v1",
+      "tldr": "This paper proposes a unified, mesh-based numerical framework for computing geodesics under invariant Sobolev metrics on curve and surface spaces by discretizing the Hamiltonian geodesic equations, solving the initial value problem with suitable time integrators, deriving a geodesic shooting scheme for the boundary value problem, and extending these methods to approximate parallel transport.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of Houston",
+        "Tufts University"
+      ],
+      "affiliations_text": "University of Houston, Tufts University",
+      "score": 4.099818275211843,
+      "score_text": "4.1"
+    },
+    {
+      "id": "2612.39850v1",
+      "rank": 4,
+      "section": "quick",
+      "paper_id": "2026/12/25/261239850v1-trustworthy-agentic-ai-for-high-fidelity-multidisciplinary-design-optimization-of-aircraft",
+      "source": "arxiv",
+      "title": "Trustworthy Agentic AI for High-fidelity Multidisciplinary Design Optimization of Aircraft",
+      "authors": [
+        "Ping He",
+        "Lean Fang",
+        "Jiawei Chen",
+        "Seth Zoppelt",
+        "Christian Psenica"
+      ],
+      "authors_text": "Ping He, Lean Fang, Jiawei Chen, Seth Zoppelt, Christian Psenica",
+      "abstract": "This paper proposes a trustworthy agentic AI framework that bounds agent behavior through four principles: narrowly scoped agents for specific design tasks, strictly constrained agent actions, robust review and correction mechanisms, and fully transparent and reproducible workflows. The proposed framework enables end-to-end agentic design workflows that are initiated by user prompts and autonomously execute geometry modification, mesh generation, numerical simulation, optimization, and post-processing. The agent achieves near-100\\% success rates in reproducibility and reliability tests, and its performance is insensitive to the LLM provider and version, with comparable reliability attained even by locally hosted LLMs. Other salient features include compatibility with remote computing environments, interactive visualization without transferring simulation data, extensibility to proprietary or in-house tools and applications, expert-guided design reasoning, and low LLM costs (only a few cents per task). The framework is demonstrated on a broad range of agent-automated analysis, design, and optimization tasks involving airfoils, wings, and customized full aircraft configurations. More advanced reasoning capabilities include mesh sensitivity analysis with experimental validation, rapid analysis of design tradeoffs, adaptive generation of surrogate-model training data, assessment of geometry parameterization complexity, and verification of optimized designs with refined meshes. The proposed framework is publicly available and lays the foundation for transforming next-generation aircraft design workflows through reliable, scalable, and autonomous AI agents.",
+      "url": "http://arxiv.org/abs/2612.39850v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39850v1",
+      "tldr": "This paper proposes a trustworthy agentic AI framework—built on narrowly scoped agents, strictly constrained actions, robust review/correction, and transparent reproducible workflows—that autonomously executes high-fidelity multidisciplinary aircraft design optimization from geometry modification through simulation, optimization, and post-processing with near-100% reproducibility and reliability at low LLM cost.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Iowa State University"
+      ],
+      "affiliations_text": "Iowa State University",
+      "score": 4.041597547026737,
+      "score_text": "4.0"
+    },
+    {
+      "id": "2612.39866v1",
+      "rank": 5,
+      "section": "quick",
+      "paper_id": "2026/12/25/261239866v1-geometry-determines-local-acceleration-in-griffin-lim-phase-retrieval",
+      "source": "arxiv",
+      "title": "Geometry Determines Local Acceleration in Griffin-Lim Phase Retrieval",
+      "authors": [
+        "Binh T. Nguyen",
+        "Khoa D. Nguyen",
+        "Thai Bao Huynh"
+      ],
+      "authors_text": "Binh T. Nguyen, Khoa D. Nguyen, Thai Bao Huynh",
+      "abstract": "Acceleration in Griffin-Lim phase retrieval is commonly tuned heuristically, despite substantial instance-to-instance variation in local geometry. We show that this geometry determines the local acceleration problem. At a regular feasible solution, the Griffin-Lim Jacobian is self-adjoint positive semidefinite, with eigenvalues equal to the squared cosines of the principal angles between the signal-consistency subspace and the tangent space of the magnitude manifold. This correspondence turns local acceleration into an explicit spectral design problem and forces an unavoidable radial zero mode, so the realizable transverse interval is $[0, L]$. For the three-parameter AGLA family, we derive the exact modal dynamics of the linearization and solve the minimax spectral-radius problem in closed form. The solution is unique, and the geometry-optimal design achieves a strictly smaller worst-case local factor than optimally tuned FGLA, and hence GLA. When the local spectrum is unknown, acceleration becomes an information problem. We characterize exactly how inaccurate an estimated dominant edge may be while preserving this advantage, show that passive trajectory observations cannot identify spectral directions they do not excite, and give conditions under which trajectory-based Ritz estimates recover the dominant edge. A checkpoint safeguard yields local convergence of the online method without requiring a consistent estimator, in exact arithmetic. Real-audio STFT experiments confirm the geometry-spectrum identity and finite-horizon oracle acceleration on 24 geometries, and reveal a robustness-rate separation: under matched projection budgets, online adaptation improves joint convergence success over tuned NAGLA but not over adaptive restart, and trails both at equal wall-clock time; rollback improves success on difficult noisy initializations.",
+      "url": "http://arxiv.org/abs/2612.39866v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39866v1",
+      "tldr": "**TLDR:** The local geometry of Griffin–Lim phase retrieval determines the spectrum of its Jacobian, enabling an exact geometry-optimal AGLA acceleration design, but when the spectrum is unknown, online spectral estimation faces fundamental information limits and checkpoint safeguards, with real-audio experiments showing finite-horizon oracle gains alongside robustness–speed trade-offs.",
+      "detailed_reading": null,
+      "affiliations": [
+        "AISIA Research Lab",
+        "University of Information Technology",
+        "University of Science",
+        "Vietnam National University"
+      ],
+      "affiliations_text": "AISIA Research Lab, University of Information Technology, University of Science, Vietnam National University",
+      "score": 4.034241347672831,
+      "score_text": "4.0"
+    },
+    {
+      "id": "2612.39772v1",
+      "rank": 6,
+      "section": "quick",
+      "paper_id": "2026/12/25/261239772v1-linear-attention-transformers-are-turing-complete-a-machine-checked-proof-in-lean-4",
+      "source": "arxiv",
+      "title": "Linear-Attention Transformers Are Turing Complete: A Machine-Checked Proof in Lean 4",
+      "authors": [
+        "Shaotong Sun"
+      ],
+      "authors_text": "Shaotong Sun",
+      "abstract": "Linear attention replaces the softmax of a transformer with a dot product, so the whole past fits in a fixed-size state matrix. Recent production models use it in most of their layers. We ask whether such a model can carry out any computation, and prove in Lean 4 that it can. For every partial recursive function f, there is one fixed transformer with a single layer that, given the prompt bos a^n and greedy chain-of-thought decoding over exact rational numbers, halts exactly when f(n) is defined and then outputs f(n) in unary. This holds for vanilla linear attention, normalized linear attention and the delta rule, and halting is undecidable for all three. The proof simulates counter machines one token per step: the last token carries the machine's label, and the attention state holds its counters. A Lean proof of Minsky's theorem links counter machines to the partial recursive functions, and all proofs use only Lean's standard axioms. With fixed precision the same models accept only regular languages, so precision is the resource that must grow. Our constructions need O(log t) bits after t tokens for vanilla and normalized attention, and O(t) bits for the delta rule. We compare the model part by part with deployed linear-attention models and with earlier proofs, and we read unbounded precision as an idealization of competence rather than a defect of the result.",
+      "url": "http://arxiv.org/abs/2612.39772v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39772v1",
+      "tldr": "This paper provides a machine-checked Lean 4 proof that single-layer linear-attention transformers—under vanilla, normalized, and delta-rule variants with exact rational arithmetic and greedy chain-of-thought decoding—are Turing complete, simulating every partial recursive function via counter machines and making halting undecidable, while fixed-precision versions accept only regular languages.",
+      "detailed_reading": null,
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 3.965455585358266,
+      "score_text": "4.0"
+    },
+    {
+      "id": "2612.39860v1",
+      "rank": 7,
+      "section": "quick",
+      "paper_id": "2026/12/25/261239860v1-a-robust-slam-system-enhanced-for-degenerate-motion-scenarios-via-semantic-filtering-and-bayesian-motion-consistency",
+      "source": "arxiv",
+      "title": "A Robust SLAM System Enhanced for Degenerate Motion Scenarios via Semantic Filtering and Bayesian Motion Consistency",
+      "authors": [
+        "Sheng Xu",
+        "Jianlong Deng",
+        "Rongli He"
+      ],
+      "authors_text": "Sheng Xu, Jianlong Deng, Rongli He",
+      "abstract": "Dynamic SLAM methods based on epipolar constraints provide a simple and efficient solution for distinguishing dynamic features. However, such constraints tend to fail under geometrically degenerate motion scenarios, such as pure rotation, long-range linear motion, or coplanar scene structures, leading to misclassification of dynamic features, trajectory drift, and inaccurate map reconstruction. To address these challenges, a parallel SLAM framework is proposed, integrating semantic guidance, degeneracy-aware dynamic feature discrimination, and robust keyframe selection to handle degenerate motions. Without requiring inertial measurements, the proposed method relies solely on visual information to enable dynamic feature removal, avoiding IMU drift. Specifically, a lightweight object detection module is introduced using the fast and compact YOLO-FASTEST model, enabling efficient semantic perception to provide prior information for dynamic point removal. Furthermore, a multi-frame Bayesian motion consistency criterion is proposed that jointly considers camera motion priors and observation residuals of feature points to enable dynamic feature discrimination in degenerate scenarios. In addition, an adaptive multi-metric keyframe insertion strategy is designed, jointly considering pose change magnitude, image entropy variation, and the ratio of constrained pixels, to enhance keyframe selection under motion-degenerate scenes. Experimental results demonstrate that the proposed method achieves superior trajectory accuracy and map completeness under various dynamic interference conditions, while maintaining real-time performance.",
+      "url": "http://arxiv.org/abs/2612.39860v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39860v1",
+      "tldr": "This paper proposes a robust visual SLAM framework that combines lightweight YOLO-FASTEST semantic filtering, multi-frame Bayesian motion consistency for dynamic feature discrimination, and adaptive multi-metric keyframe selection to improve trajectory accuracy and map completeness in degenerate motion scenarios while maintaining real-time performance without inertial measurements.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Guangdong University of Technology",
+        "Guangdong Provincial Key Laboratory of Sensing Physics and System Integration Applications"
+      ],
+      "affiliations_text": "Guangdong University of Technology, Guangdong Provincial Key Laboratory of Sensing Physics and System Integration Applications",
+      "score": 3.885100894852541,
+      "score_text": "3.9"
+    },
+    {
+      "id": "2612.39884v1",
+      "rank": 8,
+      "section": "quick",
+      "paper_id": "2026/12/25/261239884v1-swiftrtc-accelerating-real-time-chunking-in-world-action-models-without-retraining",
+      "source": "arxiv",
+      "title": "SwiftRTC: Accelerating Real-Time Chunking in World Action Models Without Retraining",
+      "authors": [
+        "Jiaming Tan",
+        "Guodong Lv",
+        "Yixing Zhang",
+        "Xiangrui Wang",
+        "Daquan Zhou",
+        "Yuchao Yang",
+        "Yuqi Su"
+      ],
+      "authors_text": "Jiaming Tan, Guodong Lv, Yixing Zhang, Xiangrui Wang, Daquan Zhou, Yuchao Yang, Yuqi Su",
+      "abstract": "Training-time real-time chunking (RTC) incurs computational and time overhead, while inference-time RTC adds guidance latency. SwiftRTC preserves the original RTC update on existing world action models (WAMs) without retraining. AutoAct identifies action-independent context, frozen-context VJP (FC-VJP) restricts attention backpropagation to action queries, and cross-step overlap (XSO) executes the next video step concurrently with the current action update. Across OpenWAM, Phoenix-MWA, Flex-$π$ and EWAM, SwiftRTC accelerates CUDA-graph-optimized RTC by 1.71$\\times$ to 2.40$\\times$ on RTX PRO 6000 and H800 GPUs, with bitwise agreement in deterministic FP32 reference tests. On a dual-arm AgileX PiPER robot at 30 Hz, SwiftRTC achieved a conveyor grasping success rate of 86.7% on the same Phoenix-MWA checkpoint, versus 53.3% for naive async and 13.3% for inference-time RTC.",
+      "url": "http://arxiv.org/abs/2612.39884v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39884v1",
+      "tldr": "SwiftRTC accelerates inference-time real-time chunking in world action models without retraining by identifying action-independent context (AutoAct), restricting attention backpropagation to action queries (FC-VJP), and overlapping the next video step with the current action update (XSO), achieving 1.71–2.40× speedups with bitwise-equivalent output and an 86.7% conveyor-grasping success rate on a dual-arm robot.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Peking University"
+      ],
+      "affiliations_text": "Peking University",
+      "score": 3.797775826639306,
+      "score_text": "3.8"
+    },
+    {
+      "id": "2612.39959v1",
+      "rank": 9,
+      "section": "quick",
+      "paper_id": "2026/12/25/261239959v1-interpreting-a-multi-device-brain-foundation-model-with-the-jacobian-lens",
+      "source": "arxiv",
+      "title": "Interpreting a multi-device brain foundation model with the Jacobian lens",
+      "authors": [
+        "Sabrina Henry",
+        "Matthew J. Brookes",
+        "Jonathan Leach"
+      ],
+      "authors_text": "Sabrina Henry, Matthew J. Brookes, Jonathan Leach",
+      "abstract": "Brain activity can be measured with a range of recording devices, e.g.~electroencephalography (EEG), magnetoencephalography (MEG), intracranial EEG (iEEG), functional MRI (fMRI), and functional near-infrared spectroscopy (fNIRS). Although these can provide complementary views of the same underlying neural processes, analysis methods have largely been developed for each device in isolation. Recent foundation models trained on recordings from several devices offer a unified alternative, yet it remains unclear whether they learn representations common to these devices or encode each one separately. Here, we examine this question in the Universal Brain Model (UBM), which was pretrained on all five devices, with each training example coming from a single device. We adapt the Jacobian lens, a method developed to interpret language models, so that each layer of the UBM can be read in terms of the recorded brain signal. The lens closely predicts the signal decoded from the model's output at every layer, with a correlation of 0.93--0.99, and identifies a small set of directions on which this signal depends. We find that these directions are partly shared between EEG and both MEG and iEEG, with no evidence of this for fNIRS, and that matched directions tend to represent activity in the same frequency band. This sharing largely disappears when the weights of the model are randomised, but extends to EEG from other datasets, indicating that it is learned during training and does not require the devices to be recorded together. These results show that a foundation model can learn structure common to different devices without being trained to match simultaneous recordings, and demonstrate how the Jacobian lens can be adapted to examine what such models learn.",
+      "url": "http://arxiv.org/abs/2612.39959v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39959v1",
+      "tldr": "By adapting the Jacobian lens to the Universal Brain Model, the authors show that a brain foundation model trained separately on recordings from multiple devices learns partly shared, frequency-matched representations across EEG, MEG, and iEEG—but not fNIRS—without requiring simultaneous recordings.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of Nottingham",
+        "Heriot-Watt University"
+      ],
+      "affiliations_text": "University of Nottingham, Heriot-Watt University",
+      "score": 3.7659156715105273,
+      "score_text": "3.8"
+    },
+    {
+      "id": "2612.39948v1",
+      "rank": 10,
+      "section": "quick",
+      "paper_id": "2026/12/25/261239948v1-dynamic-bid-pricing-approach-for-parcel-admission-and-capacity-management-in-smart-locker-networks",
+      "source": "arxiv",
+      "title": "Dynamic Bid Pricing Approach for Parcel Admission and Capacity Management in Smart Locker Networks",
+      "authors": [
+        "Shahryar Moradi",
+        "Antoine Sauré",
+        "Jonathan Patrick"
+      ],
+      "authors_text": "Shahryar Moradi, Antoine Sauré, Jonathan Patrick",
+      "abstract": "Parcel lockers can reduce last-mile delivery costs, but their effectiveness depends on managing limited, reusable compartment capacity under stochastic demand and uncertain pickup behavior. We study a dynamic parcel-locker capacity-management problem where a delivery company decides which requests to accept, where and when to place accepted parcels, and whether to relocate placed parcels between compatible compartments within the same locker. Requests differ by service class, parcel size, and customer preference profile (first-choice and backup lockers), with hard delivery deadlines. We formulate this as an infinite-horizon discounted Markov decision process with stochastic pickups. For scalability, we develop a dynamic bid-price policy (DBP) derived from a finite-horizon deterministic fluid relaxation, whose dual values guide admission, placement, and relocation decisions. We also develop an approximate linear programming (ALP) approach, using its approximate optimal policy (AOP) as a benchmark and its adjusted coefficients to build an AOP-inspired heuristic (H-AOP). In a small base instance, DBP outperforms AOP, H-AOP, myopic optimization, and rule-based heuristics, achieving profit within 5.2% of an upper bound. To improve interpretability, we distill DBP into shallow decision-tree rules trained on one million simulated days; these agree with DBP on 98%, 93%, and 99% of admission, relocation, and placement decisions, respectively, achieving statistically indistinguishable profit at base demand. Sensitivity analyses highlight backup-locker flexibility as the main profit driver. Finally, on a realistic urban network modeled after NYC LockerNYC (GoLocker) data where ALP is intractable, DBP scales effectively and earns the highest average profit.",
+      "url": "http://arxiv.org/abs/2612.39948v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39948v1",
+      "tldr": "This paper develops a scalable dynamic bid-price policy, derived from a fluid relaxation and distilled into interpretable decision rules, for parcel admission, locker placement, and intra-locker relocation in smart locker networks under stochastic demand and pickups, outperforming benchmark policies while scaling to realistic urban networks.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of Ottawa"
+      ],
+      "affiliations_text": "University of Ottawa",
+      "score": 3.765755136817189,
+      "score_text": "3.8"
+    },
+    {
+      "id": "2612.39928v1",
+      "rank": 11,
+      "section": "quick",
+      "paper_id": "2026/12/25/261239928v1-learning-instance-specific-neural-decision-trees-with-hypernetworks",
+      "source": "arxiv",
+      "title": "Learning Instance-Specific Neural Decision Trees with Hypernetworks",
+      "authors": [
+        "Simone Piaggesi",
+        "Francesco Spinnato",
+        "Martina Cinquini",
+        "Riccardo Guidotti"
+      ],
+      "authors_text": "Simone Piaggesi, Francesco Spinnato, Martina Cinquini, Riccardo Guidotti",
+      "abstract": "Decision trees are widely used for their conceptual simplicity and inherently interpretable rule-based structure. However, their interpretability is typically achieved through a single global model, which can limit predictive performance on complex tabular tasks, compared with modern black-box methods. Moreover, many decision-support applications primarily require explanations of individual predictions, rather than global model understanding. Motivated by this, we introduce Hypernetwork-based Neural Decision Trees (HNDT), an end-to-end framework for learning instance-specific decision trees with hypernetworks. By combining the expressive power of deep neural networks with the interpretability of decision trees, HNDT derives its predictive capacity from a continuum of locally adapted trees rather than a single global tree. Each generated tree operates directly in the original feature space, providing human-readable if--then rules that explain its prediction. Unlike post-hoc explanation methods, HNDT produces intrinsic, rule-based explanations directly from its predictive mechanism, without relying on external approximations. Experiments on diverse tabular benchmarks show that HNDT outperforms linear models and conventional decision trees, while achieving predictive performance comparable to multilayer perceptrons, instance-specific linear predictors, and explainable boosting machines. These results demonstrate the potential of HNDT for accurate and intrinsically interpretable tabular learning.",
+      "url": "http://arxiv.org/abs/2612.39928v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39928v1",
+      "tldr": "The paper introduces HNDT, an end-to-end hypernetwork framework that generates instance-specific neural decision trees in the original feature space, providing intrinsic human-readable if–then explanations for each prediction while achieving predictive performance comparable to multilayer perceptrons and other strong tabular models.",
+      "detailed_reading": null,
+      "affiliations": [
+        "ISTI-CNR Pisa",
+        "University of Pisa"
+      ],
+      "affiliations_text": "ISTI-CNR Pisa, University of Pisa",
+      "score": 3.6613349993665874,
+      "score_text": "3.7"
+    },
+    {
+      "id": "2612.39885v1",
+      "rank": 12,
+      "section": "quick",
+      "paper_id": "2026/12/25/261239885v1-learning-with-erasures",
+      "source": "arxiv",
+      "title": "Learning with Erasures",
+      "authors": [
+        "Yiwen Kou",
+        "Yimeng Wang",
+        "Raghu Meka"
+      ],
+      "authors_text": "Yiwen Kou, Yimeng Wang, Raghu Meka",
+      "abstract": "We study learning with erasures, where each training sample reveals its label and a random subset of its input coordinates. Each coordinate is retained independently with probability $q$, and the goal is to predict on fully observed inputs. Which concept classes can be learned from polynomially many such samples, and which admit polynomial-time algorithms? We answer these questions for halfspaces with margin $γ$ on the unit ball in $\\mathbb{R}^d$. For fixed $q\\in(0,1)$ and constant accuracy and confidence, we show that the distribution-free sample complexity is $\\exp(Θ_q(\\min\\{d,1/\\sqrtγ\\}))$. We give a proper learner with running time polynomial in the dimension and sample size, and prove a matching statistical lower bound against computationally unrestricted, possibly improper learners. The algorithm uses a low-degree convex polynomial loss with unbiased gradient estimates from erased samples. The lower bound combines moment matching with contraction of Hermite components under coordinate erasure. In contrast, we show that access to independent, fully observed unlabeled samples from the same input distribution removes this exponential cost. Our algorithm uses $O_q(1/γ^2)$ erased labeled samples and the same number of clean unlabeled samples.",
+      "url": "http://arxiv.org/abs/2612.39885v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39885v1",
+      "tldr": "For margin-$\\gamma$ halfspaces on the unit ball, learning from independently erased labeled samples requires $\\exp(\\Theta_q(\\min\\{d,1/\\sqrt{\\gamma}\\}))$ samples even without computational constraints—matched by a proper polynomial-time learner using a low-degree convex polynomial loss—but adding clean unlabeled samples from the same distribution restores polynomial sample complexity of $O_q(1/\\gamma^2)$.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of California, Los Angeles"
+      ],
+      "affiliations_text": "University of California, Los Angeles",
+      "score": 3.610318753235237,
+      "score_text": "3.6"
+    },
+    {
+      "id": "2612.39913v1",
+      "rank": 13,
+      "section": "quick",
+      "paper_id": "2026/12/25/261239913v1-mcmc-guided-remasking-for-discrete-diffusion-bias-controlled-parallel-inference",
+      "source": "arxiv",
+      "title": "MCMC-Guided Remasking for Discrete Diffusion: Bias-Controlled Parallel Inference",
+      "authors": [
+        "Yuchen Lou",
+        "Xiaotian Wang",
+        "Minshuo Chen",
+        "Chang-Han Rhee"
+      ],
+      "authors_text": "Yuchen Lou, Xiaotian Wang, Minshuo Chen, Chang-Han Rhee",
+      "abstract": "Masked diffusion models (MDMs) offer a promising alternative to autoregressive language models by enabling parallel token generation. Recent self-correction techniques, such as remasking, can improve generation quality, but their behavior under parallel token updates still remains poorly understood. In particular, the induced transition kernels can deviate from the desired sampling dynamics, undermining the motivation of diffusion-based generation. In this work, we introduce BReSC (Balanced Remasking with Staleness Control), a training-free remasking sampler grounded in a principled Markov chain Monte Carlo (MCMC) viewpoint. We identify two fundamental biases in parallel remasking: drift bias caused by unbalanced transitions, and a staleness bias caused by simultaneously updating coupled tokens from stale contexts. BReSC addresses these biases through an entropy-balanced remasking policy satisfying coordinate-wise detailed balance, together with an online optimization routine that reduces a staleness proxy by suppressing high-interference parallel updates. We theoretically characterize both biases under idealized assumptions, guiding the design of our practical sampler. We benchmark BReSC on OpenWebText unconditional generation and downstream LLaDA tasks against existing baselines.",
+      "url": "http://arxiv.org/abs/2612.39913v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39913v1",
+      "tldr": "This paper introduces BReSC, a training-free MCMC-guided remasking sampler for masked diffusion models that mitigates drift and staleness biases in parallel token updates via an entropy-balanced detailed-balance remasking policy and interference-aware suppression of high-impact parallel updates, improving parallel generation quality on OpenWebText and LLaDA tasks.",
+      "detailed_reading": null,
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 3.602047118606515,
+      "score_text": "3.6"
+    },
+    {
+      "id": "2612.39874v1",
+      "rank": 14,
+      "section": "quick",
+      "paper_id": "2026/12/25/261239874v1-ruapps-radio-unit-applications-for-rf-edge-intelligence-and-control-in-o-ran",
+      "source": "arxiv",
+      "title": "ruApps: Radio Unit Applications for RF-Edge Intelligence and Control in O-RAN",
+      "authors": [
+        "Azuka Chiejina",
+        "Xiaowen Tian",
+        "Kevin Chuang",
+        "Suresh Venkatesh",
+        "Vijay K. Shah"
+      ],
+      "authors_text": "Azuka Chiejina, Xiaowen Tian, Kevin Chuang, Suresh Venkatesh, Vijay K. Shah",
+      "abstract": "Open RAN has steadily moved programmability toward the radio: rApps and xApps optimize the network from the RAN Intelligent Controllers, and dApps bring real-time inference into the Distributed Unit (DU). One tier remains closed. The Radio Unit (RU) is where radio-frequency (RF) signals are generated and observed, where the power amplifier accounts for a substantial share of radio power consumption, and where calibration, linearization, and spectrum state originate; yet its internal capabilities remain largely inaccessible to third-party applications. In this article, we develop \\emph{Radio Unit applications (ruApps)}, a concept introduced by the Open Compute Project, into a governed application model for intelligence at the RF edge. A ruApp executes in a managed environment on the O-RU, using approved platform services to observe RF state, process it locally, and request bounded radio actions. We examine the data, control, and timing boundaries that motivate RU-local execution, present several ruApp use cases spanning energy efficiency, RF situational awareness, calibration, sensing, and massive-MIMO processing, and propose a reference architecture comprising governing principles, three logical planes, and embedded and accelerated compute profiles. An analytical digital predistortion case study shows that exporting the oversampled transmit waveform at 16-bit I/Q precision would require 15.7~Gb/s per transmit chain, compared with 6.85~Gb/s for four compressed downlink streams. It further illustrates how feedback-transfer and iterative-control overhead influence the placement of DPD adaptation between the RU and DU. We conclude with implementation challenges and a roadmap for ruApps adoption.",
+      "url": "http://arxiv.org/abs/2612.39874v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39874v1",
+      "tldr": "This paper proposes ruApps—governed applications executing on the O-RAN Radio Unit—as a way to enable RF-edge intelligence and bounded control using radio-internal observations and actuators, supported by use cases, a reference architecture, and a digital predistortion case study quantifying when RU-local processing is necessary.",
+      "detailed_reading": null,
+      "affiliations": [
+        "North Carolina State University",
+        "Analog Devices"
+      ],
+      "affiliations_text": "North Carolina State University, Analog Devices",
+      "score": 3.4705179938014856,
+      "score_text": "3.5"
+    },
+    {
+      "id": "2612.39915v1",
+      "rank": 15,
+      "section": "quick",
+      "paper_id": "2026/12/25/261239915v1-scaling-laws-of-machine-learning-conference-peer-review",
+      "source": "arxiv",
+      "title": "Scaling Laws of Machine Learning Conference Peer Review",
+      "authors": [
+        "Rylan Schaeffer"
+      ],
+      "authors_text": "Rylan Schaeffer",
+      "abstract": "Submissions to machine learning conferences have grown exponentially over the past decade. Under this increasing strain, how well does peer review succeed at identifying good papers to accept and strong papers to award? We answer these questions with a model of the review process, grounded in the measurable outcome of how a submission fares if reviewed by two independent committees, and calibrated to real NeurIPS 2014 and 2021 experimental data. The answer depends primarily on how each tier -- Accepted, Spotlight, Oral, Best Papers -- scales with the number of submissions. We find that: (1) The number of submissions in each tier follows a power law in the number of submissions N; (2) Best Papers (N^0) are a lottery among good papers that become ever less meritocratic as submissions grow; (3) Acceptances (N^1.05) are invariant to conference size, but remain coin tosses; (4) Oral or Better (N^0.59) & Spotlight or Better (N^0.70) live in the middle; (5) Chairs give about half of the awards to papers the scores would not pick, usually without saying why; and (6) More reviewers cannot fix the award process, because the chair unilaterally decides. These conclusions are robust to modeling assumptions we tested, including rubric scores, noise distributions, and reviewer inattention. Overall, ML conference peer review is largely a lottery at every tier, and its awards become more of a lottery as conferences grow. Our recommendation is that machine learning conferences should (a) drop the meritocratic facade and allocate acceptances and awards by explicit lottery, or (b) work to reduce the number of submissions, or (c) commit to more independent chair reviewers and test by duplicating award decisions.",
+      "url": "http://arxiv.org/abs/2612.39915v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39915v1",
+      "tldr": "A calibrated model of ML conference peer review shows that each award tier scales differently with submissions—acceptances remain coin tosses, prestigious awards become increasingly lottery-like, and Best Papers are a lottery among good papers—so conferences should adopt explicit lotteries, reduce submissions, or use more independent chair reviewers.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Stanford University"
+      ],
+      "affiliations_text": "Stanford University",
+      "score": 2.750294832949696,
+      "score_text": "2.8"
+    }
+  ]
+}
