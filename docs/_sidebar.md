@@ -1,5 +1,7 @@
 - [首页](/README)
 
+- 2026-12-28
+  - [日报](/2026/12/28/README)
 - 2026-12-25
   - [日报](/2026/12/25/README)
   - [精读 · Quantized Tensor-Train Compressed Neural Operators for 3D Extended-Magnetohydrodynamics Simulation](/2026/12/25/261239875v1-quantized-tensor-train-compressed-neural-operators-for-3d-extended-magnetohydrodynamics-simulation)
