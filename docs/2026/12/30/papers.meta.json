@@ -1,0 +1,734 @@
+{
+  "label": "2026-12-30",
+  "date": "2026-12-30",
+  "generated_at": "2026-12-30T18:25:16",
+  "count": 25,
+  "papers": [
+    {
+      "id": "2612.45502v1",
+      "rank": 1,
+      "section": "deep",
+      "paper_id": "2026/12/30/261245502v1-co-regulated-hierarchical-reinforcement-learning-for-uncrewed-aircraft-system-swarms",
+      "source": "arxiv",
+      "title": "Co-Regulated Hierarchical Reinforcement Learning for Uncrewed Aircraft System Swarms",
+      "authors": [
+        "Grant Phillips",
+        "Jemin George",
+        "Justin Bradley"
+      ],
+      "authors_text": "Grant Phillips, Jemin George, Justin Bradley",
+      "abstract": "Deploying decentralized control strategies for outdoor multi-agent Uncrewed Aircraft Systems (UASs) is challenging due to timing variations, packet loss, and computing resource limitations. In this work we address robustness to these conditions through a novel co-regulated control strategy that varies the periodicity of control inputs and communication with other agents. Co-regulation is applied to a decentralized hierarchical controller consisting of a global component governing inter-group coordination to multiple targets while a local component governs intra-group coordination of the agents as they progress to the target of interest. The control gains are \"gain scheduled\" according to current conditions while a cyber controller schedules the control and communication tasks for execution based on swarm performance. The control gains are found via reinforcement learning and the entire algorithm is deployed on a swarm consisting of 7 custom agents. Our results show the impact of rethinking swarming algorithms with computation and communication resource limitations in mind and indicate we can provide exceptional swarm control utilizing fewer resources while also improving the quality of service for an onboard, anytime collision avoidance algorithm.",
+      "url": "http://arxiv.org/abs/2612.45502v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.45502v1",
+      "tldr": "This paper presents a co-regulated hierarchical reinforcement learning swarm control strategy that dynamically adapts control and communication periodicity to onboard resource limitations, enabling effective decentralized multi-target UAS swarm control with fewer resources while improving anytime collision avoidance quality of service.",
+      "detailed_reading": {
+        "motivation": "户外多无人机集群部署面临通信时序变化、丢包和机载计算资源受限等问题，而传统控制栈多按固定周期执行所有感知、控制与通信任务，难以按任务需求动态分配资源。论文旨在将物理控制与计算/通信资源管理耦合起来，在保障集群编队、目标跟踪和碰撞规避服务质量的同时降低计算与通信开销。",
+        "method": "论文提出一种协同调节的 decentralized hierarchical RL 集群控制栈：全局层负责多个目标间的群间协调，局部层负责群内编队与目标跟踪。方法将每个无人机建模为未知质量与阻尼的二维动力学系统，对群内状态做坐标变换并引入误差动态和积分控制，构造线性二次型最优控制问题，以强化学习求取稳定控制增益，再按当前条件进行增益调度。机载 cyber controller 根据集群性能动态改变控制输入和群间通信的周期，并按需调度计算任务；估计器用轨迹规划补偿丢包导致的状态缺失，碰撞检测采用 reachability-based anytime 算法，运行时间越长验证越精确。整个算法在7架定制四旋翼、跟踪两个地面目标的集群上部署，控制栈不依赖动作捕捉或 WiFi。",
+        "result": "仿真与代表性户外场景中的7机集群实验表明，该控制栈能够在减少控制与通信资源占用的同时完成多目标跟踪和群内编队，并改善机载 anytime 碰撞规避算法的服务质量。论文还指出原始 HRL 公式依赖积分控制进行非零设定点跟踪时，会导致明显的直线轨迹偏离，部分智能体偏差可达约100 m；引入坐标变换和误差动态后，集群目标跟踪性能得到改善。实验验证了将计算与通信周期性作为可调控制变量后，系统对时序变化、丢包和计算约束具有更好的适应性。",
+        "conclusion": "协同调节的分层强化学习集群控制能够把无人机集群的计算、通信调度与物理任务需求联合考虑，在不依赖专用传感载荷、动作捕捉或 WiFi 的条件下实现可部署的多目标集群控制。该工作说明面向资源受限 UAS 集群设计控制栈时，应把计算与通信周期性纳入控制设计，从而在降低资源消耗的同时维持甚至提升关键机载服务的质量。",
+        "key_details": "关键实现包括：群内以参考智能体定义相对位置/速度误差，群质心跟踪目标；积分状态与LQR代价共同构成RL优化目标，奖励/代价中的 Qbar 通过平衡瞬态性能与直线轨迹偏差进行整定。由于真实质量与阻尼未知，RL扰动过程中取 m_i=1 kg、c_i=3，并设群半径约3 m以兼顾分离与通信连通性。协同调节由机载 cyber controller 根据集群性能在线改变控制与通信周期，估计器用于补全丢失的群内状态，anytime 碰撞验证器允许用运行时间换取精度。局限性在于实验规模为7架无人机和两个目标，RL增益与调度参数的泛化性、不同天气/通信条件及更大规模集群的可扩展性仍需进一步验证。"
+      },
+      "affiliations": [
+        "University of Nebraska-Lincoln",
+        "North Carolina State University",
+        "National Science Foundation"
+      ],
+      "affiliations_text": "University of Nebraska-Lincoln, North Carolina State University, National Science Foundation",
+      "score": 5.9393841758357055,
+      "score_text": "5.9"
+    },
+    {
+      "id": "2612.45564v1",
+      "rank": 2,
+      "section": "deep",
+      "paper_id": "2026/12/30/261245564v1-a-two-level-graph-kernel-fourier-neural-operator-for-multiscale-operator-learning",
+      "source": "arxiv",
+      "title": "A two-level graph-kernel Fourier neural operator for multiscale operator learning",
+      "authors": [
+        "Yeyu Zhang",
+        "Changhong Mou"
+      ],
+      "authors_text": "Yeyu Zhang, Changhong Mou",
+      "abstract": "The Fourier neural operator learns solution operators of partial differential equations with a global convolution that keeps only the lowest Fourier modes and is the same at every point. Both properties limit its accuracy on multiscale problems, such as flow through heterogeneous media. We propose a two-level graph-kernel Fourier neural operator, whose two levels act side by side in every layer. The coarse level is the unchanged Fourier block. The fine level is a local graph kernel, whose learned stencil weights are rescaled by factors computed from the hidden field at the two ends of each edge. It is evaluated exactly by a few convolutions, at a cost linear in the number of grid points. The model contains the Fourier neural operator, with and without a fixed local convolution, as special cases. We train it separately for each resolution on Darcy flow, with several types of coefficient, and on the Navier-Stokes equations. Its mean error is lower than that of the Fourier neural operator in every case, and than that of the model with a fixed local convolution in all cases but one, although some of these differences are within the variation between training runs. On the Darcy benchmark, a control model with the same number of parameters but a static kernel recovers only a small part of the gain from solution dependence. For a continuous coefficient without interfaces, a fixed local convolution makes the Fourier neural operator less accurate, whereas the proposed model improves it.",
+      "url": "http://arxiv.org/abs/2612.45564v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.45564v1",
+      "tldr": "The paper proposes a two-level graph-kernel Fourier neural operator that augments each Fourier layer with a local, solution-dependent graph kernel whose edge weights are rescaled from the hidden field at both endpoints, enabling efficient multiscale operator learning that consistently improves accuracy over FNO and fixed-local-convolution variants on Darcy flow and Navier–Stokes problems.",
+      "detailed_reading": {
+        "motivation": "傅里叶神经算子（FNO）依赖仅保留最低傅里叶模态的全局卷积，且卷积在所有空间点共享同一权重，因此在多尺度问题上受谱截断与平移不变性限制，难以准确刻画异质介质等含界面问题中的局部耦合与高频结构。现有固定局部卷积分支虽补充细尺度信息，但训练后权重仍与位置无关；数据依赖门控只改变分支贡献而不改变邻点相对权重；逐边图核等数据依赖算子又难以兼顾全局耦合与卷积效率。",
+        "method": "提出两级图核傅里叶神经算子（2L-GKFNO），在每一层中并行组合粗级与细级：粗级保持原FNO傅里叶块，仅处理保留的最低傅里叶模态；细级为局部图核，将每个网格点与其邻域相连，边权由学习到的模板权重乘以分别由边两端隐藏场计算的接收端和发送端因子得到，使跨界面邻居可与同材料邻居获得不同权重。由于两端因子各只依赖一个端点，该图核可精确分解为少量卷积与逐点乘积，计算量随网格点数线性增长；模型包含FNO及带固定局部卷积的两级FNO（2L-FNO）作为特例，并可从2L-FNO开始训练。实验在每个分辨率上分别训练，比较FNO、2L-FNO、2L-GKFNO以及同参数量静态核控制模型2L-SKFNO，任务包括多种系数类型的Darcy流和Navier-Stokes方程。",
+        "result": "在Darcy流多个系数类型、三种分辨率以及Navier-Stokes方程的所有测试情形中，2L-GKFNO的平均误差均低于FNO；除一个系数情形外也低于2L-FNO，但部分差异处于不同训练运行之间的波动范围内。Darcy基准上，与2L-GKFNO参数量相同但使用静态核的2L-SKFNO仅恢复了相对2L-FNO增益的一小部分，表明性能提升主要来自解依赖的边权自适应而非单纯增加参数。对于无界面的连续系数，固定局部卷积反而使FNO精度下降，而2L-GKFNO仍较FNO改善。",
+        "conclusion": "两级结构使全局傅里叶耦合与由隐藏场自适应的局部图核同时在每层发挥作用，从而在保留FNO全局信息传递能力的同时，根据局部解特征调整邻点耦合，缓解谱截断和共享卷积权重对多尺度含界面问题的限制。结果说明解依赖的局部核优于固定局部卷积分支，但部分相对2L-FNO的优势尚不显著，且固定局部卷积并非普遍有益；模型需按分辨率分别训练，其跨分辨率泛化能力与更广泛多尺度场景仍待进一步验证。",
+        "key_details": "关键实现是将局部图核的边权参数化为学习模板权重与两端隐藏场因子之积，接收端和发送端各计算一个因子，因此无需逐边网络即可通过少量卷积和逐点乘积精确求值，复杂度为网格点数的线性级。粗级沿用FNO的复数傅里叶乘子并只保留每维最低M个模态，非周期问题采用零填充后裁剪；隐藏层使用GELU，最后一层省略激活。控制模型2L-SKFNO保持相同架构与参数量但去掉解依赖，用于分离自适应机制与参数增加的影响。局限性包括部分误差差异落在训练随机波动内、不同分辨率需分别训练，且摘要未给出具体损失形式、带宽超参和训练轮数等细节。"
+      },
+      "affiliations": [
+        "Shanghai University of Finance and Economics",
+        "Utah State University"
+      ],
+      "affiliations_text": "Shanghai University of Finance and Economics, Utah State University",
+      "score": 5.915019136475118,
+      "score_text": "5.9"
+    },
+    {
+      "id": "2612.45453v1",
+      "rank": 3,
+      "section": "deep",
+      "paper_id": "2026/12/30/261245453v1-physics-informed-randomly-masked-observers-for-cbf-based-uav-control-under-continuous-measurement-loss-and-model-mismatch",
+      "source": "arxiv",
+      "title": "Physics-Informed Randomly Masked Observers for CBF-Based UAV Control Under Continuous Measurement Loss and Model Mismatch",
+      "authors": [
+        "Guanlin Wu",
+        "Sounghwan Hwang",
+        "Yifan Guo",
+        "Kartik A. Pant",
+        "Minhyun Cho",
+        "Inseok Hwang"
+      ],
+      "authors_text": "Guanlin Wu, Sounghwan Hwang, Yifan Guo, Kartik A. Pant, Minhyun Cho, Inseok Hwang",
+      "abstract": "Control barrier function (CBF) safety filters provide a computationally efficient approach to enforcing safety in unmanned aerial vehicles (UAVs). However, model mismatch arising from actuation delays and external disturbances can cause estimation errors to accumulate during continuous measurement loss (i.e., blackouts), reducing the effectiveness of CBF-based safety filters. In practice, the next measurement may arrive too late to prevent a collision. We propose PiRaMO, a physics-informed observer that compensates for unknown model mismatch even in the absence of new measurements. Our approach effectively combines a physics prior derived from the nominal dynamics with a recurrent network that estimates the state residual from earlier measurements and control inputs. We train PiRaMO with random blackout masking to maintain accurate state estimates throughout blackouts of varying onset and duration. Simulations show that PiRaMO achieves the highest overall safe completion rate and generalizes to delays and crosswinds beyond the training range. Trained solely in simulation, PiRaMO safely completes 14 of 15 real-world flights under wind disturbances.",
+      "url": "http://arxiv.org/abs/2612.45453v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.45453v1",
+      "tldr": "PiRaMO is a physics-informed observer that combines a nominal-dynamics prior with a recurrent residual network trained under random blackout masking to maintain accurate state estimates for CBF-based UAV safety control during measurement loss and unknown model mismatch, achieving strong simulation performance and successful sim-to-real flight under wind disturbances.",
+      "detailed_reading": {
+        "motivation": "无人机在连续测量丢失（黑障）和未知模型失配（执行延迟、外部扰动）下，基于CBF的安全滤波器会因状态估计误差累积而低估碰撞风险。现有EKF、增广EKF和KalmanNet依赖测量新息修正，在黑障期间无法补偿模型失配，而测量鲁棒CBF和置信CBF通常以保守安全裕度处理不确定性。因此需要一种在无新测量时仍能维持准确状态估计的观测器。",
+        "method": "PiRaMO由物理先验、循环残差估计器和随机黑障掩码训练组成。先验从最近可用测量时刻s_k的估计出发，用标称动力学f和控制输入向前传播，并在黑障期间继续延伸；循环网络N_phi以先验状态、测量残差、上一控制输入、测量可用标志和距上次测量时间为输入，输出状态残差hat r_k，最终估计hat x_k=bar x_k+hat r_k。训练时随机生成连续黑障区间，黑障长度在B_min到B_max间均匀采样，可用测量段长度按几何分布采样以控制期望缺失率rho，并用仿真真值监督归一化残差MSE；同时采用闭环数据收集与训练，先用真值状态反馈数据集S_0初始化，再以当前观测器闭环采集新数据并混合S_0重复80轮，从最后十轮按验证安全完成率选择模型。控制端将估计状态送入高阶CBF安全滤波器，求解最小化偏离标称跟踪控制的二次规划，并在不可行时用带惩罚的松弛变量放松约束。",
+        "result": "仿真门穿越任务表明，PiRaMO在单次长黑障、多次短黑障及不同缺失率下取得最高总体安全完成率，并在4 s黑障下安全完成率超过99%。该方法对超出训练范围的执行延迟和侧风仍具泛化能力，消融实验验证了物理先验与随机黑障掩码的贡献。仅用仿真训练的PiRaMO在真实Crazyflie飞行中，于软件注入延迟、软件侧风和真实风扇气流扰动下完成15次飞行中的14次，并取得最低位置误差。",
+        "conclusion": "PiRaMO通过将标称物理动力学与循环残差学习分离，并在训练中随机遮蔽连续测量区间，可在未知模型失配和不可预测黑障下持续补偿状态估计误差，从而提升CBF安全滤波器的有效性。仿真与实飞结果说明该方法对黑障模式、延迟和风扰具有较强鲁棒性与仿真到实物的迁移能力。",
+        "key_details": "问题设置为离散系统x_{k+1}=f(x_k,u_{k-d})+w_k，观测器仅知标称模型f和测量函数g，并将延迟d与扰动w_k视为未知模型失配；状态为四维位置与速度，安全约束由椭圆障碍的二次屏障函数描述且假设相对度为二。先验窗口M控制物理传播长度，残差网络输入包含a_k和自上次测量以来的时间tau_k，因此在黑障中仍可利用控制输入与时间信息推断残差；损失对训练残差按均值和标准差归一化并沿完整回合反向传播。随机掩码的缺失率由黑障长度和可用段长度的期望决定，闭环训练迫使观测器适应自身估计误差诱导的状态分布。局限包括依赖可用性标志和已知标称动力学、仅在门穿越场景与仿真数据上训练、CBF约束采用松弛处理，且网络对超出训练分布的极端失配或更长黑障的外推能力仍需验证。"
+      },
+      "affiliations": [
+        "Purdue University"
+      ],
+      "affiliations_text": "Purdue University",
+      "score": 5.1950189532577795,
+      "score_text": "5.2"
+    },
+    {
+      "id": "2612.45543v1",
+      "rank": 4,
+      "section": "deep",
+      "paper_id": "2026/12/30/261245543v1-flashmimic-fast-and-precise-general-humanoid-motion-tracking-with-model-free-rl",
+      "source": "arxiv",
+      "title": "FlashMimic: Fast and Precise General Humanoid Motion Tracking with Model-Free RL",
+      "authors": [
+        "Zhanxiang Cao",
+        "Simiao Wang",
+        "Mingrui Yu",
+        "Jiaxi Huang",
+        "Liangyu Qin",
+        "Xiaofan Li",
+        "Tianyue Zhan",
+        "Haoyang Li",
+        "Liyun Yan",
+        "Yang Zhang",
+        "Keqi Zhu",
+        "Yizhi Chen",
+        "Shengcheng Fu",
+        "Chuxuan Huang",
+        "Jiangwei Zhong",
+        "Qiao Sun",
+        "Chen Zhang",
+        "Hanqing Cui",
+        "Yufei Jia",
+        "Yue Gao"
+      ],
+      "authors_text": "Zhanxiang Cao, Simiao Wang, Mingrui Yu, Jiaxi Huang, Liangyu Qin, Xiaofan Li, Tianyue Zhan, Haoyang Li, Liyun Yan, Yang Zhang, Keqi Zhu, Yizhi Chen, Shengcheng Fu, Chuxuan Huang, Jiangwei Zhong, Qiao Sun, Chen Zhang, Hanqing Cui, Yufei Jia, Yue Gao",
+      "abstract": "Generalist humanoid whole-body tracking seeks one onboard controller for hundred-thousand-clip motion libraries. Differentiable world-model reinforcement learning (MBRL) has compressed such training from week-long GPU clusters to a single GPU, but learned dynamics surrogates trade fidelity for speed: prediction errors can compound into closed-loop global drift, and discontinuous contacts, strong domain randomization, non-flat terrain, and new morphologies strain surrogate accuracy. We ask whether off-policy model-free RL (MFRL), trained directly inside rigid-body physics, can reach the same single-GPU regime. We present FlashMimic, an algorithm-system co-design that pairs a batch-independent residual policy and per-channel distributional value decomposition with single-process dual-stream CUDA graphs and host-pinned zero-copy motion storage. Trained for 1.5 h on one H200 GPU, FlashMimic completes 99.97% of a 129k-clip library fall-free with sub-centimeter local error and 58.9% lower mean root drift than the equal-budget PartyMimic world model; it generalizes to 52 held-out actors (94.13% strict), training-excluded LAFAN1 (62.45% strict), and unseen MotionDecode-228 with the lowest root drift among compared methods. World models retain higher survival on supine floor recovery, while in controlled same-engine experiments our MFRL agent tracked more accurately than our own world-model implementation on flat ground, sharp-edge terrain, multi-contact recovery, and unobservable disturbances. The same framework trains unsharded on consumer GPUs, extends to elevation-aware terrain and a second humanoid morphology, and a hardware-randomized variant runs on a physical Unitree G1 without real-world fine-tuning.",
+      "url": "http://arxiv.org/abs/2612.45543v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.45543v1",
+      "tldr": "FlashMimic is a model-free RL algorithm–system co-design that trains a general humanoid whole-body motion-tracking controller on a single GPU in 1.5 hours, achieving near-complete fall-free tracking across a 129k-clip library with sub-centimeter local error, lower root drift than an equal-budget world model, strong generalization, and real-robot deployment without fine-tuning.",
+      "detailed_reading": {
+        "motivation": "通用人形机器人全身动作跟踪需要用单一机载控制器覆盖十万级片段（129k clips）的动作库，而可微世界模型强化学习（MBRL）虽把训练从数周 GPU 集群压缩到单卡，却以动力学代理的保真度换取速度：预测误差在闭环中累积成全局漂移，且不连续接触、强域随机化、非平地地形与新形态会进一步削弱代理精度。本文要回答的核心问题是：直接在刚体物理仿真内部训练的离策略无模型 RL（MFRL），能否达到同样的单 GPU 量级效率并保持精度。",
+        "method": "FlashMimic 采用算法—系统协同设计：算法侧使用离策略无模型强化学习（非对称 actor-critic）直接在刚体物理仿真中训练，actor 以本体感知+参考动作特征为输入（全地形 G1 形态下 1749 维），critic 额外引入特权信息（2043 维），并采用与 batch 无关的残差策略（逐样本独立地输出叠加在参考上的修正动作，避免依赖 batch 统计）以及逐通道分布式价值分解（critic 输出每个通道的回报分布而非单一期望）；系统侧采用单进程双流 CUDA Graph 压缩内核启动开销、以及宿主页锁定零拷贝动作存储来承载 129k 片段动作库，从而在单张 H200 上 1.5 小时完成训练（约 153 FPS 采样吞吐、每步 CPU 侧开销约 1.27 ms）。该框架进一步扩展到高程感知地形变体（actor/critic 1870/2320 维）、第二种人形形态（1545 维）、Strong-DR 变体，以及无需真机微调的硬件随机化版本。",
+        "result": "单卡 1.5 小时训练后，FlashMimic 在 129,488 片段动作库上实现 99.97% 无跌倒完成率、约 1 cm 量级（10.19 mm）的局部跟踪误差，平均根节点漂移比同等预算的 PartyMimic 世界模型低 58.9%。它泛化到 52 个留出演员（严格成功率 94.13%）、训练时排除的 LAFAN1（严格成功率 62.45%）以及未见过的 MotionDecode-228，并在后者上取得对比方法中最低的根漂移。同一物理引擎的受控实验中，MFRL 智能体在平地、锐边地形、多接触恢复和不可观测扰动下的跟踪精度均优于作者自研的世界模型实现，但世界模型在仰卧起身恢复上的存活率更高；同一框架还可在消费级 GPU 上不分片训练，硬件随机化版本直接在 Unitree G1 实机上零微调运行。",
+        "conclusion": "无模型离策略 RL 只要与系统级工程（CUDA Graph、零拷贝动作库、batch 无关残差策略与逐通道分布式价值函数）协同设计，就能在单 GPU、小时级预算内达到甚至超过可微世界模型的动作跟踪精度与泛化性。它把大规模通用人形动作跟踪的训练门槛降到单卡级别，并可直接迁移到地形、新形态与真机部署，但其在仰卧起身等极端恢复场景仍弱于世界模型路线，提示两类方法在误差来源上互补。",
+        "key_details": "数据规模为 129,488 个动作片段（约 47.5M 帧），按演员划分 439 训练/26 验证/52 测试（另有 517 演员的 clean-flat 子集），并保留 LAFAN1（862 片段）与 MotionDecode-228 作为跨数据集迁移测试。关键设计点包括：batch 无关残差动作参数化消除了对 batch 级归一化的依赖，逐通道分布式价值分解缓解多目标（跟踪、平衡、接触）回报混合带来的估计偏差，CUDA Graph 与页锁定零拷贝存储把数据搬运与内核启动开销压到 CPU 端约 1.27 ms/步，使百万级片段库能在单进程内以约 10 万级更新量级完成训练。对比设置严格对齐预算：PPO 基线在 1.5/3/6/10 小时上均显著低于 FlashMimic（如 1.5 h 仅 2.86% 严格成功率），PartyMimic 世界模型在同等 1.5 h 下漂移为 136.3，而本文为 60.2；消融（关闭特权信息、关闭 Strong-DR、减少随机化）显示强域随机化是泛化到留出演员与新数据集的主要来源。局限性在于仰卧地面恢复存活率低于世界模型、LAFAN1 上的严格成功率（62.45%）仍偏低，且真机零微调性能依赖硬件随机化建模与仿真到现实的一致性。"
+      },
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 4.861084670672237,
+      "score_text": "4.9"
+    },
+    {
+      "id": "2612.45541v1",
+      "rank": 5,
+      "section": "deep",
+      "paper_id": "2026/12/30/261245541v1-zone-tariff-multi-trip-vehicle-routing-with-a-heterogeneous-fleet-and-type-dependent-access-charges",
+      "source": "arxiv",
+      "title": "Zone-Tariff Multi-Trip Vehicle Routing with a Heterogeneous Fleet and Type-Dependent Access Charges",
+      "authors": [
+        "Eduardo Salazar-Treviño",
+        "José Emmanuel Gómez-Rocha"
+      ],
+      "authors_text": "Eduardo Salazar-Treviño, José Emmanuel Gómez-Rocha",
+      "abstract": "We study a multi-trip vehicle routing problem with a heterogeneous fleet in which transport is priced through the tariffs of logistics service providers. The price of each trip depends on the farthest zone reached, the load band, and the vehicle type, and not on the distance traveled. Each vehicle also pays a type-dependent charge, at most once per day, for every restricted area that it serves, such as a low-emission zone or a congestion cordon. We propose an arc-based formulation and a column-generation method based on a Dantzig-Wolfe reformulation whose columns are complete vehicle-days. The method finds solutions of optimal value in all the instances with 15 customers, and its average gaps are at most 2.0% with up to 45 customers and 3.9% with 60. With 45 customers, the arc-based formulation has an average gap of 43.8% after one hour, and its solutions are 23.1% more expensive. We also analyze the design of access charges. When electric vans are exempt and few customers are located in the cordon, moderate charges remove most trucks from it. When the demand in the cordon is high, further increases raise the cost and lead to smaller trucks rather than to fewer trucks. Finally, we apply the method to an instance with 60 stores in London, built from real locations, road distances, and published access charges, with constructed demands and tariffs. The gaps are below 2%, and the results show that a low-emission zone can increase the transport cost even when its charge is never paid, because it changes the vehicles used.",
+      "url": "http://arxiv.org/abs/2612.45541v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.45541v1",
+      "tldr": "This paper introduces and solves a zone-tariff multi-trip heterogeneous-fleet vehicle routing problem with type-dependent daily access charges via an arc-based formulation and Dantzig–Wolfe column generation over complete vehicle-days, achieving small optimality gaps and showing that access charges and low-emission zones can reshape fleet choices and raise transport costs even when the charge is never paid.",
+      "detailed_reading": {
+        "motivation": "实际外包配送中，物流服务商常按最远服务区域、载重带和车型收费，而非按行驶距离收费；城市低排放区或拥堵收费区还按车辆每日最多收取一次、且金额随车型变化，导致同一车辆日多次行程共享接入费。现有区域费率路径研究通常把每次行程独立定价，多行程路径研究又多用距离或时间成本，尚未将区域—载重费率、绕行限制、异质车队和按车辆日共享的接入费统一建模。",
+        "method": "论文构建区域费率多行程异质车队路径问题：输入包括客户需求与位置、区域划分与最远到达区域、载重带费率、车型和可用车辆日数量、工作时间上限、绕行与路线长度限制、各受限区域按车型的每日接入费。作者先给出弧基混合整数线性规划，再建立按车型的路线池公式和Dantzig-Wolfe重构，其中列表示完整车辆日，包含该车辆日执行的多次行程、行程顺序、车型选择及各受限区域共享接入费；通过列生成求解受限主问题并用定价问题生成新车辆日列，定价中以每个受限区域一个二元变量刻画是否支付该区域费用而无需枚举暴露模式，最后通过路线重组步骤由列生成解恢复整数可行解，并报告下界与可行上界之间的间隙。",
+        "result": "求解器在全部15客户实例上得到最优值；客户数不超过45时平均间隙至多2.0%，60客户时平均间隙至多3.9%。作为对比，45客户实例上弧基公式运行1小时后平均间隙为43.8%，所得解比列生成方法贵23.1%。管理分析显示：当电动货车豁免且收费区内客户较少时，中等接入费可使大多数卡车不再进入收费区；当收费区内需求较高时，继续提高费用主要推高总成本并促使使用更小车型，而不是减少卡车数量。伦敦60门店实例使用真实位置、道路距离和公布的接入费，构造需求与费率后间隙低于2%，且低排放区即使其费用从未实际支付，也可能因改变车型选择而提高运输成本。",
+        "conclusion": "该研究将区域—载重费率、多行程车辆日、异质车队和按车型且按日共享的接入费整合为一个可求解的路径优化问题，表明基于完整车辆日的列生成在中小规模实例上能提供高质量下界和整数解，显著优于直接求解弧基公式。政策含义是接入费不仅通过直接缴费影响成本，还会通过车型与车辆日组织方式改变配送结构；因此评估低排放区或拥堵收费时不能只看收费是否被触发，还应考察其对车队构成和运输成本的结构性影响。",
+        "key_details": "模型的关键特征是行程成本取决于最远区域、载重带和车型而不直接取决于距离，且每个车辆日对每个受限区域最多支付一次类型相关接入费，因此成本对弧和单次行程均不可加。列生成主问题采用集合划分形式覆盖客户并分配车型车辆日，定价问题需同时满足载重、区域费率、绕行和路线长度限制、车辆日工作时间以及跨行程共享接入费逻辑；由于收费区数量有限，用每区域一个二元变量即可表示车辆日是否暴露于该区域。计算实验覆盖15、45和60客户规模，比较指标为相对于最优值或最佳下界的间隙以及1小时弧基公式结果；伦敦案例的需求和费率是构造的，真实数据包括门店位置、道路距离和公布接入费。局限性在于最高测试规模为60客户，列生成结果以平均间隙衡量而非全部证明最优，伦敦应用的需求与费率并非完全实测数据，且方法依赖显式或隐式可枚举的车辆日与行程生成能力。"
+      },
+      "affiliations": [
+        "Universitat Politècnica de Catalunya",
+        "Tecnológico de Monterrey"
+      ],
+      "affiliations_text": "Universitat Politècnica de Catalunya, Tecnológico de Monterrey",
+      "score": 4.58936254319389,
+      "score_text": "4.6"
+    },
+    {
+      "id": "2612.45470v1",
+      "rank": 6,
+      "section": "deep",
+      "paper_id": "2026/12/30/261245470v1-data-training-duration-and-repeatability-real-trained-so-101-policies-evaluated-in-a-digital-twin",
+      "source": "arxiv",
+      "title": "Data, Training Duration and Repeatability: Real-Trained SO-101 Policies Evaluated in a Digital Twin",
+      "authors": [
+        "Simon Cowling"
+      ],
+      "authors_text": "Simon Cowling",
+      "abstract": "How do demonstration count and training duration affect closed-loop imitation learning, and how well do the results repeat? We train ACT, SmolVLA and $π_{0.5}$ on nested subsets of 12 to 200 demonstrations of an SO-101 pick-and-place task, at up to five training lengths from 0.25 to 4 times a length fixed in advance for each policy and data level (the centre). We evaluate 123 grid checkpoints in 9,840 rollouts in a digital twin of the bench, on ten placements with position and lighting variants. ACT has three full training grids; the other policies have one each. The twin was calibrated against earlier bench results. For the three retained policies, twin success exceeded bench success by 25 points under standard conditions (43 of 60 against 14 of 30). The effect of training duration on hardware remains untested. Averaged over the three longest grid settings, twin success rises from 24% to 83% for ACT, 15% to 79% for SmolVLA and 44% to 99% for $π_{0.5}$ between 12 and 200 demonstrations. Training for four times the centre instead of the centre adds 3.4 percentage points for ACT on average (9.2, 0.0 and 1.0 in its three runs) and 2.8 for SmolVLA. Under the branched schedule, $π_{0.5}$ loses 30 points at both 12 and 25 demonstrations between half and four times the centre; its best tested lengths there reach 68% and 94%. On 40 additional placements under standard conditions the same checkpoints lose 17.5 and 12.5 points. At 25 demonstrations and 100,000 steps, two ACT runs with similar full-chunk action errors succeed in 60 and 33 of 80 trials. Four placements, singled out after the results were seen, account for the entire net difference. Under standard conditions the advantage narrows from 35 points on the original ten placements to 5 on the additional 40. These results show how training runs and placement selection can affect estimates of closed-loop performance on this task.",
+      "url": "http://arxiv.org/abs/2612.45470v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.45470v1",
+      "tldr": "This study evaluates ACT, SmolVLA, and π₀.₅ on an SO-101 pick-and-place task in a calibrated digital twin, finding that success rises strongly with demonstration count while extra training duration has small or inconsistent effects, and that variation across training runs and evaluation placements can be large enough to alter conclusions about closed-loop policy performance.",
+      "detailed_reading": {
+        "motivation": "研究关注在低成本 SO-101 机械臂的闭环模仿学习中，演示数量与训练时长如何共同影响策略成功率，以及单次训练与有限评测位置下的结果是否可重复。现有配方通常只给一个固定训练步数、每个配置只报告一次训练运行，难以判断性能不足来自数据量还是训练不足，也缺少对种子间波动和评测位置选择偏差的量化。",
+        "method": "在 12 至 200 条嵌套演示子集上训练 ACT、SmolVLA 和 π0.5，并为每个策略与数据量预设中心训练步数，在其 0.25、0.5、1、2、4 倍处设置最多五个训练长度；SmolVLA 与 π0.5 采用恒定学习率加分支式冷却调度共享主训练运行，ACT 直接取主运行检查点。用经真实台架结果校准的 Isaac Sim 数字孪生，在 10 个位置与光照变体上对 123 个网格检查点执行 9840 次闭环 rollout，并补充 40 个新位置上的 560 次 rollout，同时记录离线留出动作误差及孪生与台架的一致性指标。ACT 额外完整重复三次训练网格以直接估计训练运行间变异，并用预设规则比较同一检查点在不同运行和位置集上的表现。",
+        "result": "对三种保留策略取三个最长训练网格设置平均，演示数从 12 增至 200 时孪生成功率由 ACT 的 24% 升至 83%、SmolVLA 的 15% 升至 79%、π0.5 的 44% 升至 99%；训练到中心步数的 4 倍相对中心仅平均增加 ACT 3.4 个百分点、SmolVLA 2.8 个百分点，而 π0.5 在分支调度下于 12 和 25 条演示时从半倍到四倍中心反而损失 30 个百分点。校准显示孪生标准条件下成功率比台架高 25 个百分点，即 43/60 对 14/30。重复性方面，25 条演示、10 万步的两个 ACT 运行在离线动作误差相近时分别取得 60/80 与 33/80，四个事后挑出的位置解释了全部净差异；同一批检查点在新增 40 个位置上标准条件成功率下降 17.5 与 12.5 个百分点，原有 10 个位置上的 35 个百分点优势缩小为 5 个百分点。",
+        "conclusion": "演示数量是闭环成功率的主要驱动因素，额外延长训练通常收益有限，且在 π0.5 的分支调度下可能明显损害低数据设置；训练运行间变异和评测位置选择足以主导或反转看似显著的性能差异。数字孪生适合进行大规模筛选，但与真实台架存在系统偏差，且训练时长对硬件的效果尚未验证，因此该任务的策略比较应报告多次运行、多种位置集与不确定性。",
+        "key_details": "数据为 225 条遥操作演示，训练时裁掉演示开始前的空闲段；输入为 30 Hz 的双 640×480 相机与六个关节位置，SmolVLA 和 π0.5 另接语言指令，ACT 无语言输入。参考配置包括 ACT 动作块 100、SmolVLA 与 π0.5 动作块 50 且流匹配推理 10 步，所有策略同步推理、完整执行动作块且不做时间集成；SmolVLA 仅训练动作专家并冻结 VLM，π0.5 全量微调并启用 EMA 0.99，训练使用 LeRobot 固定提交与预设种子及预注册式分析规则。孪生通过相机标定、手眼标定、夹爪几何测量和负载下垂测量校准， grasped 判定为夹爪垫接近球面 8 mm 内，评测指标包括均方根曲线误差、Spearman ρ、Pearson 相关与平均最大排名违规。关键局限是扩散策略因孪生未充分验证而被排除、仅三种策略保留、训练时长对真实硬件未测试，且 10 个原始位置与事后选出的四个位置会显著影响差异估计。"
+      },
+      "affiliations": [
+        "fysical.ai"
+      ],
+      "affiliations_text": "fysical.ai",
+      "score": 4.167727261528586,
+      "score_text": "4.2"
+    },
+    {
+      "id": "2612.45591v1",
+      "rank": 7,
+      "section": "deep",
+      "paper_id": "2026/12/30/261245591v1-geometry-aware-randomized-kaczmarz-fairer-solutions-on-non-uniform-geometries",
+      "source": "arxiv",
+      "title": "Geometry-Aware Randomized Kaczmarz: Fairer Solutions on Non-Uniform Geometries",
+      "authors": [
+        "Alejandra Castillo",
+        "Jamie Haddock",
+        "Iryna Hartsock",
+        "Lara Kassab",
+        "Deanna Needell",
+        "Alexander Sietsema"
+      ],
+      "authors_text": "Alejandra Castillo, Jamie Haddock, Iryna Hartsock, Lara Kassab, Deanna Needell, Alexander Sietsema",
+      "abstract": "We propose Geometry-Aware Randomized Kaczmarz (Geo-RK), a variant of randomized Kaczmarz designed for inconsistent linear systems in which the rows of the coefficient matrix (i.e., observations) arise from a non-uniformly dense sampling of an underlying geometric domain. Randomized Kaczmarz (RK) converges to within a bounded radius of the least squares solution, while Randomized Extended Kaczmarz (REK) converges to the least squares solution. Since this solution is dominated by the high-density regions of the geometry, it can lead to very large residuals in the sparser regions. Geo-RK estimates a local density for each row using a one-shot k-nearest-neighbor pass, then samples rows with probability proportional to a softmax in the current residual scaled by this local density. A \"temperature\" parameter allows one to interpolate between a \"density-equalized\" RK and stochastic gradient descent on the residual infinity-norm (often referred to as a greedy step). We show experimentally that Geo-RK can improve fairness across population groups with only a modest tradeoff in total error.",
+      "url": "http://arxiv.org/abs/2612.45591v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.45591v1",
+      "tldr": "Geo-RK is a geometry-aware randomized Kaczmarz variant that uses k-nearest-neighbor local density estimates and residual-scaled softmax row sampling to balance residuals across sparse and dense regions, improving fairness across population groups with only a modest increase in total error.",
+      "detailed_reading": {
+        "motivation": "在科学计算与机器学习中，观测行常来自非均匀采样的几何域，最小二乘解会被高密度区域主导，使稀疏或代表性不足子群出现显著更大的残差，单纯最小化平均损失因而可能放大表示差异。作者希望在不预先给定几何、也不依赖组标签的情况下，设计一种几何感知的随机Kaczmarz行采样策略，使不同区域的残差更均衡。",
+        "method": "Geo-RK在标准Kaczmarz投影更新基础上，先对系数矩阵A的每一行做一次性k近邻密度估计，以平均k近邻距离d_i定义局部密度rho_i=1/(epsilon+d_i)。算法定期每T步计算残差快照r_bar=Ax-b，并按softmax形式把当前残差信号与局部密度结合，采样概率正比于(1-alpha) exp(beta|r_bar_i|/||r_bar||_inf)||a_i||^2/rho_i 加上 alpha/m 的均匀混合项。随后对抽中行执行标准Kaczmarz更新x <- x + (b_i-a_i^T x)a_i/||a_i||^2，先用若干步标准RK预热，最后对后半段迭代做尾部平均返回。温度beta控制从密度均衡的RK到残差无穷范数贪心步之间的连续插值，alpha保证每行仍有正采样概率。",
+        "result": "在由两个高密度云和中间稀疏桥组成的600点合成数据上，50个随机种子显示Geo-RK把区域间最坏残差公平差距从LSQ/RK/REK的约3.33降至1.34，同时RMS残差从约1.86升至2.11，全局无穷范数残差从4.30降至3.33，体现了公平性与总体拟合误差的权衡。在Communities and Crime数据上，较高beta的Geo-RK显著缩小受保护群体间的最坏残差差距，并降低Black、Hispanic和White群体的最坏残差，但Asian群体略有变差；在LSAC数据上，含一个显著离群个体时Geo-RK明显改善公平差距，而移除离群点后各方法差距明显缩小。",
+        "conclusion": "Geo-RK通过数据驱动的局部密度与残差softmax倾斜采样，为地理或群体分布不均的线性系统提供了一种无需组标签的公平化求解方案，可在有限总体误差代价下降低最坏区域或群体残差差距。其效果高度依赖温度beta，并可能对离群点敏感，因此实际应用需结合预处理与公平性目标谨慎调参；未来工作包括更高效的密度估计、流形图拉普拉斯密度、beta退火策略及收敛率分析。",
+        "key_details": "合成实验m=600、n=3，含两个各250点的高斯云和100点稀疏桥，每个方法运行50个epoch即K=50m次行更新，并取最后一半迭代的尾部平均，Geo-RK默认超参为k=10、beta=2、alpha=0.1、T=m/5；敏感性分析显示beta影响最大，k和alpha有中等且一致的趋势，T/m影响可忽略。Communities and Crime经去除缺失严重行列并按列归一化至[0,1]后含1993个社区和100个特征，按最大归一化种族比例构造受保护群体标签；LSAC经过预处理并专门比较含与不含一个极端离群白人性别个体的情况。一次性kNN密度估计复杂度为O(km log m)，通常被迭代行更新主导；方法不显式定义组标签先验，公平性在合成数据上以区域最坏残差极差衡量，在真实数据上用于评估群体间最坏残差；局限性包括beta需调参、总体RMS拟合有代价、对离群点和无穷范数目标敏感，且论文尚未给出收敛率保证。"
+      },
+      "affiliations": [
+        "Pomona College",
+        "California State University Fullerton",
+        "Harvey Mudd College",
+        "University of California, Los Angeles",
+        "H. Lee Moffitt Cancer Center & Research Institute"
+      ],
+      "affiliations_text": "Pomona College, California State University Fullerton, Harvey Mudd College, University of California, Los Angeles, H. Lee Moffitt Cancer Center & Research Institute",
+      "score": 4.155565705446209,
+      "score_text": "4.2"
+    },
+    {
+      "id": "2612.45572v1",
+      "rank": 8,
+      "section": "deep",
+      "paper_id": "2026/12/30/261245572v1-agentic-interactive-real-to-sim-for-robotic-manipulation",
+      "source": "arxiv",
+      "title": "Agentic Interactive Real-to-Sim for Robotic Manipulation",
+      "authors": [
+        "Jiaxin Yang",
+        "Zofie Christian",
+        "Pranay Thangeda",
+        "Wanxin Jin",
+        "Yifan Zhu"
+      ],
+      "authors_text": "Jiaxin Yang, Zofie Christian, Pranay Thangeda, Wanxin Jin, Yifan Zhu",
+      "abstract": "Images and video alone often fail to provide enough information to be able to faithfully recover a scene in its entirety, as occlusions hide geometry, and physical parameters such as mass and friction cannot be identified without interaction. Traditional active-perception methods select informative actions by maximizing expected information gain, which is intractable for the high-dimensional parameters of a full simulation. In this work, we examine whether frontier AI agents, drawing on common-sense knowledge and 3D understanding, can instead plan and execute their own information-gathering interactions by controlling a robot manipulator and building a faithful simulated twin of the scene. We evaluate agents on both a dynamic sim-to-sim benchmark, Sim2SimBench, which generates fresh source worlds with hidden ground truth, and real-to-sim experiments on physical tabletop scenes using the same API. The scenes are created with intentional challenges to test the capabilities of frontier agents, with visual occlusions, complex textures and lighting, and diverse objects and physical parameters. Preliminary results suggest that while agents can substantially improve their estimates of geometry, mass, and appearance through interactions, they still struggle with friction, contact forces, and predicting motion under unseen actions.",
+      "url": "http://arxiv.org/abs/2612.45572v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.45572v1",
+      "tldr": "This paper introduces Sim2SimBench and evaluates whether frontier AI agents can actively control a robot manipulator to gather information and build a faithful simulated twin, finding that agents improve geometry, mass, and appearance estimates through interaction but still struggle with friction, contact forces, and predicting motion under unseen actions.",
+      "detailed_reading": {
+        "motivation": "仅凭图像或视频无法完整恢复场景：遮挡会隐藏几何，质量、摩擦等物理参数必须通过交互才能辨识。传统主动感知通过最大化期望信息增益选择动作，但对完整仿真的高维参数不可行，因此论文检验前沿 AI 智能体能否依靠常识与三维理解，自行规划并执行信息采集交互，构建忠实的场景仿真孪生。",
+        "method": "智能体通过统一机器人 API 控制机械臂，读取校准 RGB-D 图像、100 Hz 机器人位姿、夹爪宽度和腕部力/力矩，并在每轮维护离散场景结构 h_t（物体实例、形状类别、光源、关节结构）和连续参数 θ_t（物理、形状、纹理、光照参数）；它选择交互动作并依据新观测更新场景模型，直到在接触动作、自由移动、观测次数和总时长预算内提交冻结的仿真孪生及可离线回放的 runner。评估同时覆盖动态 sim-to-sim 基准 Sim2SimBench 和真实桌面 real-to-sim：前者由带密钥的公开生成器按需生成含遮挡、复杂材质、关节和隐藏物理参数的新场景，并按难度因子打分；后者使用 7 自由度桌面机械臂和单个固定相机，且两者采用相同 API、动作原语和相近预算。提交后，评估器在未见过的推动与抓取抬起动作、固定与持出视角上比较预测、外观和参数三类指标，并要求每个参数附带不确定性区间及 observed/inferred/assumed/unidentified 状态标签。",
+        "result": "在 5 个隐藏 sim-to-sim 场景（每场景 7–10 个物体，预算为 24 次接触、60 次自由移动、400 次观测、最多 6 次重置）中，交互显著改善了几何、质量、外观和部分留出动作预测：41 个物体中找回 39 个，Chamfer 距离中位数 2.6–5.5 mm，直接吊起称重的质量较准；外观 PSNR 提升到规范视角 18.2–24.0 dB，但 18 个光源中仅 7 个定位在 10 cm 内。相反，6 个通过推动拟合的摩擦系数误差达 30–83%，接触力和未见过动作的动力学仍差：留出动作位置误差中位数 7.0–20.2 mm，而重放智能体自身动作仅 2.3–5.0 mm，说明重放会高估保真度；最终孪生仍优于静态孪生（40.7–47.6 mm）并在 4/5 场景优于无交互基线，执行状态匹配率 76–96%。在 3 个真实桌面场景中，交互改善了外观和少数实测质量，但未能可靠预测留出运动：21 个物体仅称重 5 个，场景 1 的笔筒实际滑动 78–94 mm 而孪生仅 20–23 mm，腕力 35 N 对 0.4 N；场景 2 的罐子孪生滑动 41 mm 而真实为 30 mm，场景 3 则因接触点提前量建模不一致导致多处预测失败。",
+        "conclusion": "交互式智能体能够利用常识性探测明显改进几何、质量和外观估计，并优于无交互基线与静态孪生，但仍难以辨识摩擦与接触力，也难以泛化到未见动作，因而尚不能稳定构建可忠实施展操作的 real-to-sim 孪生。论文的主要贡献是提出防泄漏的动态 sim-to-sim 基准 Sim2SimBench，并给出 sim-to-sim 与真实桌面场景下对智能体探测策略、估计校准和失败模式的系统评估。",
+        "key_details": "关键设计包括不显式计算信息增益，而由智能体依据当前模型和交互历史选择动作；提示词要求渲染像素必须来自仿真、每个估计标明 observed/inferred/assumed 并给出假设理由、每次动作前记录信念与理由，且最终 runner 在任何真值发布前冻结。基准通过公开生成器加秘密密钥生成不可预知场景，排除互穿和不稳定场景，并用杂乱度、隐藏物理未知量、先验宽度、物体耦合、关节和隐藏状态六因子计算场景难度；真实场景的几何、摩擦和质心缺少易测真值，因此只评估秤测质量和卡尺/卷尺尺寸。实现上可用 Isaac Sim/PhysX、MuJoCo/MJX 或 Newton 做物理，用 Blender/Cycles 或 Isaac Sim RTX 渲染；主要限制是仿真器和渲染器保真度、真实实验无重置且预算有限、智能体有时完全不探测某些物体，以及自身动作重放不能代表未见动作下的泛化性能。"
+      },
+      "affiliations": [
+        "University of Illinois Urbana-Champaign",
+        "University of Illinois Chicago",
+        "Arizona State University"
+      ],
+      "affiliations_text": "University of Illinois Urbana-Champaign, University of Illinois Chicago, Arizona State University",
+      "score": 4.152240338562628,
+      "score_text": "4.2"
+    },
+    {
+      "id": "2612.45578v1",
+      "rank": 9,
+      "section": "deep",
+      "paper_id": "2026/12/30/261245578v1-mapnavbench-diagnosing-navigation-with-vision-language-models-under-map-to-world-gaps",
+      "source": "arxiv",
+      "title": "MapNavBench: Diagnosing Navigation with Vision-Language Models under Map-to-World Gaps",
+      "authors": [
+        "Muxin Zhou",
+        "Lechen Zhang",
+        "Dezhen Song"
+      ],
+      "authors_text": "Muxin Zhou, Lechen Zhang, Dezhen Song",
+      "abstract": "Can a robot navigate Disneyland with only a visitor map, or locate victims after an earthquake using a map from before? Maps made for people, such as visitor maps, floor plans and hand-drawn sketches, could let a robot reach a named destination without first scanning the place. A vision-language model (VLM) that calls tools can steer such a robot, but the map is never the world: it is simplified, out of scale, or out of date. We present MapNavBench, a benchmark that makes this map-to-world gap measurable. We formalize the gap as two ladders: a Map Ladder M1-M5, from a to-scale top view down to a sketch of landmarks and their links, and a World Ladder W1-W5, in which one fixed map meets the same building at successive stages of its construction. We construct 75 ladder maps, 68 worlds and nine robot embodiments to cover diverse terrain and application tasks. We propose an agentic harness using the Model Context Protocol (MCP) to give every model the same atomic tools for looking and moving. Across 1,120 episodes, the success rate (SR) falls from 90% on M1 to 52% on M5; once told its position on the map, SR on M5 returns to 98%, indicating that frontier models lack grounding rather than navigation itself, and stale maps cause backtracking detours even when localized. Code, data and run records: https://muxin-zhou.github.io/MapNavBench",
+      "url": "http://arxiv.org/abs/2612.45578v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.45578v1",
+      "tldr": "MapNavBench is a benchmark for diagnosing tool-calling VLM navigation under map-to-world gaps, showing success drops from 90% to 52% as maps become more abstract but recovers to 98% when the agent is given its position, indicating that grounding rather than navigation is the primary bottleneck.",
+      "detailed_reading": {
+        "motivation": "人类可读的地图（游客图、平面图、手绘草图）能让机器人无需预先扫描就前往指定目的地，但地图从不等于真实世界：它可能简化、失比例或过期。现有VLN和地图引导研究多依赖单一地图类型、已知初始位姿或口头路线，难以区分“地图漏了信息”“机器人没把视角与地图对上”和“世界已经改变”三类失败。本文因此提出可度量的 map-to-world gap 诊断基准，检验地图抽象与世界变化下地图效用由什么决定。",
+        "method": "MapNavBench 将地图到世界的偏差形式化为两条正交阶梯：地图阶梯 M1–M5 固定世界，从等比例俯视图逐级省略外观、尺度、通道和地点信息，降到只保留地标及其连接的手绘草图；世界阶梯 W1–W5 固定建图时的平面图，让同一建筑经历从主体结构到精装修的五个施工阶段。数据在 NVIDIA Isaac Sim 5.1 中构建，包含15个街景/住宅场景的75张阶梯地图、68个世界、9种机器人实体，以及每个实体可通行区域的真值way graph；每张地图同时提供渲染图像和匹配的文本图。任务要求机器人在无初始位姿条件下，仅凭地图与相机视图到达地图上唯一标记的目标。所有模型通过同一 MCP 服务器获得 observe（返回相机视图或地图）和 step（移动）两个原子工具，并在1120个回合上评估 Claude Opus 5.5 与 GPT-6 Astra，另设直接告诉机器人在图上位置的位姿干预。",
+        "result": "在1120个回合中，无位姿时成功率SR从M1的90%降到M5的52%，说明地图越抽象、越缺少可对应内容，性能越差；一旦告知机器人在图上的位置，M5的SR回升到98%，几乎消除了抽象带来的损失。过期地图即使已经定位，也会引发回溯与绕路，表明世界变化会独立造成代价。结果可复现地表明：前沿VLM的主要瓶颈是把相机视图与地图对应的grounding，而不是导航、读图或路径规划本身。",
+        "conclusion": "人类可读地图在抽象和过期条件下仍能为具身导航提供有效引导，但其效用主要受限于VLM的地图—视角grounding能力；提供位姿可恢复绝大多数损失。MapNavBench通过地图阶梯与世界阶梯把“地图抽象”和“物理世界变化”解耦，使研究者能够区分漏路、未识别通道和通道已不存在等失败来源。因此结论是：前沿模型的瓶颈在grounding而非导航本身，而陈旧地图还需要地图更新或更强的鲁棒定位。",
+        "key_details": "偏差等级定义为 λ(M,W)=1+max(Ω∪{0})，Ω包含外观、度量尺度、通道/连接、地点四个有序维度，且“有效但省略”与“与真实世界矛盾”分开记录；任务假设单次行程环境静态、目标唯一标记且在参考世界中可达。数据包含75张阶梯地图、68个世界、9种机器人实体，地图以图像加文本图表示，真值由 Isaac Sim 5.1 中的可通行way graph给出；统一MCP接口只有observe/step两个原子工具，评估两个前沿VLM共1120回合，并以位姿干预作为诊断对照。局限性包括单回合静态假设、以2D地图和way graph为主、模拟环境与有限模型数量，尚未覆盖连续动态障碍和真实机器人部署。"
+      },
+      "affiliations": [
+        "Mohamed bin Zayed University of Artificial Intelligence (MBZUAI)"
+      ],
+      "affiliations_text": "Mohamed bin Zayed University of Artificial Intelligence (MBZUAI)",
+      "score": 4.14815450283302,
+      "score_text": "4.1"
+    },
+    {
+      "id": "2612.45486v1",
+      "rank": 10,
+      "section": "deep",
+      "paper_id": "2026/12/30/261245486v1-an-interactive-self-driving-laboratory-for-robot-component-discovery-fingertip-design-as-a-case-study",
+      "source": "arxiv",
+      "title": "An Interactive Self-driving Laboratory for Robot Component Discovery: Fingertip Design as a Case Study",
+      "authors": [
+        "Johannes Ringwald",
+        "Sami Haddadin"
+      ],
+      "authors_text": "Johannes Ringwald, Sami Haddadin",
+      "abstract": "Robot deployment in contact-rich real-world tasks remains constrained by a slow, error-prone, and sim-to-real gap-plagued hardware design process. To address this challenge, we introduce Cooperative Robot Discovery and Synthesis (CRDS) as an interactive expert-centered paradigm for robot and engineering embodiment discovery, combining human expertise with AI design assistance and experiment outcome-based feedback for exogenous physical evolutionary optimization. CRDS extends the self-driving laboratory paradigm from automated scientific experimentation to expert-centered engineering embodiment discovery, merging continuous human creative guidance with computational scalability, while tunneling the sim-to-real gap through task-grounded real-world synthesis and fitness feedback, leveraging the concept of Artificial Physical Evolution (APE). As an instantiation of CRDS, we introduce REACTOR, to our knowledge, the first domain-specific self-driving engineering laboratory that realizes exogenous APE as its operational principle to automate physical synthesis, testing, and evolutionary optimization of robot fingertips for deformable object manipulation, within human-guided APE cycles. Within REACTOR, exogenous APE discovers novel fingertips that enable a robot arm to accurately press unknown spring-loaded buttons with 3 mm travel depth. The resulting designs allow for firm one-arm or bimanual pulling of unknown materials, including strings with up to 50 N and six of the seven tested fabrics with up to 52 N, without observed slipping or material damage. Adopting CRDS points to a shift in how robot design and synthesis can be performed at scale. A complementary modeling analysis suggests a design and synthesis acceleration potential of approximately 150x for a CRDS system with 10 AI design assistants operating at 10x human design speed.",
+      "url": "http://arxiv.org/abs/2612.45486v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.45486v1",
+      "tldr": "The paper introduces CRDS, an interactive human–AI self-driving-laboratory paradigm that uses exogenous artificial physical evolution with real-world synthesis and task-grounded fitness feedback, demonstrated via REACTOR to automate discovery of robot fingertips for contact-rich deformable manipulation while bypassing sim-to-real limitations and suggesting ~150× design acceleration.",
+      "detailed_reading": {
+        "motivation": "机器人部署在接触丰富真实任务中仍受慢、易错且存在仿真到现实差距的硬件设计流程制约，尤其灵巧操作中的物理 embodiment 成为瓶颈。现有仿真优化、生成式设计、人机交互工具和真实进化实验多为碎片化概念验证，缺少将人类专家、AI设计辅助与真实实验闭环反馈统一起来的系统级方法。",
+        "method": "论文提出以专家为中心的交互式自驱动实验室范式 CRDS，将人类创造力与AI设计辅助、基于实验结果的 exogenous 物理进化优化结合，并以 REACTOR 作为机器人指尖发现的领域级自驱动工程实验室实现。REACTOR 在人类指定的设计模板与任务目标下，由进化优化生成候选指尖 x_D(k)，ProtoBot 拾取指基并由3D打印单元将指尖打印到指基上，随后转入指匣，由 GuineaBot 通过定制 QFE 装载并在测试站执行可变形物体抓取/操作与任务适应度测试，测得的 p(k) 反馈给进化算法以生成下一设计。",
+        "result": "REACTOR 通过外源人工物理进化发现的新型指尖可使机械臂准确按压未知弹簧加载按钮，行程深度为3 mm；所得设计可稳定完成未知材料的单臂或双臂拉拽，包括承受最高50 N的线绳，以及7种测试织物中的6种在最高52 N下未观察到滑脱或材料损伤。互补建模分析进一步估计，在10个以10倍人类设计速度运行的AI设计助手配置下，CRDS 的设计与合成加速潜力约为150倍。",
+        "conclusion": "CRDS 将自驱动实验室范式从自动化科学实验扩展到专家中心的工程 embodiment 发现，通过任务锚定的真实世界合成与适应度反馈绕开仿真到现实差距。REACTOR 的指尖案例验证了外源人工物理进化在接触丰富、可变形物体操作设计中的可行性，并表明机器人组件设计可转向可扩展的人机协同闭环发现流程，但系统级推广仍主要是路径性论证。",
+        "key_details": "关键实现是外源适应度直接来自真实任务实验而非仿真，闭环包含自动合成、自动装载、自动测试与进化更新；当前计算设计辅助采用进化优化而非通用AI设计模型，且依赖人类给定设计模板与目标。验证任务包括3 mm按钮按压、最高50 N线绳与最高52 N织物拉拽，结果报告未观察到滑脱或材料损伤；局限在于需要物理实验室硬件和专家参与，150倍加速来自互补建模分析而非大规模实测，向完整机器人系统级设计推广仍需进一步验证。"
+      },
+      "affiliations": [
+        "Mohamed bin Zayed University of Artificial Intelligence",
+        "Technical University Munich"
+      ],
+      "affiliations_text": "Mohamed bin Zayed University of Artificial Intelligence, Technical University Munich",
+      "score": 4.095109533085526,
+      "score_text": "4.1"
+    },
+    {
+      "id": "2612.45524v1",
+      "rank": 1,
+      "section": "quick",
+      "paper_id": "2026/12/30/261245524v1-looping-in-context-node-classification-with-looped-prior-fitted-networks",
+      "source": "arxiv",
+      "title": "Looping in Context: Node Classification with Looped Prior-Fitted Networks",
+      "authors": [
+        "Jeongwhan Choi",
+        "Jonghyeok Shin",
+        "Jongwoo Kim",
+        "Woosung Kang",
+        "Noseong Park"
+      ],
+      "authors_text": "Jeongwhan Choi, Jonghyeok Shin, Jongwoo Kim, Woosung Kang, Noseong Park",
+      "abstract": "Prior-fitted networks (PFNs) for graphs classify nodes on arbitrary graphs in a single forward pass. However, how their predictions are formed across layers remains unclear. For tabular foundation models, mechanistic studies show that depth performs iterative refinement and that a single looped transformer block can recover a full-depth model. We investigate whether this holds for graphs, where each layer also performs one hop of propagation. Six mechanistic experiments on the 12-layer NodePFN across 23 benchmarks show that depth plays two roles. The attention branch transfers the labels in the first layer and becomes redundant and self-repairing in later layers. The message-passing branch remains necessary on homophilous graphs, where the loss caused by removing one hop persists to the last layer. The depth at which predictions form increases with homophily in both NodePFN and GraphPFN, and a two-class analysis explains why no fixed depth is optimal across homophily levels. We propose Looped NodePFN, which applies a single block repeatedly and selects its depth for each graph in context from held-out labeled nodes, without gradient updates or additional parameters. With one-tenth of the parameters, it achieves a mean score of 64.0%, compared with 64.6% for the 12-layer model, although it is less accurate on heterophilous graphs, and predicts up to 5.1 times faster once its depth is selected. Thus, a single block suffices for NodePFN, provided that its iterations and message-passing steps are chosen per graph.",
+      "url": "http://arxiv.org/abs/2612.45524v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.45524v1",
+      "tldr": "A mechanistic study of graph prior-fitted networks shows that attention transfers labels early while message passing remains essential on homophilous graphs and optimal depth grows with homophily, motivating Looped NodePFN—a single repeating block with per-graph in-context depth selection—which uses one-tenth the parameters, nearly matches 12-layer average accuracy (64.0% vs. 64.6%), and predicts up to 5.1× faster, though it is less accurate on heterophilous graphs.",
+      "detailed_reading": null,
+      "affiliations": [
+        "KAIST"
+      ],
+      "affiliations_text": "KAIST",
+      "score": 3.9852874022461178,
+      "score_text": "4.0"
+    },
+    {
+      "id": "2612.45532v1",
+      "rank": 2,
+      "section": "quick",
+      "paper_id": "2026/12/30/261245532v1-recursive-inference-for-test-time-compute-allocation-in-time-series-foundation-models",
+      "source": "arxiv",
+      "title": "Recursive Inference for Test-Time Compute Allocation in Time-Series Foundation Models",
+      "authors": [
+        "Hui Chen",
+        "Shen Xu",
+        "Vikas Singh"
+      ],
+      "authors_text": "Hui Chen, Shen Xu, Vikas Singh",
+      "abstract": "Pretrained time-series foundation models typically execute the same sequence of blocks once, independent of what the forecasting task is. But different tasks may benefit from spending additional computation, possibly at different locations within a frozen model. We investigate here how a limited inference budget can be allocated to improve forecasting without updating model parameters. We define compute programs that revisit selected consecutive blocks, control the number and size of repeated updates, and specify which token representations are modified. Their compute cost is known in advance, but their forecasting benefit must be measured. Recursive inference uses a reasoning model to propose programs, evaluate their effects on historical forecasting windows, and revise subsequent proposals using the measured results. Later held-out windows can determine whether a program should be deployed, after which it will remain fixed throughout testing. We find that this simple idea, across 56 tasks from 14 datasets, reduces test MSE by 4.02% on average, at only 1.28 times the baseline encoder-block evaluations per forecast.",
+      "url": "http://arxiv.org/abs/2612.45532v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.45532v1",
+      "tldr": "Recursive inference uses a reasoning model to propose, evaluate, and revise task-specific compute programs that revisit selected frozen blocks and token representations in time-series foundation models, reducing test MSE by 4.02% on average across 56 tasks at only 1.28× the baseline encoder-block evaluations per forecast.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Peking University",
+        "University of Wisconsin--Madison"
+      ],
+      "affiliations_text": "Peking University, University of Wisconsin--Madison",
+      "score": 3.927967627589285,
+      "score_text": "3.9"
+    },
+    {
+      "id": "2612.45402v1",
+      "rank": 3,
+      "section": "quick",
+      "paper_id": "2026/12/30/261245402v1-financial-time-series-generation-a-systematic-survey-of-taxonomy-evaluation-datasets-and-open-challenges",
+      "source": "arxiv",
+      "title": "Financial Time-Series Generation: A Systematic Survey of Taxonomy, Evaluation, Datasets, and Open Challenges",
+      "authors": [
+        "Yingxiao Zhang",
+        "Jiaxin Duan",
+        "Yue Zou",
+        "Ke Feng",
+        "Jing Xiao"
+      ],
+      "authors_text": "Yingxiao Zhang, Jiaxin Duan, Yue Zou, Ke Feng, Jing Xiao",
+      "abstract": "The rapid advancement of generative artificial intelligence has catalyzed a paradigm shift in quantitative finance, transitioning from traditional point forecasting toward comprehensive financial time-series generation (FTSG) across extrapolation, imputation, and full-scale data synthesis. This transition is motivated by the critical need to simulate rare market regimes, reconstruct incomplete historical records, and produce privacy-preserving synthetic environments for stress testing and trading execution. However, empirical financial properties - including heavy tails, volatility clustering, non-stationarity, and regime shifts - pose severe hurdles for generic generative frameworks. In this systematic survey, we review 131 studies from 2021 to early 2026 to bridge the gap between machine learning capabilities and econometric validity. We introduce a two-level taxonomy structuring the domain across task formulations and algorithmic families, establishing a multi-dimensional evaluation protocol encompassing distributional fidelity, stylized facts preservation, and downstream utility. Furthermore, we catalog curated financial databases and benchmark suites while addressing empirical dataset construction pitfalls. Finally, we identify pivotal open challenges in causal representation learning, econometrically bounded modeling, and online adaptation under distribution shifts. This review provides a standardized roadmap for developing robust, domain-aligned financial generative models.",
+      "url": "http://arxiv.org/abs/2612.45402v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.45402v1",
+      "tldr": "This systematic survey reviews 131 studies on financial time-series generation, providing a two-level taxonomy, a multi-dimensional evaluation protocol, curated datasets, and key open challenges to bridge machine learning advances with econometric validity.",
+      "detailed_reading": null,
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 3.8678679607096447,
+      "score_text": "3.9"
+    },
+    {
+      "id": "2612.45584v1",
+      "rank": 4,
+      "section": "quick",
+      "paper_id": "2026/12/30/261245584v1-formulation-of-synced-parallel-control-paths-on-the-direct-control-scheme-for-seamless-grid-forminggrid-following-transitions-of-multiple-inverters",
+      "source": "arxiv",
+      "title": "Formulation of Synced Parallel Control Paths on the Direct Control Scheme for Seamless Grid-Forming/Grid-Following Transitions of Multiple Inverters",
+      "authors": [
+        "Fariba Fateh",
+        "Behrooz Mirafzal"
+      ],
+      "authors_text": "Fariba Fateh, Behrooz Mirafzal",
+      "abstract": "The Control-Sync method builds on the direct control scheme for grid-forming (GFM) inverters, in which decoupled phase-angle and voltage-amplitude paths drive the PWM generator without inner current loops. In Control-Sync, the GFM and grid-following (GFL) controllers run simultaneously: the inactive controller runs in the background and is kept aligned with the active one, so the inverter can transition smoothly between modes (GFL-to-GFM and GFM-to-GFL). Because the direct scheme has no inner current loop to suppress inrush currents, current limiting during short-circuit faults or low-impedance conditions is achieved by reducing the voltage magnitude through a nonlinear feedforward path. This paper analyzes the mode transition of Control-Sync under the direct scheme and derives a type-2 synchronization law with frequency-state transfer. Unlike the type-1 law at the same bandwidth, it eliminates the steady-state angle offset and keeps the angle and frequency references continuous through the transition; the output power is also continuous when the local load matches the pre-islanding export. The method is then extended to a microgrid of N inverters. Hardware results from a three-inverter microgrid show a GFL-to-GFM transition with only a brief power deviation of about 0.04 kW, and numerical results evaluate the type-2 law and the multi-inverter rules.",
+      "url": "http://arxiv.org/abs/2612.45584v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.45584v1",
+      "tldr": "This paper derives a type-2 synchronization law with frequency-state transfer for Control-Sync on the direct control scheme, enabling seamless, offset-free GFL/GFM transitions with continuous angle, frequency, and power references and extending the method to multi-inverter microgrids.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of South Carolina"
+      ],
+      "affiliations_text": "University of South Carolina",
+      "score": 3.8578692246891815,
+      "score_text": "3.9"
+    },
+    {
+      "id": "2612.45533v1",
+      "rank": 5,
+      "section": "quick",
+      "paper_id": "2026/12/30/261245533v1-erosion-is-not-evidence-of-inheritance-separating-model-imitation-from-refusal-behavior-in-llms",
+      "source": "arxiv",
+      "title": "Erosion Is Not Evidence of Inheritance: Separating Model Imitation from Refusal Behavior in LLMs",
+      "authors": [
+        "Ethan TS. Liu",
+        "Naz Col",
+        "Nishit Anand"
+      ],
+      "authors_text": "Ethan TS. Liu, Naz Col, Nishit Anand",
+      "abstract": "Language models are commonly fine-tuned to imitate other models. We study two distinct questions about the safety consequences of this practice in two ways: behaviorally, whether imitation produces target-specific convergence in safety behavior, and representationally, whether benign activation differences between models causally contribute to refusal. In a 12-model matrix over four target-output datasets, supervised fine-tuning (SFT) and direct preference optimization (DPO) produce small average changes in harmful compliance (+0.02% after SFT and a small but nonzero +0.77% after DPO), with a wide spread across cells that self-imitation controls also show. Despite these small aggregate changes, target-relative comparisons show that SFT produces weak convergence toward the imitated model's safety behavior. With source fixed effects, the slope toward the target's harm rate is 0.13 (95% CI 0.02 to 0.62), which rules out full transfer but not transfer at the level imitation reached. This convergence is further attenuated after DPO. We then ablate benign cross-model activation contrasts at every layer across a broad model panel. Ablating a learned refusal subspace strongly increases harmful compliance (+45.63%), whereas we detect no effect specific to the cross-model contrast beyond norm-matched random directions (+1.44% vs. +0.58%, $p=0.225$). Overall, imitation does not uniformly weaken refusal: SFT produces weak target-specific convergence in safety behavior that is attenuated by DPO.",
+      "url": "http://arxiv.org/abs/2612.45533v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.45533v1",
+      "tldr": "TLDR: In a 12-model imitation study, SFT and DPO produce only small average changes in harmful compliance—with SFT yielding weak target-specific convergence in safety behavior that DPO attenuates—while ablation shows that benign cross-model activation contrasts do not causally drive refusal, unlike a learned refusal subspace.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Microsoft",
+        "University of Maryland, College Park",
+        "University of California, Berkeley"
+      ],
+      "affiliations_text": "Microsoft, University of Maryland, College Park, University of California, Berkeley",
+      "score": 3.7608067867412953,
+      "score_text": "3.8"
+    },
+    {
+      "id": "2612.45397v1",
+      "rank": 6,
+      "section": "quick",
+      "paper_id": "2026/12/30/261245397v1-optimizer-choice-at-fixed-token-and-time-budgets-in-small-transformer-and-mamba-2-language-models",
+      "source": "arxiv",
+      "title": "Optimizer Choice at Fixed Token and Time Budgets in Small Transformer and Mamba-2 Language Models",
+      "authors": [
+        "Kavin Ravi"
+      ],
+      "authors_text": "Kavin Ravi",
+      "abstract": "Optimizer comparisons for language-model pretraining depend on the tuning protocol, the training budget, and whether cost is counted in tokens or in time. We compare AdamW, Muon, Shampoo, and sampled-Fisher K-FAC on Transformer and Mamba-2 language models with about 150M and 300M parameters. Each advanced optimizer acts on the same hidden linear matrices, and an AdamW fallback updates the remaining parameters. The protocol was frozen before the final runs: 376 calibration runs select configurations at 67.1M training tokens, and 48 final runs train on 536.9M FineWeb-Edu tokens with three paired seeds. Under this protocol no advanced arm has lower validation loss than AdamW at AdamW's completion time. K-FAC's mean Mamba-2 validation loss is lower by 0.0010 and 0.0055 nats/token at 1.98 and 2.85 times the training time, with test differences of mixed sign. Muon leads AdamW by 0.87 nats/token on both Transformers at the selection budget and finishes 0.2233 behind on the 300M Transformer. Nine post hoc runs examine Muon's weight decay. Decoupled decay is multiplied by the learning rate, so the untuned coefficient of 0.1 shrinks Muon's matrices 7 to 200 times as fast per update as AdamW's. Rescaling Muon's coefficient to equalize that rate, with nothing else retuned, puts Muon 0.1186 nats/token ahead of AdamW on the 300M Transformer over three seeds, and 0.0715 ahead at AdamW's completion time. On one seed each, the same change puts Muon 0.1564 ahead on the 150M Transformer and within 0.02 of AdamW on both Mamba-2 models. The frozen protocol's Muon result therefore reflects its decay setting and its short selection budget. Calibration consumed 35% of the 658 recorded GPU-hours.",
+      "url": "http://arxiv.org/abs/2612.45397v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.45397v1",
+      "tldr": "Under a frozen calibration protocol, no advanced optimizer beats AdamW at AdamW’s completion time, but Muon’s apparent deficit is largely an artifact of its untuned weight-decay scaling and short selection budget: rescaling Muon’s decay makes it outperform AdamW on Transformers while remaining roughly level on Mamba-2.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Chapman University"
+      ],
+      "affiliations_text": "Chapman University",
+      "score": 3.740957200920556,
+      "score_text": "3.7"
+    },
+    {
+      "id": "2612.45398v1",
+      "rank": 7,
+      "section": "quick",
+      "paper_id": "2026/12/30/261245398v1-beyond-warm-starts-when-does-better-discovery-translate-into-better-self-improvement",
+      "source": "arxiv",
+      "title": "Beyond Warm Starts: When Does Better Discovery Translate into Better Self-Improvement?",
+      "authors": [
+        "Hang Diao",
+        "Fan Zhang"
+      ],
+      "authors_text": "Hang Diao, Fan Zhang",
+      "abstract": "Evaluating self-improving agents by best-so-far candidates hides whether finite feedback can deploy discoveries or select useful parents. Under exact expressivity parity ($\\mathcal{F}_{\\mathcal{L}}=\\mathcal{F}_0$) across ten multifidelity physics tasks, frozen-weight models (qwen4-max, deepseek-v4-pro) beat a strong classical rule (ARD-Var) in 21/32 two-round pools yet deployed gains in only 14/32 (Qwen, $-.00720$) and 11/32 (DeepSeek, $-.00760$) disjoint-start blocks. Invoking recursive macros in 87.7%-92.0% of later source proposals gave no consistent transfer edge over pooled distillation or no library ($L_0$), including in a $2\\times 2$ cross-model PDE study, and 192 randomized parent-edit pairs under shared history showed no discovery gain from editing the feedback winner ($-.00081$, $p=.457$). Over four online PDE/ODE rounds (20 fresh blocks), crossover plus a $60\\times 4$ check cut downside by 98% versus greedy search ($p_{\\mathrm{Holm}}=.0146$, harm $35\\%\\to 2.5\\%$) without raising mean gain ($-.0176$, $p=.178$), rejecting 17/24 gains alongside 12/13 losses. In a preregistered 64-block online packing and scheduling confirmation where six-instance screens track initial baseline loss (1,152 calls, 97.5% valid slots, 63/64 active blocks), a frozen three-action selective gate beats rate-matched random acceptance by $+.609$ pp ($p=3\\times 10^{-5}<α=.025$), cuts raw downside mass by 77% ($p_{\\mathrm{Holm}}=4\\times 10^{-5}$) while keeping 90% of raw gain, and beats uniform review by $+.331$ pp ($p_{\\mathrm{Holm}}=.0314$) with 68.6% fewer reviews.",
+      "url": "http://arxiv.org/abs/2612.45398v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.45398v1",
+      "tldr": "Under matched expressivity, better candidate discovery by self-improving agents often fails to translate into better deployment or parent selection, whereas a selective three-action gate can substantially cut downside risk while preserving most realized gains.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Zhejiang University"
+      ],
+      "affiliations_text": "Zhejiang University",
+      "score": 3.689773697147341,
+      "score_text": "3.7"
+    },
+    {
+      "id": "2612.45481v1",
+      "rank": 8,
+      "section": "quick",
+      "paper_id": "2026/12/30/261245481v1-parsimonious-bounded-spectrum-diffusion-for-graph-generation",
+      "source": "arxiv",
+      "title": "Parsimonious Bounded-Spectrum Diffusion for Graph Generation",
+      "authors": [
+        "Guoqing Zhang",
+        "Hanyu Ouyang",
+        "Chunbo Luo"
+      ],
+      "authors_text": "Guoqing Zhang, Hanyu Ouyang, Chunbo Luo",
+      "abstract": "Synthesizing realistic graphs powers critical applications across de novo drug discovery, protein design, crystalline material synthesis, physical mesh construction, and relational network modeling, demanding global topological validity and rapid throughput. Existing graph diffusion models confront a trilemma across dense $O(n^2)$ matrix noising on an $n$-vertex graph, relational transformers consuming heavy floating-point operations (FLOPs), and spectral models on unbounded adjacency spectra or the curved orthogonal group $O(n)$. We introduce Efficient Spectral Graph Diffusion (ESGD), decoupling offline orthonormal eigenvector frames $U \\in O(n)$ of the shifted symmetric normalized Laplacian (SNL), a traceless operator $S$ centered by subtracting the identity from the standard SNL, from $O(n)$ diffusion over vertex features and bounded eigenvalues. Coupling score networks solely via $S_t = U \\mathrm{diag}(Λ_t) U^\\top$ at diffusion time $t$ cancels eigenvector sign and multiplicity ambiguity, while degree normalization confines clean spectra $Λ_0$ to a compact $O(1)$ interval aligned with a unit Gaussian prior. We prove vertex permutation invariance, establish degree-independent spectral signal-to-noise ratio (SNR) and score Jacobian bounds, and solve the coupled degree inverse problem in closed form, predicting an exact covalent bond boundary ($Δ_{\\max}^{-1} = 0.25$) verified by a molecular phase transition. Across eleven generic and molecular benchmarks, ESGD achieves high topological and chemical fidelity at millisecond latency and end-to-end FLOPs near direct generators, while Grassmannian subspace audits, $O(n)$ Lie algebra perturbations, and iterative retraining reveal unseen eigenspace generalization, zero-shot novelty, and intrinsic planar stabilization.",
+      "url": "http://arxiv.org/abs/2612.45481v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.45481v1",
+      "tldr": "ESGD is a parsimonious graph diffusion framework that decouples cached orthonormal eigenvector frames from \\(O(n)\\) diffusion over bounded shifted-Laplacian spectra, enabling efficient, high-fidelity graph generation with theoretical guarantees and millisecond latency.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of Exeter",
+        "North Carolina State University"
+      ],
+      "affiliations_text": "University of Exeter, North Carolina State University",
+      "score": 3.6432480058220316,
+      "score_text": "3.6"
+    },
+    {
+      "id": "2612.45444v1",
+      "rank": 9,
+      "section": "quick",
+      "paper_id": "2026/12/30/261245444v1-data-efficient-forecasting-for-compressed-air-systems-retraining-instead-of-more-data",
+      "source": "arxiv",
+      "title": "Data-Efficient Forecasting for Compressed Air Systems: Retraining Instead of More Data",
+      "authors": [
+        "Vincent Bezold",
+        "Nathanael Weckerlein",
+        "Felix Schnell",
+        "Alexander Sauer"
+      ],
+      "authors_text": "Vincent Bezold, Nathanael Weckerlein, Felix Schnell, Alexander Sauer",
+      "abstract": "Compressed air is a widely used but energy-intensive utility in industry, making demand forecasting an important lever for energy efficiency and intelligent system control. In addition to enabling smarter compressor scheduling, short-term forecasts support the integration of compressed air energy storage as a buffer in flexible manufacturing environments. This study investigates how retraining strategies improve forecast robustness and reduce reliance on large historical datasets. Using two real-world industrial datasets, we benchmark three representative forecasting models: Ridge regression, ExtraTreesRegressor, and LSTM, across different forecast horizons, training data volumes, and retraining frequencies. Our findings show that retraining is essential for maintaining accuracy even when training data is significantly reduced. Weekly retraining allows complex models to preserve performance despite reductions of up to 90 percent in dataset size, thereby reducing both data and computational demands. This also enables earlier model deployment without long data collection phases. The results provide practical guidance for implementing forecasting systems under industrial constraints and support efficient integration of predictive control in compressed air systems.",
+      "url": "http://arxiv.org/abs/2612.45444v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.45444v1",
+      "tldr": "Weekly retraining enables compressed air demand forecasting models to maintain accuracy even with up to 90% less training data, reducing data and computational requirements and allowing earlier deployment without long data-collection phases.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Fraunhofer IPA",
+        "University of Stuttgart"
+      ],
+      "affiliations_text": "Fraunhofer IPA, University of Stuttgart",
+      "score": 3.6416779766061573,
+      "score_text": "3.6"
+    },
+    {
+      "id": "2612.45579v1",
+      "rank": 10,
+      "section": "quick",
+      "paper_id": "2026/12/30/261245579v1-rootstock-1b-training-a-1b-language-model-from-scratch-on-one-consumer-gpu",
+      "source": "arxiv",
+      "title": "Rootstock-1B: Training a 1B Language Model from Scratch on One Consumer GPU",
+      "authors": [
+        "Chad A. Capps"
+      ],
+      "authors_text": "Chad A. Capps",
+      "abstract": "We report the complete training of Rootstock-1B, a 1.084B-parameter English and Python language model, on a single RTX 3090 over about six months. A 681M-parameter model was pretrained on 39.8B tokens, grown in depth to 1.084B parameters and trained on 6.8B more, then given supervised fine-tuning and reinforcement learning with verifiable rewards. The whole project, including evaluations, discarded runs and data generation, used 2,689 GPU-hours and about 1,548 kWh. At every stage we tried to select high-quality data sources, and we document what was chosen, what was checked and what was rejected; we ran no data ablations, so we do not claim these choices caused the results. At about 46.6B training tokens the base model scores above Pythia-1B and OLMo-1B checkpoints with the same token count on eight of ten tasks, and a control taken before learning-rate decay shows that part of this lead does not depend on the final decay. The chat model is competitive with 1.5-1.7B open models on function calling and passage-grounded question answering but well behind them on math, code and unseen instruction constraints. We report the failed runs alongside the successful ones, including a reinforcement-learning run that collapsed and another that drifted past our quality gates.",
+      "url": "http://arxiv.org/abs/2612.45579v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.45579v1",
+      "tldr": "Rootstock-1B is a 1.084B-parameter English/Python language model trained from scratch on a single RTX 3090 over about six months through 681M pretraining, depth growth, supervised fine-tuning, and verifiable-reward RL, achieving above Pythia-1B and OLMo-1B at matched token counts on 8 of 10 tasks while remaining competitive on function calling and grounded QA but weaker on math, code, and unseen instruction constraints.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Independent Researcher"
+      ],
+      "affiliations_text": "Independent Researcher",
+      "score": 3.617611360357111,
+      "score_text": "3.6"
+    },
+    {
+      "id": "2612.45536v1",
+      "rank": 11,
+      "section": "quick",
+      "paper_id": "2026/12/30/261245536v1-sampling-restoration-decisions-in-electric-power-distribution-systems",
+      "source": "arxiv",
+      "title": "Sampling Restoration Decisions in Electric Power Distribution Systems",
+      "authors": [
+        "Robert Ferrando",
+        "Manuel Garcia",
+        "Laurent Pagnier",
+        "Saif R. Kazi",
+        "Russell Bent",
+        "Michael Chertkov"
+      ],
+      "authors_text": "Robert Ferrando, Manuel Garcia, Laurent Pagnier, Saif R. Kazi, Russell Bent, Michael Chertkov",
+      "abstract": "The distribution restoration problem is a multi-stage, mixed-integer program that must be solved under critical regimes to minimize load shedding after a disaster which disconnects a distribution feeder's customers from its energy sources. To alleviate the computational challenges of solving this problem, and provide a means of representing and assimilating uncertainty in both load/generation but most importantly in operating conditions, we apply Sampling Decisions, a recently developed Bayesian sampling paradigm, to generate restoration patterns consistent with an optimization-aligned probability distribution. We show on an exemplary feeder that Sampling Decisions provides multiple viable and cost-efficient integer decisions to the distribution system operator while improving solve time.",
+      "url": "http://arxiv.org/abs/2612.45536v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.45536v1",
+      "tldr": "The paper applies a Bayesian sampling paradigm called Sampling Decisions to the electric power distribution restoration problem, generating multiple optimization-aligned, cost-efficient restoration decisions under uncertainty while reducing solve time.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Los Alamos National Laboratory",
+        "University of Arizona"
+      ],
+      "affiliations_text": "Los Alamos National Laboratory, University of Arizona",
+      "score": 3.5860997807640844,
+      "score_text": "3.6"
+    },
+    {
+      "id": "2612.45586v1",
+      "rank": 12,
+      "section": "quick",
+      "paper_id": "2026/12/30/261245586v1-binarization-in-low-rank-approximation-and-non-negative-matrix-factorization",
+      "source": "arxiv",
+      "title": "Binarization in low-rank approximation and non-negative matrix factorization",
+      "authors": [
+        "Alexander Sietsema",
+        "Deanna Needell",
+        "Yaniv Plan"
+      ],
+      "authors_text": "Alexander Sietsema, Deanna Needell, Yaniv Plan",
+      "abstract": "Non-negative matrix factorization (NMF) is a ubiquitous tool for analyzing high-dimensional data. In many data science applications, practitioners prefer to quantize input data in order to improve memory efficiency, remove noise, or understand simpler properties of the data. The effects of this decision are relatively underexplored in the context of NMF. Past work on near-low-rank matrix completion has surprisingly indicated that binarizing (2-quantizing) continuous input data can provide improved inference on binary tasks compared to using the original, non-binarized data as input. In this paper, we explore the effects of binarization on NMF for reconstruction and matrix completion tasks. We provide a new geometric interpretation of the behavior of low-rank matrix approximation for binarization. In synthetic and real-data experiments, we demonstrate situations in which quantization dramatically improves inference for NMF, as well as situations in which it harms inference. Our goal is to provide practical guidance on when to quantize for real-world applications.",
+      "url": "http://arxiv.org/abs/2612.45586v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.45586v1",
+      "tldr": "This paper provides a geometric interpretation and empirical evaluation of how binarizing continuous input data affects non-negative matrix factorization for reconstruction and matrix completion, showing that quantization can substantially improve or harm inference depending on the data structure and offering practical guidance on when to binarize.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of California, Los Angeles",
+        "University of British Columbia"
+      ],
+      "affiliations_text": "University of California, Los Angeles, University of British Columbia",
+      "score": 3.30049098963498,
+      "score_text": "3.3"
+    },
+    {
+      "id": "2612.45447v1",
+      "rank": 13,
+      "section": "quick",
+      "paper_id": "2026/12/30/261245447v1-data-driven-integration-of-grid-marginal-emission-intensity-into-distribution-level-transactive-markets",
+      "source": "arxiv",
+      "title": "Data-driven Integration of Grid Marginal Emission Intensity into Distribution-level Transactive Markets",
+      "authors": [
+        "Vahid Hakimian",
+        "Haotian Yao",
+        "Mostafa Farrokhabadi",
+        "Hamidreza Zareipour"
+      ],
+      "authors_text": "Vahid Hakimian, Haotian Yao, Mostafa Farrokhabadi, Hamidreza Zareipour",
+      "abstract": "This paper proposes a transactive energy market (TEM) that explicitly monetizes and integrates the impact of upper grid marginal emission intensity into the distributed energy resources (DERs) peer trading, thus providing further incentives for emission-friendly operation at the distribution systems level. The resulting framework is supported by a data-driven distribution locational marginal emission (DLME) model, enabling prosumers to estimate the emission outcomes of bilateral trades in real-time. Based on this model, three tractable ex-ante emission assessment methods are developed to quantify marginal or total emissions locally without requiring iterative utility coordination. Case studies demonstrate the effectiveness of the proposed framework in accountable emission reductions, with cost improvements that depend on the carbon price relative to the supplied cost of energy, while significantly reducing the computational burden compared to iterative alternatives.",
+      "url": "http://arxiv.org/abs/2612.45447v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.45447v1",
+      "tldr": "This paper proposes a data-driven transactive energy market framework that monetizes upper-grid marginal emission intensity and uses distribution locational marginal emission models to enable real-time local assessment of peer-to-peer DER trades, achieving accountable emission reductions with lower computational burden and no iterative utility coordination.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of Calgary"
+      ],
+      "affiliations_text": "University of Calgary",
+      "score": 3.1683703836776447,
+      "score_text": "3.2"
+    },
+    {
+      "id": "2612.45478v1",
+      "rank": 14,
+      "section": "quick",
+      "paper_id": "2026/12/30/261245478v1-machine-learning-based-radon-monitoring-system",
+      "source": "arxiv",
+      "title": "Machine Learning-Based Radon Monitoring System",
+      "authors": [
+        "Diego Valcarce",
+        "Alberto Alvarellos",
+        "Juan Ramón Rabuñal",
+        "Julián Dorado",
+        "Marcos Gestal"
+      ],
+      "authors_text": "Diego Valcarce, Alberto Alvarellos, Juan Ramón Rabuñal, Julián Dorado, Marcos Gestal",
+      "abstract": "Radon (Rn) is a biological threat to cells due to its radioactivity. It is capable of penetrating the human body and damaging cellular DNA, causing mutations and interfering with cellular dy-namics. Human exposure to high concentrations of Rn should, therefore, be minimized. The con-centration of radon in a room depends on numerous factors, such as room temperature, humidity level, existence of air currents, natural grounds of the buildings, building structure, etc. It is not always possible to change these factors. In this paper we propose a corrective measure for reducing indoor radon concentrations by introducing clean air into the room through forced ventilation. This cannot be maintained continuously because it generates excessive noise (and costs). Therefore, a system for predicting radon concentrations based on Machine Learning has been developed. Its output activates the fan control system when certain thresholds are reached.",
+      "url": "http://arxiv.org/abs/2612.45478v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.45478v1",
+      "tldr": "This paper presents a machine learning-based indoor radon monitoring and prediction system that automatically activates forced ventilation when predicted radon concentrations exceed safe thresholds, reducing exposure while avoiding continuous fan noise and cost.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of A Coruña",
+        "Biomedical Research Institute of A Coruña (INIBIC)",
+        "IKERDATA S.L."
+      ],
+      "affiliations_text": "University of A Coruña, Biomedical Research Institute of A Coruña (INIBIC), IKERDATA S.L.",
+      "score": 3.0369953357458175,
+      "score_text": "3.0"
+    },
+    {
+      "id": "2612.45490v1",
+      "rank": 15,
+      "section": "quick",
+      "paper_id": "2026/12/30/261245490v1-learning-coordinate-systems-in-finite-field-neural-networks-sample-complexity-representation-and-arithmetic-limitations",
+      "source": "arxiv",
+      "title": "Learning Coordinate Systems in Finite-Field Neural Networks: Sample Complexity, Representation and Arithmetic Limitations",
+      "authors": [
+        "Athanasios Angelakis"
+      ],
+      "authors_text": "Athanasios Angelakis",
+      "abstract": "A classifier can recover the right projections and still misclassify inputs. We isolate the effects of projection choice, threshold fitting and modular aggregation on six synthetic tasks over prime fields. Our procedure ranks projection magnitudes by absolute correlation with the labels, fits a threshold on the same examples and embeds the classifier in a network with hidden widths $(5,5,3)$. For modular XOR and a magnitude comparison, we require the procedure to recover both directions up to sign and order and to classify every input correctly. Under uniform sampling without replacement and noiseless labels, we prove matching bounds for this procedure with its specified tie rule. The worst-case label budget at confidence $1-δ$ is of order $\\min\\{q^d,d\\log q+q\\log(1/δ)\\}$ for primes $q\\ge5$, $d\\ge2$ and $0<δ\\le1/2$. For $d=2$ and $q\\in\\{127,251,257,509\\}$, the certified lower bound on joint success at 1,024 labels exceeds 97.1% for each fixed invertible map and task. At 128 labels, mean XOR test accuracy was 99.41%, yet only 79 of 128 classifiers were exact on the full domain. At 1,024 labels, all 128 were exact. In separate XOR experiments with a common random dense update basis, aligning the initial weights improved mean full-domain accuracy under local search by 20.71 percentage points. At $q=5,d=8$, a wider classifier recovered all axes on 16 maps per task with 2,000 labels and attained the full-domain limits of its modular readout, 77.07% for the $\\ell_1$ ball and 72.66% for the $\\ell_2$ ball. Exhaustive screening examines $(q^d-1)/2$ candidates, so its cost grows exponentially with $d$ at fixed $q$.",
+      "url": "http://arxiv.org/abs/2612.45490v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.45490v1",
+      "tldr": "This paper isolates how projection choice, threshold fitting, and modular aggregation govern exact learning in finite-field neural networks, proving matching sample-complexity bounds and showing that recovering the correct coordinate directions can still fail to yield exact classification because of representation and arithmetic limitations.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of Amsterdam",
+        "UniBw"
+      ],
+      "affiliations_text": "University of Amsterdam, UniBw",
+      "score": 2.9939299412946547,
+      "score_text": "3.0"
+    }
+  ],
+  "errors": []
+}
