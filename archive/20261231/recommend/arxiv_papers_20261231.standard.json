@@ -1,0 +1,730 @@
+{
+  "mode": "standard",
+  "generated_at": "2026-12-31T18:33:59.428912",
+  "stats": {
+    "deep_selected": 10,
+    "quick_selected": 15,
+    "daily_total": 25,
+    "deep_count": 10,
+    "quick_count": 15
+  },
+  "deep_dive": [
+    {
+      "id": "2612.47325v1",
+      "rank": 1,
+      "section": "deep",
+      "paper_id": "2026/12/31/261247325v1-sutra-sound-upstream-trajectories-reinforce-accuracy",
+      "source": "arxiv",
+      "title": "SUTRA: Sound Upstream Trajectories Reinforce Accuracy",
+      "authors": [
+        "Soumadeep Saha",
+        "Krish Sharma",
+        "Nicholas Asher"
+      ],
+      "authors_text": "Soumadeep Saha, Krish Sharma, Nicholas Asher",
+      "abstract": "Reinforcement Learning with Verifiable Rewards (RLVR) improves sampling efficiency, but how outcome supervision improves mathematical reasoning remains unclear. We investigate the hypothesis that RLVR works by reinforcing sound upstream reasoning---the prefix of a trajectory---through relaxed outcome verification, step-level error localization, and selective policy-loss masking. We find that: (i) relaxing verification to reward numerically approximate answers preserves exact-answer accuracy gains; (ii) errors in incorrect trajectories concentrate late, and RLVR substantially increases the rate of error-free prefixes and improves local step validity, even among correct outcome trajectories; and (iii) selectively masking the policy loss reveals a striking asymmetry: withholding supervision from the final quarter of a trajectory preserves RLVR's gains, whereas withholding it from the first quarter impairs learning. Surprisingly, prefix-masked training still yields highly error-free prefixes by stalling---repeating valid setup statements without advancing the derivation. Together, these findings show that outcome-based RLVR relies disproportionately on upstream-token supervision, and suggest that this supervision reinforces locally valid steps that advance a derivation.",
+      "url": "http://arxiv.org/abs/2612.47325v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.47325v1",
+      "tldr": "This paper shows that outcome-based RLVR improves mathematical reasoning primarily by reinforcing sound upstream trajectory prefixes—encouraging locally valid early steps that advance the derivation—rather than depending on final-answer supervision alone.",
+      "detailed_reading": {
+        "motivation": "RLVR（可验证奖励强化学习）能提升采样效率，但结果监督如何改善数学推理仍不清楚。论文旨在检验一个核心假设：RLVR 通过宽松结果验证、步骤级错误定位和选择性策略损失掩码，强化轨迹中可靠的上游推理前缀，从而提升准确率。",
+        "method": "研究围绕数学推理轨迹展开，先比较严格答案验证与奖励数值近似答案的宽松验证，并在轨迹上做步骤级错误定位，以分析错误分布与无错误前缀比例。随后对策略损失按轨迹位置选择性掩码，重点对比遮蔽轨迹前四分之一与后四分之一对学习效果的影响，并结合精确答案准确率、局部步骤有效性和无错误前缀率评估训练结果。",
+        "result": "放宽验证为数值近似答案后，精确答案准确率的提升仍被保留；错误轨迹中的错误集中在后段，且RLVR显著提高无错误前缀比例并改善局部步骤有效性，即便在结果正确的轨迹中也是如此。选择性掩码呈现明显不对称：不给轨迹后四分之一提供监督仍能保留RLVR收益，而不给前四分之一提供监督会损害学习；但前缀被掩码的训练仍可通过停滞产生高度无错误前缀，即重复有效的设定陈述而不推进推导。",
+        "conclusion": "结果表明，基于结果的RLVR不成比例地依赖上游token监督，这种监督强化的是局部有效且能推进推导的步骤，而非仅由最终答案正确性驱动。",
+        "key_details": "关键方法点包括宽松结果验证、步骤级错误定位、按轨迹前/后四分之一进行策略损失掩码，以及同时考察精确答案准确率、无错误前缀率和局部步骤有效性；核心局限或警示是“无错误前缀”指标可能被停滞行为利用，即重复有效设定而不推进证明，因此需结合是否推进推导来解读监督效果。"
+      },
+      "affiliations": [
+        "Université de Toulouse"
+      ],
+      "affiliations_text": "Université de Toulouse",
+      "score": 4.898896469750447,
+      "score_text": "4.9"
+    },
+    {
+      "id": "2612.47284v1",
+      "rank": 2,
+      "section": "deep",
+      "paper_id": "2026/12/31/261247284v1-pedagogical-rl-teaching-models-to-teach-themselves-with-privileged-information",
+      "source": "arxiv",
+      "title": "Pedagogical RL: Teaching Models to Teach Themselves with Privileged Information",
+      "authors": [
+        "Souradip Chakraborty",
+        "Noah Ziems",
+        "Furong Huang",
+        "Meng Jiang",
+        "Amrit Singh Bedi",
+        "Omar Khattab"
+      ],
+      "authors_text": "Souradip Chakraborty, Noah Ziems, Furong Huang, Meng Jiang, Amrit Singh Bedi, Omar Khattab",
+      "abstract": "Typical LLM post-training algorithms operate $\\textit{on-policy}$, and can therefore be notoriously sample-inefficient on tasks beyond the LLM's capabilities. They rely on $\\textit{privileged information}$ (e.g., labeled final answer or execution feedback) to $\\textit{evaluate}$ rollouts but not for $\\textit{finding}$ rollouts worth learning from in the first place. Can we leverage privileged information to actively sample the rollouts that on-policy RL wants to stumble upon through sheer compute? We introduce Pedagogical RL, a simple recipe for training LLMs to convert access to privileged information into self-teachable rollouts, i.e. correct attempts whose every step is reachable by the model without privileged information. This outperforms on-policy RL and on-policy self-distillation on reasoning and agentic tasks that are difficult for the LLMs being trained, in most cases improving 3B--14B models by over $\\textbf{10--40%}$ in regression, coding, and competition math and by over $\\textbf{170--200%}$ in molecule generation and agentic search.",
+      "url": "http://arxiv.org/abs/2612.47284v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.47284v1",
+      "tldr": "Pedagogical RL trains an LLM’s privileged-information-aware self-teacher to produce rollouts that are both correct and stepwise reachable by the student, then supervises the student on these “pedagogical” rollouts, substantially outperforming on-policy RL and self-distillation on difficult reasoning and agentic tasks.",
+      "detailed_reading": {
+        "motivation": "典型 LLM 后训练中的 on-policy RL 与 on-policy 自蒸馏在超出模型能力的困难任务上样本效率很低；它们虽然利用标注答案、执行反馈等特权信息评估 rollout，却没有用这些信息主动寻找值得学习的 rollout。作者因此提出：能否让模型利用特权信息主动采样既正确、又由模型自身在无特权信息时逐步可达的“可教学” rollout，从而把困难 RL 问题转化为训练自教师的问题。",
+        "method": "PRL 交替执行教师 RL 与学生同化：教师是同一基座模型的副本，可同时看到问题 x 和特权信息 c，并生成私有教学思考 h 与面向学生的示范 rollout τ；当前固定的学生策略 π_S 在仅给定 x 时估计 τ 的可达性 G(τ,x)。教师以“教学奖励” r_ped=R(x,c,τ)·G(τ,x) 做策略梯度更新，该奖励将正确性与逐步可达性联合相乘并要求二者落在同一 rollout 上，同时对学生会突兀的“尖峰”步骤施加不成比例惩罚；随后筛选满足 R≥δ 的成功示范，以 surprisal-gated 模仿方式训练学生仅凭 x 复现 τ，并可选择继续用任务奖励做 on-policy RL。训练按 P 个阶段迭代，每阶段进行 K 次教师更新、每提示采样 n 条 rollout，并由更新后的学生重新计算下一阶段的可达性。",
+        "result": "在 3B–14B 的指令微调与推理模型上，PRL 在竞赛数学、代码生成、推理密集型回归、分子生成和智能体搜索五类任务的留出测试集上均取得最佳表现，且在多数情况下超过 GRPO 与 OPSD 中较优者：回归、代码和竞赛数学提升超过 10–40%，分子生成与智能体搜索提升超过 170–200%。PRL 在验证集上超过所有基线的峰值分数且常需更少 rollout；在智能体搜索中，GRPO 用约 30K rollout 仅获少量 recall 提升，OPSD 甚至崩溃，而 PRL 明显更有效。",
+        "conclusion": "PRL 表明，特权信息不必只用于评估，还可以训练自教师把“知道答案”转化为学生可逐步复现的正确示范，从而缓解困难任务上的稀疏奖励与样本低效问题。其核心是将答案正确性与无特权信息条件下的逐步可达性联合优化，并通过教师私有教学思考与示范分离来避免直接泄漏答案。",
+        "key_details": "实验覆盖五类特权信息：竞赛数学最终答案、代码参考解、回归参考分数、分子生成参考产物、智能体搜索 gold documents；任务通常对模型很难，二值奖励稀疏。关键实现是可达性由当前学生策略估计，教师 RL 期间学生固定；奖励是乘积式联合约束而非可加目标，并显式惩罚单个不可达尖峰步骤；教师私有教学思考不计入奖励评估但教学奖励作用于整条教师 rollout；学生模仿使用 surprisal-gated 降权异常惊讶 token，成功筛选阈值 δ 与阶段数 P、每阶段教师更新数 K、每提示采样数 n 为关键超参。局限性在于依赖可验证奖励和训练期特权上下文、可达性估计质量会影响教师学习，且演示仍可能偶发跳步，需要门控模仿或可选后续 on-policy RL 修正。"
+      },
+      "affiliations": [
+        "MIT",
+        "Laude Institute",
+        "University of Maryland",
+        "University of Central Florida",
+        "University of Notre Dame"
+      ],
+      "affiliations_text": "MIT, Laude Institute, University of Maryland, University of Central Florida, University of Notre Dame",
+      "score": 4.708812506633299,
+      "score_text": "4.7"
+    },
+    {
+      "id": "2612.47272v1",
+      "rank": 3,
+      "section": "deep",
+      "paper_id": "2026/12/31/261247272v1-lost-in-discretization-which-conservation-laws-survive-gradient-steps",
+      "source": "arxiv",
+      "title": "Lost in Discretization: Which Conservation Laws Survive Gradient Steps?",
+      "authors": [
+        "Jinran Yi",
+        "Lei You"
+      ],
+      "authors_text": "Jinran Yi, Lei You",
+      "abstract": "Gradient flow on a deep linear network preserves the Gram differences between adjacent layers, called balances. We prove that the balances determine every continuous local conservation law common to all smooth losses on the product wherever the balance map has maximal differential rank. This holds at arbitrary depth when all hidden widths are at least two and the input and output are not both scalar. For the same widths, only layers wider than their two neighbors combined can contribute laws shared by all sufficiently small gradient steps. At equal widths every such law is locally constant. Momentum changes which laws survive. A heavy ball step with any learning rate multiplies certain skew-symmetric combinations of the weights and the momentum by a constant factor, while Nesterov momentum keeps nothing at equal widths of at least two. For general networks, two rank conditions at a single point yield complete lists for all these rules. At generic weights we obtain these lists for transformers of any depth with multi-head attention, residual connections and RMS normalization with or without trained gains, under mild assumptions on widths and activation, and Lean 4 verifies them. For ReLU networks of any depth, we determine the laws of flow and steps under conditions that hold with probability tending to one in random networks as their common hidden width grows. For linear networks with all widths at least two and squared loss, both classifications also follow from invariance under every adjacent exchange in one epoch of a large generic dataset, for all nearby starts along a common sequence of vanishing durations. In two passes over handwritten digits with a 3-7-3-3 network, redistributing a fixed time per image moves the endpoint in 18 independent directions under flow and 45 under steps. With m equal steps per presentation, the 27 extra singular values decay as 1/m.",
+      "url": "http://arxiv.org/abs/2612.47272v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.47272v1",
+      "tldr": "This paper completely classifies the local conservation laws of deep linear and related networks, showing that gradient flow preserves all balance-determined quantities while finite gradient steps, momentum, weight decay, and ReLU/transformer structure retain only restricted subsets—often only constants—depending on layer widths and rank conditions.",
+      "detailed_reading": {
+        "motivation": "梯度流分析常假设深度线性网络相邻层保持平衡（相邻层 Gram 差守恒），但实际训练采用有限步，离散化后哪些守恒律存活尚不清楚；此前完整性结果只覆盖两个因子的情形，更深网络中是否存在跨多层的额外守恒律以及动量如何改变守恒律仍待回答。",
+        "method": "论文把守恒律定义为对所有光滑损失都成立的局部连续不变量，将流动写为权重速度场 Y_H = DF(W)^* H（H 为任意控制矩阵），并用所有迭代李括号在切空间中的秩来判定可达方向；对于同步梯度步，研究 T_H(W) = W + Y_H(W)，利用二阶漂移公式 C(T_{tH}(W)) = C(W) + t^2 Q_H(W) 以及平衡映射 C 的微分秩和平面坐标 S_i = im M_i 的秩条件给出完整列表；随后按激活单元链归约到任意深度 ReLU 网络，用解析网络在单点满足的两个秩条件推广到含多头注意力、残差连接与 RMS 归一化的 Transformer，并用 Lean 4 形式化验证相关定理；最后在 3-7-3-3 网络的双遍手写数字实验中比较流与步的终点奇异方向。",
+        "result": "在隐藏宽度至少为 2 且输入输出不同时为标量的线性网络中，流的独立局部守恒律数为 R = Σ_i [b(n_i) − b(h_i)]，步的独立守恒律数为 R_step = Σ_i k_i h_i，其中 k_i = n_{i−1} + n_{i+1}、h_i = (n_i − k_i)_+、b(n) = n(n+1)/2，丢失的约束为 R − R_step = Σ_i b(min(n_i, k_i))；等宽网络在有限步下不留任何非恒定局部律。重球动量保留平衡量的斜对称对应物，并在每一步乘以恒定因子，而 Nesterov 动量在等宽至少为 2 时不保留任何律；Transformer 在泛型权重下流只保留单个头的平衡，重球保留每个查询—键与值—输出对的斜矩阵外加一个跨层残差矩阵，梯度步与 Nesterov 则不留任何律。3-7-3-3 手写数字两遍实验中，固定每张图像总时间并重新分配时终点在流下沿 18 个独立方向移动、在步下沿 45 个方向移动，固定预测器时分别为 9 与 36，且每张图像 m 个等步时 27 个额外奇异值按 1/m 衰减。",
+        "conclusion": "论文给出了深度线性网络守恒律的完整刻画：在任意深度下，只要平衡映射达到最大微分秩，平衡量就决定了所有连续局部守恒律；有限步离散化会严格减少守恒律，只有宽度大于两个邻居之和的隐藏层才能贡献非平凡步守恒律，等宽网络的全部平衡律消失。动量改变存活律的集合，Transformer 与 ReLU 网络也有相应完整列表，并部分由 Lean 4 验证；这为理解实际优化器与网络结构的隐式偏好提供了可检验的分类。",
+        "key_details": "关键设定是平衡量 C_i = W_i W_i^T − W_{i+1}^T W_{i+1}、M_i = [W_i, W_{i+1}^T] 与 S_i = im M_i，以及两个秩条件（DC 的最大秩与 M_i 满列秩）在单点成立即可给出泛型完整列表；测试单个有限步需对单例平方损失取 H = η(y − F(W)x)x^T 以覆盖任意秩一控制，而流动律只需梯度张成；Transformer 证明依赖对权重的解析性和宽度上的温和假设，ReLU 结论依赖随机网络宽度增大时条件以概率趋于 1 成立。局限性包括宽度为 1 的边界情形（两个标量端或标量隐藏层）尚未解决、Transformer 与 ReLU 结果的正则性或概率性前提，以及样本序不变性推导需要平方损失、足够多泛型样本和持续时间趋于零的序列；复杂度与计数参数为 N = Σ_i n_i n_{i−1}、D = N − R，步分类最多保留 Σ_i k_i h_i 个平面坐标。"
+      },
+      "affiliations": [
+        "Technical University of Denmark",
+        "University of Southern Denmark",
+        "The University of Tokyo"
+      ],
+      "affiliations_text": "Technical University of Denmark, University of Southern Denmark, The University of Tokyo",
+      "score": 4.667857962431221,
+      "score_text": "4.7"
+    },
+    {
+      "id": "2612.47420v1",
+      "rank": 4,
+      "section": "deep",
+      "paper_id": "2026/12/31/261247420v1-what-layer-imbalances-guarantee-in-deep-linear-networks",
+      "source": "arxiv",
+      "title": "What Layer Imbalances Guarantee in Deep Linear Networks",
+      "authors": [
+        "S M Abdulla Al Mamun",
+        "Zarin Rafa Prapti",
+        "Mohd Ruhul Ameen"
+      ],
+      "authors_text": "S M Abdulla Al Mamun, Zarin Rafa Prapti, Mohd Ruhul Ameen",
+      "abstract": "A deep linear network is a product of weight matrices. During gradient flow, the differences between the Gram matrices of neighboring layers never change. These differences are called layer imbalances, and they are fixed by the initialization. Min, Vidal and Mallada used them to give a lower bound on the training speed when the imbalances change sign at most once. They stated that this bound is optimal for three layers and conjectured the same for deeper networks. We prove the conjecture. We also show what the imbalances guarantee when the bound is zero. We find the smallest number of directions in which the network must respond, and sharp lower bounds on the products of the gains in these directions. A single network reaches all of these bounds at once. The result allows any layer widths and singular layers. Fixing the predictor can raise the number of guaranteed directions, but it raises the scalar bound only when the predictor has full rank. For squared loss, the scalar bound gives the exact worst-case relative loss at every time. For a separate three-layer certificate, we prove that it is positive with high probability under three Gaussian initializations. Exact computations on finite sets of networks agree with the results.",
+      "url": "http://arxiv.org/abs/2612.47420v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.47420v1",
+      "tldr": "This paper proves the optimality of the known layer-imbalance training-speed bound for deep linear networks and establishes sharp guarantees when that bound is zero, including the minimum number of directions that must respond and tight lower bounds on their combined gains, all simultaneously achievable by a single network.",
+      "detailed_reading": {
+        "motivation": "深度线性网络的训练速度强烈依赖初始化，而相邻层 Gram 矩阵之差在梯度流下保持不变，构成层间不平衡量。已有工作只在符号至多变化一次时给出训练速度标量下界 β，并在三层证明最优、对更深层提出猜想；当 β=0 时几乎无法说明训练保证，且固定预测器、损失含义和随机初始化下三层证书是否常见仍不清楚。",
+        "method": "对 L 层线性网络 F=W_1…W_L，定义 Jacobian J 与算子 T(E)=JJ*E=Σ_i A_iA_i^T E B_i^T B_i，其在平方损失下的特征值即各方向平方增益，并固定 D_i=W_i^TW_i-W_{i+1}W_{i+1}^T 及至多一次符号变化的枢轴 p 与已有 β。主定理按 c_i=min_{0≤j≤i}h_j、r=rank D_l 取枢轴相邻 D_l 的前 r 个正特征值及各层保留特征值，逐层求和后相乘得到列表 x，右侧转置反序同理得到 r′ 和 y，令 R=rr′、z={x_a y_b}；证明通过保留子空间维数、压缩矩阵递推、特征值交错、优超与奇异值体积乘积给出 rank J≥R 及 π_k(λ_{1:R}(T))≥π_k(z)，并用 W_p=0 的路径对角缩放构造同时取等的网络。对固定预测器 F_0（秩 s），以列/行空间与秩恒等式推导 J 的最小秩为 s(n+m-s)+(r-s)_+(r′-s)_+，并分析最小特征值与 β 的严格性。最后对三层的独立证书在三类高斯初始化下给出其正性的概率界，并在有限网络集合上做精确计算核对。",
+        "result": "证明 β 对任意层数和可行 D 都是 λ_nm(T) 的精确最坏情形下界，从而解决了 Min-Vidal-Mallada 的猜想；同时当 β=0 时仍保证至少 R 个方向响应，并给出前 R 个最大平方增益中任意 k 个最小乘积的尖锐下界，且存在一个秩恰为 R、正平方增益恰为 z 的网络同时达到全部界。固定秩 s 预测器时，保证响应方向数按公式增加，但标量 β 只在 s=min(n,m)（满行或满列秩）时严格提高；对平方损失，β 在每个时刻给出精确最坏相对损失，而三层独立证书在高斯初始化下高概率为正。有限网络集合上的精确计算与理论界一致，且结论允许任意层宽和奇异或降秩层。",
+        "conclusion": "层间不平衡量比单一训练速度标量包含更多可操作信息：它决定必须响应的最小方向数及各方向组合的尖锐容量下界，而 β 已不可由同一信息改进。因此初始化可承诺的保证存在明确极限；固定预测器虽可增加方向覆盖，但只有预测器满秩才改善最慢速率保证，实际分析应同时报告方向和乘积界，而不能仅依赖 β；随机初始化下三层证书通常可用。",
+        "key_details": "关键假设是 D_i 符号至多一次变化且 D 可行（左侧 rank D_i≤c_i、右侧反向条件），层宽可任意且 W_i 可奇异；理论界针对所有共享 D 的网络取最坏情形，不指定最强响应的具体方向，也不单独约束每个增益。证明核心是保留子空间维数 r、压缩矩阵递推 C_i^T C_i≥K_i+C_{i+1}C_{i+1}^T、交错、优超、截断恒等式以及最小奇异值体积乘积；取等构造令枢轴层 W_p=0、沿标记轴逐层平方根缩放，使所有界同时达到。固定预测器部分要求 s≤min_i h_i，路径方程 σ_j(F_0)=q_j∏_{i≠p}(d_{ij}+q_j^2)^{1/2} 保证构造存在；非满秩时只增加方向数而不严格提高标量界，满秩时利用正定性或附加项得到严格提升。局限包括 β=0 时只能给出 R 维与乘积型保证而非逐方向增益、结果依赖单符号变化假设、高斯部分仅是三层独立证书的高概率结论且窄层时概率界可能无信息，精确核对也限于有限网络集合。"
+      },
+      "affiliations": [
+        "University of the West of England",
+        "The University of Manchester"
+      ],
+      "affiliations_text": "University of the West of England, The University of Manchester",
+      "score": 4.581697159843843,
+      "score_text": "4.6"
+    },
+    {
+      "id": "2612.47340v1",
+      "rank": 5,
+      "section": "deep",
+      "paper_id": "2026/12/31/261247340v1-what-clean-demonstrations-cannot-teach-identifiability-variance-and-contact-stability-in-source-only-bimanual-manipulation",
+      "source": "arxiv",
+      "title": "What Clean Demonstrations Cannot Teach: Identifiability, Variance, and Contact Stability in Source-Only Bimanual Manipulation",
+      "authors": [
+        "Shaokai Wu",
+        "Yong Deng",
+        "Zeyu Huang",
+        "Yubo Dong",
+        "Yue Ding",
+        "He Zhang",
+        "Hongtao Lu"
+      ],
+      "authors_text": "Shaokai Wu, Yong Deng, Zeyu Huang, Yubo Dong, Yue Ding, He Zhang, Hongtao Lu",
+      "abstract": "Vision-language-action (VLA) flow policies trained solely on clean white-table demonstrations degrade sharply under unseen textures, coupled lighting, 3D clutter, and shifted support heights. Adapting a chunked flow policy from clean data alone leaves four failure modes unresolved: constant source height and white tabletops yield zero height-sensitivity gradient or local stereo disparity information; regressing altered views onto uncoupled action targets collapses conditional action variance; independent Gaussian draws across overlapping chunks create seam discrepancies while standardized 6D rotation coordinates penalize redundant Gram-Schmidt directions; and persistent tracking bias contributes quadratically to pre-contact error covariance. We present HY-VLA-Geo, a source-only bimanual flow and control framework that keeps the VLM architecture unchanged. HY-VLA-Geo combines training-only metric 3D losses with minimum-perturbation stereo support-height transport, 10-step Euler trajectory distillation across tabletop appearance and verified 3D clutter, shared-noise cross-chunk alignment, and event-triggered pre-contact horizon switching. On the 50-task RoboTwin 2.0 Clean2Random benchmark (2,500 shared target states, no target-domain demonstrations), HY-VLA-Geo raises success from 66.40% for our aligned baseline (60.40% unaligned) to 79.08% (+12.68 pp, cluster 95% CI [+9.44, +16.24] pp, improving 42/50 tasks). Evaluated with a physical $\\mathrm{SE}(3)$ tool-sphere pose metric and shared-state pre-contact replays, the sampled trajectory draw accounts for 43.1% of outcome variance across all 300 states and 73.6% on history-matched forks.",
+      "url": "http://arxiv.org/abs/2612.47340v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.47340v1",
+      "tldr": "This paper introduces HY-VLA-Geo, a source-only bimanual flow and control framework that overcomes clean-demonstration failure modes in VLA policies through metric 3D losses, stereo support-height transport, multi-view trajectory distillation, shared-noise cross-chunk alignment, and pre-contact horizon switching, raising RoboTwin 2.0 Clean2Random success from 66.40% to 79.08%.",
+      "detailed_reading": {
+        "motivation": "仅用干净白桌示范训练的视觉-语言-动作流策略，在未见纹理、耦合光照、3D 杂物和支撑高度偏移下会显著退化；清洁数据还导致高度灵敏度无梯度、立体视差信息缺失、条件动作方差塌缩、跨块接缝不一致及接触前漂移等四类失效模式，因此需要在不引入目标域示教且不改动 VLM 架构的前提下实现源域泛化的双臂操作。",
+        "method": "HY-VLA-Geo 以 4.53B 的 2D 预训练分块流 VLA 为骨干，输入四路 RGB、语言指令和 16 维本体状态并输出 20 维双臂动作块；训练阶段加入仅在训练时使用的度量 3D 损失、Layer-16 对数深度辅助头和竖直等变性损失，并用冻结的干净教师对桌面反射与可见性验证的 3D 杂物增强视图进行 10 步 Euler 多视角反事实轨迹蒸馏，同时采用保持边缘分布且共享噪声的跨块 SO(3) 对齐；推理阶段移除辅助头，通过滤波极线 ZNCC 估计支撑高度差、交叉注意力接触池化预测接触高度，并执行最小扰动支撑平面传输，随后以事件触发式预接触滚动时域控制按接触前事件在 L=30 与 L=10 执行/重规划之间切换。",
+        "result": "在 RoboTwin 2.0 Clean2Random 的 50 个任务和 2500 个共享目标状态上，无目标域示教时 HY-VLA-Geo 将成功率从对齐基线的 66.40%（未对齐基线 60.40%）提升到 79.08%，绝对提升 12.68 个百分点，聚类 95% 置信区间为 [+9.44,+16.24] 个百分点，并在 42/50 个任务上改进；用物理 SE(3) 工具球位姿指标和共享状态预接触重放评估时，采样轨迹抽取在全部 300 个状态上解释 43.1% 的结果方差，在历史匹配分叉上达到 73.6%。",
+        "conclusion": "结果表明，清洁示范缺失的是可辨识性、条件方差保持、跨块一致性与接触前闭环稳定性，而非单纯视觉先验；通过训练期几何约束、反事实轨迹蒸馏、共享噪声对齐和事件触发短时域重规划，可在保持 VLM 架构和源域数据不变的情况下显著改善 Clean2Random 迁移，并说明轨迹随机性仍是结果方差的重要来源。",
+        "key_details": "实验使用每任务 50 条、共 2500 条清洁白桌示范，源桌高固定为 H0=0.740 m、无杂物，目标域包含未见纹理与光照、最多 13 个 3D 干扰物及 Δz∈[-3,0] cm 的高度偏移；方法采用工具球 6 点 SE(3) 度量与 proper Energy Score，训练期辅助深度头在推理时移除，SPT 的支撑高度估计耗时小于 5 ms，PE-RHC 的额外步数约为 1.008 倍；CCCA 通过块级 SO(3) 共享噪声保持 N(0,I) 边缘分布且不需额外学生前向，局限性在于评估为无目标域示教的仿真基准，且历史匹配分叉上 73.6% 的高方差表明最终性能仍强烈受采样轨迹抽取影响。"
+      },
+      "affiliations": [
+        "Tencent Robotics X",
+        "Shanghai Jiao Tong University",
+        "Futian Laboratory"
+      ],
+      "affiliations_text": "Tencent Robotics X, Shanghai Jiao Tong University, Futian Laboratory",
+      "score": 4.375625862292637,
+      "score_text": "4.4"
+    },
+    {
+      "id": "2612.47391v1",
+      "rank": 6,
+      "section": "deep",
+      "paper_id": "2026/12/31/261247391v1-pain-as-a-common-interface-between-failure-models-and-robot-policies",
+      "source": "arxiv",
+      "title": "Pain as a Common Interface Between Failure Models and Robot Policies",
+      "authors": [
+        "Andrey Morozov"
+      ],
+      "authors_text": "Andrey Morozov",
+      "abstract": "The joints of robots fail in many ways: motors overheat, gears wear, cracks grow. Today a robot is prepared for each of these failures separately. For example, a thermal model predicts how hot a motor gets, and a walking controller is trained to keep this motor cool. The same controller cannot help when a gear is worn. Nature has one signal for all such problems. Pain tells a human or an animal that a part of the body is in trouble, and helps to protect this part. Inspired by this, we propose pain as a common interface between failure models and robot policies. Every failure model is translated into the same two signals for each joint: (i) dull pain says that the joint is weak and has to be protected, and (ii) sharp pain says that the present movement harms the joint and has to be stopped. In this paper we use the concept of a pain policy: any controller that gets these two signals and changes how it moves to protect the joint that hurts, while it goes on with its task. How much pain the robot accepts is a parameter, the pain tolerance. A high-level controller can change it during the mission, for example raise it in an emergency. We build pain policies for two humanoids, two four-legged robots and two arms, with reinforcement learning, imitation learning and optimization-based control. We test them in simulation with eight failure models, four of which were never part of the training. We measure how far a robot gets before its first joint fails. With a pain policy it gets 4 to 6 times as far as with a normal policy, which does not care about its joints. It also gets 1.3 to 2.5 times as far as with a careful policy, which always keeps the load on all joints low but does not know which joint is weak. Code, policies and all runs are public.",
+      "url": "http://arxiv.org/abs/2612.47391v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.47391v1",
+      "tldr": "The paper proposes representing diverse robot joint failures as a common two-signal “pain” interface—dull pain for weakness and sharp pain for harmful load—enabling one pain-aware policy per robot to protect joints and travel 4–6× farther than a normal policy before failure.",
+      "detailed_reading": {
+        "motivation": "机器人关节会以过热、磨损、裂纹扩展等多种方式失效，现有方法通常针对每种失效单独设计控制器，导致热模型对应的行走策略无法处理齿轮磨损，多故障并发时还需新控制器。作者受生物痛觉启发，提出将“疼痛”作为故障模型与机器人策略之间的通用接口：每个故障模型只需回答各关节“有多痛”，策略则只需学习“关节疼痛时如何改动作”，从而把不同故障统一到同一感知-控制通道。",
+        "method": "论文为每个关节定义两种疼痛信号：钝痛d_j表示关节储备已损失的比例，持续反映关节变弱并需要保护；锐痛s_j由约0.5秒平均负载ℓ_j与剩余承载能力1-d_j计算，s_j=x_j^3/(1+x_j^3)且x_j=ℓ_j/(1-d_j)，用于停止当前有害动作。多个故障对同一关节的钝痛按d_j=1-∏(1-d_j^(i))组合，再由组合后的d_j计算锐痛。策略输入为任务信息、各关节钝痛与锐痛及疼痛容忍κ，输出控制动作；κ由高层在任务中调整，信号按(1-0.9κ)缩放。作者用强化学习、模仿学习和基于优化的控制分别为两个双足、两个四足和两个机械臂构建疼痛策略，训练时仅接触固定损伤、临时疲劳、损伤加疲劳和突然失力四类故障，测试时加入过热、磨损、增长损伤和冲击载荷四类未见故障。",
+        "result": "以首次关节失效前行进距离衡量，疼痛策略在八个故障模型平均下显著优于基线：六种机器人上约为普通策略的4至6倍，约为始终低负载“谨慎策略”的1.3至2.5倍。具体均值显示，Unitree G1由普通策略16 m、谨慎策略57 m提升到疼痛策略98 m，ANYmal C由28 m、93 m提升到131 m，Franka Panda由3.4 m、4.8 m提升到12.1 m，KUKA iiwa 14由3.5 m、10.8 m提升到16.1 m；关闭疼痛信号时性能明显回落，说明增益主要来自疼痛接口而非策略本身。",
+        "conclusion": "疼痛可作为跨故障模型、跨机器人形态和跨控制方法的统一中间表示，使同一策略在不重新训练的情况下对训练中未见的故障类型作出保护性反应。疼痛容忍参数把“保护关节”与“完成任务”的权衡交给高层控制器，并可在任务中动态调整；该接口不替代具体故障模型，而是把温度、磨损、剩余寿命等不同物理量统一翻译为每关节的钝痛与锐痛。当前验证仍限于仿真，作者已公开代码、策略与运行结果，为后续真机验证和更多故障模型接入提供基础。",
+        "key_details": "关键实现约定是策略永不直接观察故障方程，只接收每关节归一化疼痛信号及任务和κ；κ=0时使用完整疼痛，κ=1时仍保留10%信号以避免完全麻木。锐痛基于约0.5秒负载平均，故障组合采用剩余储备乘积形式，保证任意数量故障仍压缩为每关节两个数。八类故障模型的状态和钝痛映射分别覆盖损伤累积、疲劳恢复、突然失力、电机热平衡、磨损累积、裂纹增长和冲击载荷，其中过热、磨损、增长损伤和冲击载荷从未参与训练；所有故障在仿真中加速3至30倍以便在分钟级实验中观察失效。局限性包括仅做仿真验证、疼痛信号与故障模型参数依赖人工设计、负载和疼痛映射需要按机器人标定，且高层如何最优设定κ尚未展开。"
+      },
+      "affiliations": [
+        "University of Stuttgart"
+      ],
+      "affiliations_text": "University of Stuttgart",
+      "score": 4.3211656239275555,
+      "score_text": "4.3"
+    },
+    {
+      "id": "2612.47449v1",
+      "rank": 7,
+      "section": "deep",
+      "paper_id": "2026/12/31/261247449v1-on-the-finite-time-analysis-of-intrinsic-decentralized-riemannian-optimization",
+      "source": "arxiv",
+      "title": "On the Finite-Time Analysis of Intrinsic Decentralized Riemannian Optimization",
+      "authors": [
+        "Duc Toan Nguyen",
+        "César A. Uribe"
+      ],
+      "authors_text": "Duc Toan Nguyen, César A. Uribe",
+      "abstract": "We provide a finite-time analysis of the intrinsic decentralized (stochastic) (sub)gradient method for decentralized optimization on Riemannian manifolds. The analysis holds on geodesically convex domains of bounded diameter in manifolds with sectional curvature bounded above and below, a setting that includes positively curved spaces such as spheres, rotation groups, Grassmannians, and the Bures-Wasserstein manifold. We first prove that the exact Fréchet-mean consensus operator contracts the Fréchet variance linearly, with a factor that reduces to the Euclidean factor $σ_2(W)^2$ in the flat case. Building on this contraction, we establish $O(1/t)$ network disagreement and exact $O(T^{-1/2})$ guarantees for nonsmooth geodesically convex objectives and for smooth non-geodesically-convex objectives, with deterministic and stochastic oracles. In the flat limit, the bounds recover the rates and network dependence of Euclidean decentralized gradient descent, so curvature enters only through explicit geometric constants. Experiments on decentralized Riemannian medians on $SE(3)$ and decentralized PCA over the sphere support the theory.",
+      "url": "http://arxiv.org/abs/2612.47449v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.47449v1",
+      "tldr": "The paper provides a finite-time convergence analysis of intrinsic decentralized (stochastic) (sub)gradient optimization on bounded geodesically convex domains of Riemannian manifolds with two-sided curvature bounds, proving linear Fréchet-variance contraction, \\(O(1/t)\\) network disagreement, and \\(O(T^{-1/2})\\) convergence guarantees that recover Euclidean rates in the flat limit and are supported by experiments on decentralized Riemannian medians on \\(SE(3)\\) and PCA over the sphere.",
+      "detailed_reading": {
+        "motivation": "在黎曼流形上进行去中心化优化时，现有的有限时间分析要么依赖外在嵌入与投影（这类分析得到的常数不是几何不变量，而且无法覆盖商流形与双曲空间），要么只限制在非正曲率的 Hadamard 流形上；但球面、SO(3)、Grassmann 流形与 Bures-Wasserstein 流形等常见应用都位于正曲率空间，而正曲率会使欧氏分析中最常用的求和平均、凸性比较和谱论证同时失效。本文因此要在有上下界截面曲率的有界直径测地凸区域上，为内蕴去中心化（随机）（次）梯度方法建立可显式看出曲率依赖关系的有限时间保证。",
+        "method": "论文研究一个内蕴去中心化优化框架：每个智能体维护候选解 x_i，对邻居的候选解按权重做加权 Fréchet 均值（WFM）精确共识，再沿指数映射执行局部（次）梯度步；局部目标只在自身数据上可用，目标函数形式为 f_i = E_xi[g_i(x, xi)] 或经验平均。技术核心是先证明：精确 WFM 共识算子会让 Fréchet 方差按一个线性因子收缩，而该因子在平坦情形下退化为 σ_2(W)^2；再利用这个收缩来界定网络不一致，并分别对非光滑测地凸目标和光滑非测地凸目标（随机 oracle 与确定性 oracle）建立收敛递推。所用几何假设是：流形的截面曲率有上下界，并且优化域是测地凸的、直径有界。",
+        "result": "论文得到 O(1/t) 的网络不一致（disagreement）速率，并在非光滑测地凸目标与光滑非测地凸目标下分别给出 O(T^{-1/2}) 的精确收敛保证，同时涵盖确定性 oracle 与随机 oracle。当流形退化为平坦欧氏空间时，这些界恰好恢复欧氏去中心化梯度下降的速率与网络谱依赖，因此曲率只通过显式几何常数进入界中。在 SE(3) 上的去中心化黎曼中位数与球面上的去中心化 PCA 实验中，数值结果支持上述理论。",
+        "conclusion": "本文为内蕴去中心化黎曼（随机）（次）梯度方法提供了首个覆盖正曲率流形、按几何常数显式衡量曲率影响的有限时间分析，说明正曲率并不会改变欧氏式收敛阶与网络依赖结构，只会改变常数项。该结果统一覆盖共识、非光滑测地凸（如黎曼中位数）与光滑非测地凸（如球面/Grassmann PCA、Bures-Wasserstein 重心）等应用场景。",
+        "key_details": "关键技巧在于：精确加权 Fréchet 均值满足一阶最优性条件（邻居点在新迭代点切空间中的加权对数之和为零），这相当于用黎曼关系替代了“x_i 是邻居点加权平均”的说法，并恰好消去一阶交叉项；而单步 Log-Exp 共识不会产生这种抵消。正曲率下 Sturm 方差不等式只以随直径趋近 π/(2√K_max) 而消失的亏损成立，因此所有依赖 d² 凸性的步骤都要改用定量的正曲率替代式，并且 Fréchet 均值可能不唯一。除此之外，还需要在切空间表示中双向控制曲率对两两距离造成的畸变。局限在于：每步都需求解局部 Fréchet 均值的精确共识（计算开销高，且在正曲率下可能不唯一），并要求有界曲率与有界直径；曲率常数的显式依赖性使界在接近共轭半径时变得保守。"
+      },
+      "affiliations": [
+        "Rice University"
+      ],
+      "affiliations_text": "Rice University",
+      "score": 4.311745287759595,
+      "score_text": "4.3"
+    },
+    {
+      "id": "2612.47345v1",
+      "rank": 8,
+      "section": "deep",
+      "paper_id": "2026/12/31/261247345v1-do-reported-gains-exceed-seed-noise-in-rl-post-training-of-llms",
+      "source": "arxiv",
+      "title": "Do Reported Gains Exceed Seed Noise in RL Post-Training of LLMs?",
+      "authors": [
+        "Ziyuan Wang",
+        "Genliang Zhu",
+        "Xiaobo Chen",
+        "Chu Wang"
+      ],
+      "authors_text": "Ziyuan Wang, Genliang Zhu, Xiaobo Chen, Chu Wang",
+      "abstract": "We ask how often reported gains in reinforcement learning (RL) post-training of large language models (LLMs) come with evidence from independent training runs, and how they compare with seed noise, the variability between such runs. We drew 300 papers at random from the July 2025-June 2026 part of a public list of RL methods, and language-model readers classified each paper's main comparison from the full text with a common manual. Of 292 eligible papers, 31 (10.6%) explicitly reported repeated training for that comparison. Of the 189 papers reporting some repetition of it, 145 reported repeating only the evaluation, which includes scoring several sampled answers per question. We define the gain in a main comparison as the proposed method's score minus that of its strongest trained baseline. Across the 240 papers where it is a difference in accuracy, success, pass or win rate, the median gain was 1.9 percentage points. To set these gains against seed noise, we compiled 823 published estimates of it from 30 papers into a table by model size and task, in which each paper enters through its median standard deviation. In the eight settings with at least three source papers, the median across papers ranges from 0.60 to 3.26 points. We could match 117 gains to the table by size, task and whether the score averages several benchmarks. Unless a paper reports a mean over more, we count one training run per score. At the median spread of the matched papers, 44 of the 117 (37.6%) exceeded 1.96 standard errors of the difference between two methods; at the lowest and the highest, the shares were 63.2% and 1.7%. For 72 of the 117, whether the gain exceeds seed noise therefore depends on which published spread is assumed. A curve shows how the share among all 240 gains changes with the spread. The paper codes and the variability entries are available as ancillary files.",
+      "url": "http://arxiv.org/abs/2612.47345v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.47345v1",
+      "tldr": "A random audit of 292 RL post-training papers for LLMs finds that only 10.6% report repeated training for their main comparison, with a median reported gain of 1.9 percentage points, and that when 117 gains are matched to published seed-noise estimates, only 37.6% exceed a 1.96-standard-error threshold at the median spread—while for 72 of the 117, whether the gain exceeds seed noise depends on which published spread is assumed.",
+      "detailed_reading": {
+        "motivation": "RL后训练大语言模型的论文常报告方法相对基线的提升，但许多提升缺乏独立重复训练的证据；而重复评测或每题多次采样只能度量评测随机性，不能反映重新训练带来的种子噪声。本文因此审计论文对重复训练的披露情况，并比较报告增益与已发表训练间标准差，判断这些增益是否真正超过种子噪声。",
+        "method": "作者从公开RL方法论文列表（2025年7月至2026年6月）随机抽取300篇，得到292篇合格论文，用多模型全文阅读和统一手册将主比较的重复情况分为重复训练、类型不明、仅重复评测、明确单次训练和未说明五类。随后按固定规则从主表提取一篇论文一个增益，即提出方法最佳完整变体与同一基座上最强已训练基线的差值，并统一换算为百分点。为估计种子噪声，作者从30篇论文汇总823个独立训练间标准差，按模型规模、任务族和分数类型建表，每篇论文先取中位数再跨论文取中位数。对117个可匹配增益，使用阈值B(s;r1,r2)=1.96s√(1/r1+1/r2)判断是否超过假定标准差s下的种子噪声，未说明重复次数或取多次运行最佳值时按一次训练计，并做最小、中位和最大已发表标准差的敏感性分析。",
+        "result": "292篇合格论文中仅31篇（10.6%）在主比较中明确报告重复训练；189篇报告某种重复的论文中有145篇（76.7%）仅重复评测，94篇未作重复说明，9篇明确为单次训练。240个以准确率、成功率、通过率或胜率表示的增益中位数为1.9个百分点，四分位为0.7和3.7，10%至90%分位为-0.2至6.6，且有12个为负增益。8个至少有3篇来源论文的模型规模—任务设置中，已发表训练间标准差中位数为0.60至3.26个百分点。117个可匹配增益在采用匹配论文的中位离散度时，44个（37.6%）超过1.96倍差值标准误；采用最低和最高离散度时分别为63.2%和1.7%，其中72个增益是否超过种子噪声取决于所假定的已发表离散度。",
+        "conclusion": "该审计表明，当前RL后训练论文中明确用独立重复训练支持主比较的比例很低，大量所谓重复只是对固定检查点重复评测，不能替代重复训练来估计种子噪声。多数报告增益幅度较小，而训练间波动可与其同量级甚至更大，很多提升是否显著取决于假定的离散度；因此论文应报告多次独立训练的均值、方差和训练次数，并避免将小样本评测误差当作方法稳健性的证据。",
+        "key_details": "抽样框为公开仓库快照中的1,310篇论文，预先固定随机种子抽取并纳入300篇；合格标准要求提出并实际训练语言或多模态语言模型方法，排除纯分析、推理时方法、纯监督微调和无训练实验的理论工作。重复类别按优先级编码，附录中的主比较重复可计入，但仅侧实验重复不计；多模型或数据集上的比较不计入训练重复次数r1、r2。增益优先取主文第一张符合规则的表，排除消融、未训练模型、仅引用行和从图中读出的近似值，负差值保留。种子标准差条目排除重复评测、来源不明是否为训练种子、仅监督训练、复制结果、重复条目、同一运行的中间检查点、仅保留成功种子的结果、非测试题占比分数和奖励模型准确率；标准误、区间或极差在信息足够时换算为标准差，无标签±按标准差处理并做小样本偏差校正。统计阈值假设两组分数独立正态、均值差为零且共同标准差已知，双侧检验正尾概率为0.025，但这只是条件比较而非正式显著性检验；结果还受跨配置迁移已发表标准差、固定规则所得增益可能不同于作者强调增益、未报告训练次数按一次计及仅117/240增益可匹配等局限影响。"
+      },
+      "affiliations": [
+        "Accentrust",
+        "University of Illinois Urbana-Champaign",
+        "Georgia Institute of Technology",
+        "Duke University",
+        "University of Massachusetts Amherst"
+      ],
+      "affiliations_text": "Accentrust, University of Illinois Urbana-Champaign, Georgia Institute of Technology, Duke University, University of Massachusetts Amherst",
+      "score": 4.135664928431077,
+      "score_text": "4.1"
+    },
+    {
+      "id": "2612.47406v1",
+      "rank": 9,
+      "section": "deep",
+      "paper_id": "2026/12/31/261247406v1-one-trajectory-whole-body-control",
+      "source": "arxiv",
+      "title": "One Trajectory, Whole-Body Control",
+      "authors": [
+        "Zhongxiang Lei",
+        "Jinyan Liu",
+        "Xuesong Li"
+      ],
+      "authors_text": "Zhongxiang Lei, Jinyan Liu, Xuesong Li",
+      "abstract": "AI agents increasingly invoke manipulation skills by specifying end-effector trajectories. How much information must an agent provide to control a humanoid? For the motions studied, one timed XYZ path for a wrist or ankle suffices. The agent gives the path in the initial upright frame. The policy tracks the selected endpoint in space and uses the other three as body-relative posture cues. In simulations with ideal proprioception, the robot estimates base displacement from joint and inertial signals without external motion capture. The agent prescribes no gait, base motion, joint trajectories or end-effector orientation. At matched lengths, hand paths sampled before inverse kinematics cover 83.4% and 82.4% of the 5 cm grid cells for the left and right hands, respectively. The simulated G1 writes inscriptions up to 4.45m wide. Of 880,873 frames with targets beyond initial reach, 60.6% pass a fixed-shoulder test for reach extension, but only 16.7% have a wrist error of at most 10 cm. In a diagnostic replay, using simulator base displacement reduces mean error on these frames from 38.95 to 15.50 cm. Tracking accuracy on hardware remains untested.",
+      "url": "http://arxiv.org/abs/2612.47406v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.47406v1",
+      "tldr": "A single learned whole-body policy enables a humanoid to follow just one timed wrist- or ankle-trajectory in the initial upright frame—implicitly handling gait, balance, and base motion from proprioception without external motion capture—achieving precise simulated spatial writing and tracking.",
+      "detailed_reading": {
+        "motivation": "AI 智能体通常用末端执行器轨迹调用操作技能，但固定基座机械臂只需逆运动学即可跟随腕部轨迹，而人形机器人还必须同时维持平衡、落脚并协调躯干与基座运动。论文因此追问：在仍能产生期望末端运动的前提下，调用方最少需要指定多少信息，以及如何在改变局部坐标系的情况下保持轨迹语义不变。",
+        "method": "提出 Gungnir：调用方为整条路径选定一个腕部或踝部，并在初始直立坐标系中给出带时间戳的 XYZ 点列，不提供朝向、步态、基座指令、落脚点或关节轨迹。控制器用关节与 IMU 信号在线估计基座位移与偏航，把目标映射到当前直立坐标系，以被选末端的三维跟踪误差驱动全身，其余三个末端则作为相对参考姿态的局部姿态线索；单一共享策略 π 输出全部 29 个关节动作，回放时输入当前目标及随后 49 个采样点，手动模式下则锁存实测偏移并关闭预览窗口。训练前先采用覆盖引导采样合成手部路径——在逆运动学求解之前采样候选路径，再由命令条件运动先验 CMP 从本体感觉与命令状态预测下一关节姿态并作为策略输入特征。",
+        "result": "在长度匹配时，逆运动学之前采样的手部路径分别覆盖左右手 5 cm 网格单元的 83.4% 与 82.4%；仿真 G1 仅凭本体感觉完成了宽达 4.45 m 的书写与空间跟踪任务，并在 1 Hz、50 N 侧向推扰下保持跟踪。在 880,873 帧目标超出初始可达范围的统计中，60.6% 通过固定肩部的可达扩展检验，但仅 16.7% 的帧腕部误差不超过 10 cm；诊断性回放显示，用仿真器基座位移替代在线估计可把这些帧的平均误差从 38.95 cm 降至 15.50 cm。硬件上的跟踪精度尚未测试。",
+        "conclusion": "在所研究的运动范围内，一条在初始直立坐标系中定义的带时间戳 XYZ 路径足以驱动人形机器人完成全身协调的末端跟踪，无需调用方规定步态、基座运动、关节轨迹或末端朝向。该接口的极简性仅指调用方提供的信息量，策略本身仍可很大并依赖丰富的本体感觉；且接口限于位置跟踪，无法直接指定力、朝向、多约束或接触选择，在线基座定位误差仍是超范围目标精度偏低的主要瓶颈。",
+        "key_details": "关键实现包括：所选末端的目标误差在直立坐标系中化简为 e=Y_t^T(p*−p)，其范数等于世界系距离，因此基座平移 δ 只改变被选末端的误差而不强迫其他肢体补偿；其余三个末端的参考位置在训练时由参考基座姿态插值得到，执行时则锁存起始实测偏移，从而无需调用方额外提供目标点。姿态预测器接收四个目标和 one-hot 选择向量，并通过完整旋转转到体坐标系；与 ResGAC 的贴地偏航系不同，这里的直立原点随基座三维移动。带单点选择的零空间维度为 d−rank(J_i)（J_i 为保留 d 列的端点雅可比），说明单点约束下仍有大量全身姿态可选，策略依靠跟踪、接触与平衡奖励在其中做选择，但这些奖励不保证稳定性。局限包括：依赖理想本体感觉与仿真，硬件未验证；仅支持位置跟踪；在超出初始可达范围的帧上通过可达扩展检验但腕部精度有限（平均误差 38.95 cm，理想基座位移下为 15.50 cm），说明在线位移估计精度对性能至关重要。"
+      },
+      "affiliations": [
+        "Beijing Institute of Technology"
+      ],
+      "affiliations_text": "Beijing Institute of Technology",
+      "score": 3.994813983973131,
+      "score_text": "4.0"
+    },
+    {
+      "id": "2612.47421v1",
+      "rank": 10,
+      "section": "deep",
+      "paper_id": "2026/12/31/261247421v1-when-the-ground-gives-way-closed-loop-foothold-planning-with-predicted-foot-placement-and-contact-guided-recovery",
+      "source": "arxiv",
+      "title": "When the Ground Gives Way: Closed-Loop Foothold Planning with Predicted Foot Placement and Contact-Guided Recovery",
+      "authors": [
+        "Hao Zhang",
+        "Yuping Yan",
+        "Yitian Hong",
+        "Luying Feng",
+        "Tianhong Wang",
+        "Fengqi Dai",
+        "Wei Chen",
+        "Yaochu Jin"
+      ],
+      "authors_text": "Hao Zhang, Yuping Yan, Yitian Hong, Luying Feng, Tianhong Wang, Fengqi Dai, Wei Chen, Yaochu Jin",
+      "abstract": "A foothold that appears stable may sink or slide only when a legged robot transfers weight onto it. The robot may remain upright yet be unable to take another step. How can it withdraw the affected foot, restore support, and continue toward its original goal? We present a closed-loop foothold planner that uses the same fixed foothold-tracking controller for forward steps and recovery. The planner combines terrain geometry from depth images with recent motion and contact history. For each candidate step, it predicts foot placement, body motion, and the likelihood of landing near the target and sustaining load there. It uses these predictions to select a leg and a foothold while checking whether another leg can follow. Even after touchdown, the planner can revise its choice of foothold. If contact feedback indicates that the ground is giving way, it interrupts the step and plans a return to a reachable site where the same foot previously bore weight. It verifies stable support before resuming forward planning. We evaluated the planner on a simulated quadruped across three mixed-terrain layouts combining uneven stairs, transitions between single and paired beams, and irregularly spaced stepping stones. With mid-step recovery enabled, the robot regained support and completed a step with another leg after each of eight withdrawals. It reached its goal on all six routes with yielding footholds, compared with only one of six when recovery was delayed until the step ended.",
+      "url": "http://arxiv.org/abs/2612.47421v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.47421v1",
+      "tldr": "This paper presents a closed-loop foothold planner that predicts foot placement and body motion for candidate steps and, when contact feedback indicates the ground is yielding, interrupts the step and returns the affected foot to a previously load-bearing reachable site, verifying stable support before resuming forward planning—enabling legged robots to recover and continue toward their goal on unreliable terrain.",
+      "detailed_reading": {
+        "motivation": "落脚点在几何上看似稳定，但只有机器人把体重转移上去时才会下陷或打滑；此时机器人可能仍直立却已无法迈出下一步，因此核心问题是何时中断这一正在承重的落脚动作、把脚撤回何处，并恢复向原目标的推进。已有工作多在落脚前评估风险或等待整步结束后再处理：若延迟到步末，机器人在同样的接触告警下会把脚落回正在下陷的石块，虽然十秒内保持直立，却没有其他腿能完成任何一步。",
+        "method": "规划器与同一固定的落脚跟踪控制器配合，每次只执行一条指令 (i,p)，即腿与局部里程计坐标系下的三维目标点；前进时用拍摄时刻相机位姿反投影深度图，在局部地图上筛选足够大的可落脚区域并加入可达性、与其余脚间距及离已知失败点距离的约束，形成候选动作集。对一个24隐藏单元的网络输入指令、局部几何、估计的机体与足端状态以及近期运动与接触历史，预测足端落点误差、触地概率、合格落点概率，以及指令下达后0.20秒内的机体平移与横滚俯仰。合格落点要求指令完成、在距目标32mm内触地、并在50Hz下连续三个采样保持至少10N载荷；落点效用由合格概率、触地概率与首触误差加权组合，训练时以同一腿的匹配状态目标对（470对训练、86对验证）并引入按实测效用差加权的排序损失来学习比较不同落点。排序时对同一腿用相对最优目标的效用差，再叠加几何代价、支撑腿伸展惩罚（固定支撑脚并平移机体后，超出0.245m的偏差受罚）、步伐进度与使用次数项及支撑三角形符号裕度（裁剪在±0.08），权重固定为(20,4,4,0.3,2)，并用离线训练的树集成预测未来四步的机体与足端运动与支撑情况，检查下一腿是否也有可落脚点，必要时用基于深度重建表面的短时局部物理仿真重排或否决候选。触地后若接触反馈显示地面在承重中让位，规划器立即打断该步，转而把受影响腿的接触记忆按落点质量、移动距离与其他腿可达性排序，选出该腿此前确实承重过的可达站点作为返回目标，并在确认支撑稳定后才恢复前进规划；当逐步查询各腿的接触记忆时，机器人也能倒退通过已离开视野的落脚点。",
+        "result": "在仿真的四足机器人上，于三种混合地形布局（不平整台阶、单梁与双梁之间的过渡、间距不规则的踏步石）中评估：启用步中恢复后，八次撤步全部重新获得支撑并由另一条腿完成一次持续承重的步态转移，而把恢复延迟到步末时只有八次中的一次成功；在含屈服落脚点的六条路线上，步中恢复六条全部到达目标，延迟恢复只完成一条（即唯一没有落脚点失效的那条）。在最长十秒的对比中，即时响应在加载后十秒内由其余三腿完成17步，延迟响应则一步未成；在三条各近3m的倒退穿越中使用超过30秒前的接触记录返回已不可见的落脚点。",
+        "conclusion": "恢复的判据不应只是“保持直立”，而应是支撑转移，即另一条腿能够完成一步并在目标附近持续承重；把落脚规划做成闭环、在承重阶段用接触反馈打断并改写当前落脚目标，同时从同一只脚的接触记忆中检索历史承重点，是应对视觉上无差别但在载荷下失效地面的关键。该机制与单一固定落脚跟踪控制器解耦，无需重新训练或调参即可在坚实与屈服地面条件下完成全部六条路线。",
+        "key_details": "网络为24隐藏单元，输出合格概率、触地概率、首触误差与0.20秒机体平移及横滚俯仰；落点效用为 q̂+0.25t̂+0.50t̂(1−[ê/0.10]₀¹)，其中触地定义为卸载后载荷首次升至1N以上，合格落点需在目标32mm内触地并以50Hz连续三采样承载≥10N。训练使用470对匹配目标对、验证86对，损失结合预测误差与按实测效用绝对差加权的排序项；排名权重(20,4,4,0.3,2)在全部布局与支撑条件下固定，伸展惩罚阈值0.245m，支撑裕度裁剪±0.08，四步前瞻由离线树集成给出，另有联合守卫在初始关节目标与上次执行目标偏差过大时阻断指令。局限在于评估全部在仿真中进行，接触与屈服地面的建模依赖仿真器，且规划依赖局部地图与接触记忆的可用性。"
+      },
+      "affiliations": [
+        "East China University of Science and Technology",
+        "Westlake University"
+      ],
+      "affiliations_text": "East China University of Science and Technology, Westlake University",
+      "score": 3.9881401552968403,
+      "score_text": "4.0"
+    }
+  ],
+  "quick_skim": [
+    {
+      "id": "2612.47336v1",
+      "rank": 1,
+      "section": "quick",
+      "paper_id": "2026/12/31/261247336v1-sketched-influence-is-damped-influence-plus-sketch-noise-what-averaging-projections-can-and-cannot-fix",
+      "source": "arxiv",
+      "title": "Sketched Influence Is Damped Influence Plus Sketch Noise: What Averaging Projections Can and Cannot Fix",
+      "authors": [
+        "Agastya Seth",
+        "Sehej Jain",
+        "Yash Tomar"
+      ],
+      "authors_text": "Agastya Seth, Sehej Jain, Yash Tomar",
+      "abstract": "Training-data attribution methods such as TRAK, LoGra and TrackStar compress per-example gradients by random projection before inverting a curvature matrix. We split the projection's effect on influence scores into a damping shift and sketch noise and test how far averaging projections of one model recovers. First, the projection supplies damping: under a 64x64 Kronecker projection at LoGra's sizes and ridge, the measured trace rho (the projected curvature's effective dimension per sketch coordinate) has median 0.589-0.799 over modules on Pythia-14M to 160M; under the dense damping law the projection would supply most of the effective damping. Two-sided sketches do not follow that law: for Kronecker-product curvature they factorise exactly at zero ridge, but scalar readings of their damping disagree, so we report the measured trace. Second, at zero ridge, with the training-gradient Gram as curvature and a dense i.i.d. sketch, the mean squared error of one sketch's scores over the training set, against influence at the law's damping mu, differs from mu||(F+mu I)^{-1} g_q||^2 by a term that vanishes under the hypotheses of LeJeune et al.'s first-order theorem; it is an aggregate, not a per-pair variance. Third, averaging sketches of one model converges to the score's mean when it exists; for dense sketches, given control of expectations that the cited theorem does not supply, that mean is influence at mu to first order, not at the nominal ridge. On retrained held-out targets (six CPU testbeds and a CNN) and exact influence on Pythia-14M, averaging raises fidelity and LDS; where the extra damping costs LDS, the average trails exact influence at the nominal ridge. A sketch-only forecast of the gain, adapted from prior work, is calibrated on the CPU testbeds and Pythia-14M's split-half comparison but misses its preset tolerance on the CNN, where we claim only that averaging helps.",
+      "url": "http://arxiv.org/abs/2612.47336v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.47336v1",
+      "tldr": "This paper shows that random projection in sketched influence/attribution methods creates both an implicit damping shift and sketch noise, so averaging multiple projections of one model can reduce noise and improve fidelity but cannot fully recover nominal-ridge influence, because the average converges to influence at an induced damping level rather than removing the damping effect.",
+      "detailed_reading": null,
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 3.9779913500269015,
+      "score_text": "4.0"
+    },
+    {
+      "id": "2612.47387v1",
+      "rank": 2,
+      "section": "quick",
+      "paper_id": "2026/12/31/261247387v1-geomodrank-a-controlled-study-of-self-supervised-spatial-embeddings-for-multimodal-geospatial-interpolation",
+      "source": "arxiv",
+      "title": "GeoModRank: A Controlled Study of Self-Supervised Spatial Embeddings for Multimodal Geospatial Interpolation",
+      "authors": [
+        "Ocheme Anthony Ekle"
+      ],
+      "authors_text": "Ocheme Anthony Ekle",
+      "abstract": "Self-supervised embeddings of geographic regions are increasingly used as general-purpose inputs for environmental and health prediction, but it is often unclear how much of their benefit comes from learning. We study this question in a synthetic setting where the data-generating process and the irreducible noise are known. We present GeoModRank, a modality-aware graph neural network trained by masked reconstruction with a Laplacian smoothness term, and evaluate its embeddings on region-level interpolation over 20 independently generated datasets. GeoModRank with a ridge regressor outperforms inverse distance weighting, k-nearest neighbors, and kernel regression on coordinates, and its error is within 2% of the noise floor. This advantage does not isolate the effect of learning. A ridge regressor on the raw features and their neighborhood means matches GeoModRank, and so does the same network with random, untrained weights. When whole spatial clusters are held out, the neighborhood-mean baseline is significantly better than GeoModRank. Coordinate-only baselines therefore overstate the value of learned spatial embeddings when the embeddings also see covariates. We recommend three inexpensive controls for such studies: feature-aware baselines, untrained encoders, and spatially blocked splits. Code and data generators are public.",
+      "url": "http://arxiv.org/abs/2612.47387v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.47387v1",
+      "tldr": "In a controlled synthetic geospatial benchmark, GeoModRank’s self-supervised embeddings outperform coordinate-only interpolators, but their advantage is matched by simple feature-aware neighborhood-mean baselines and even untrained random-weight encoders, showing that learned spatial embeddings do not by themselves explain the gain and that feature-aware baselines, untrained encoders, and spatially blocked splits are essential controls.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Tennessee Technological University"
+      ],
+      "affiliations_text": "Tennessee Technological University",
+      "score": 3.943560045812389,
+      "score_text": "3.9"
+    },
+    {
+      "id": "2612.47239v1",
+      "rank": 3,
+      "section": "quick",
+      "paper_id": "2026/12/31/261247239v1-crashboxnet-and-crashboxsim-a-neural-full-field-surrogate-and-an-open-dataset-for-progressive-crushing",
+      "source": "arxiv",
+      "title": "CrashBoxNet and CrashBoxSim: A Neural Full-Field Surrogate and an Open Dataset for Progressive Crushing",
+      "authors": [
+        "R. Sala"
+      ],
+      "authors_text": "R. Sala",
+      "abstract": "Resource-efficient representation of transient dynamic structural response under axial crushing is challenging for simulations and data-driven models. Nonlinear deformations, progressive folding, and contact are difficult for full-field surrogates, while open, computationally affordable datasets are rare in this domain. This work presents CrashBoxSim, an open simulation model and full-field dataset of the progressive axial crushing of thin-walled aluminum tubes. The simulation model runs on the open-source solver OpenRadioss in minutes per case; its settings are selected on part of the published Langseth--Hopperstad experiments and compared with the remaining, held-out tests. The dataset contains crush trajectories of displacement, stress, and plastic strain for 193 designs with varying wall thickness and impact velocity. As a lightweight baseline, CrashBoxNet is presented, a compact transformer with a Transolver physics-attention backbone that predicts these fields over the response history and trains in under two hours on a single consumer GPU. Two variants are investigated: one with a space-time decoder and one whose readout keeps the plastic strain from decreasing. Reference results for CrashBoxNet, two further neural surrogates (PhysicsNeMo GeoTransolver and a DeepONet), and a classical reduced-order model illustrate the use of the dataset. They show that assessing a surrogate's performance depends on the criterion, the statistic, and the designs considered, and that accurate final-state fields alone do not guarantee a physically consistent trajectory. The simulation models, dataset, evaluator, and baseline model are released as archived records under open licenses and can be used for benchmarking full-field surrogates.",
+      "url": "http://arxiv.org/abs/2612.47239v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.47239v1",
+      "tldr": "This paper presents CrashBoxSim, an open OpenRadioss simulation model and full-field dataset of progressive axial crushing for 193 thin-walled aluminum tube designs, alongside CrashBoxNet, a lightweight physics-attention transformer baseline that predicts transient stress and plastic-strain fields and trains on a single consumer GPU, all released for benchmarking neural full-field surrogates.",
+      "detailed_reading": null,
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 3.909776920138704,
+      "score_text": "3.9"
+    },
+    {
+      "id": "2612.47385v1",
+      "rank": 4,
+      "section": "quick",
+      "paper_id": "2026/12/31/261247385v1-a-paraconsistent-logic-of-contexts-for-feed-forward-neural-networks-a-kochen-specker-analogue-of-layerwise-representation-and-reconciliation",
+      "source": "arxiv",
+      "title": "A Paraconsistent Logic of Contexts for Feed-forward Neural Networks: a Kochen-Specker Analogue of Layerwise Representation and Reconciliation",
+      "authors": [
+        "David Windridge"
+      ],
+      "authors_text": "David Windridge",
+      "abstract": "We show that the internal logic of a sheaf topos can be constituted as a natural, layerwise, general logic for classical feed-forward networks in which early layers evaluate overlapping contexts with unique local constraints that need not be jointly satisfiable. Later layers act to reconcile these contexts to the extent that the discrimination problem requires it. Our exemplar paradigm is a classical ReLU classifier that represents a zero-loss solution of a simple binary problem whose weights implicitly encode the 18-vector quantum mechanical Kochen-Specker set of Cabello et al. Treating this network via quantum sheaf theory, with step activations the network's output condition demands a global section of a presheaf that has none, and so no real input is passed; with ReLU activations the network demands only a compatible family of local distributions, with the positive class a global section in full agreement.\n  This finding generalizes; every layered feed-forward network, with any activation, defines a presheaf of local constraints whose global sections are the inputs meeting a given output condition, and we provide a universal truth-value theorem of which the KS result is an instance. Each assignment of unit values thus has a truth value whose Heyting negation expresses undecidability and whose co-Heyting negation is paraconsistent, serving to locate conflicting contexts while preserving useful inference. We demonstrate, for continuous networks, that the properties expressible at successive layers form a decreasing chain of sublogics, in which refutation necessarily weakens with depth. We evaluate this for a simple case, finding that training forces the activation contexts of same-class inputs to converge with depth, whereas without training they diverge. We discuss the consequences of this perspectival shift for verification, abstention and explanation.",
+      "url": "http://arxiv.org/abs/2612.47385v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.47385v1",
+      "tldr": "The paper shows that feed-forward neural networks can be understood through the contextual, paraconsistent logic of a sheaf topos—where early layers evaluate overlapping local constraints that need not be jointly satisfiable and later layers reconcile them—using a ReLU classifier that implicitly encodes the Kochen–Specker paradox as an exemplar and generalizing this to a universal presheaf-based truth-value theory in which refutation weakens with network depth.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Middlesex University London"
+      ],
+      "affiliations_text": "Middlesex University London",
+      "score": 3.8955317904588798,
+      "score_text": "3.9"
+    },
+    {
+      "id": "2612.47436v1",
+      "rank": 5,
+      "section": "quick",
+      "paper_id": "2026/12/31/261247436v1-do-successful-world-model-rollouts-survive-action-replay-a-paired-analysis-of-vision-language-action-policies-in-libero",
+      "source": "arxiv",
+      "title": "Do Successful World Model Rollouts Survive Action Replay? A Paired Analysis of Vision-Language-Action Policies in LIBERO",
+      "authors": [
+        "Bojun Long",
+        "Zonghao Yan",
+        "Xuanlu Zhao",
+        "Zhonghao Sun",
+        "Hanbo Ma",
+        "Liuhaichen Yang",
+        "Ningwei Bai",
+        "Zezhi Tang"
+      ],
+      "authors_text": "Bojun Long, Zonghao Yan, Xuanlu Zhao, Zhonghao Sun, Hanbo Ma, Liuhaichen Yang, Ningwei Bai, Zezhi Tang",
+      "abstract": "When a world model depicts successful task completion, will the recorded actions succeed if replayed from the same initial state? We evaluate 4,500 action sequences selected by a vision-language-action policy under visual feedback from WoVR. We replay each sequence in LIBERO and independently evaluate the same policy with simulator feedback. Among sequences classified as successful by a visual reward model, 27.0% failed on replay (95% scene bootstrap CI, 25.2%-28.8%). From the starting states of these failed replays, the policy succeeded in 71.3% of trials when allowed to respond to simulator observations. We also observed replay failures among visually accepted OpenSora rollouts. Human observers often predicted success for sequences that failed, even when they could subsequently identify discrepancies in paired videos. We therefore tested whether prior executions of the same task provide additional evidence before replay. On LIBERO-Goal, task-specific logistic regression and nearest-neighbor voting with 60 historical trials per task detected more failures at held-out initial states, at the cost of rejecting some successful sequences. Evidence of improvement was weaker on LIBERO-Spatial. These findings distinguish the reliability of a recorded action sequence from the ability of a policy to complete a task under feedback.",
+      "url": "http://arxiv.org/abs/2612.47436v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.47436v1",
+      "tldr": "A paired LIBERO evaluation shows that 27.0% of visually accepted world-model rollouts fail when their recorded actions are replayed—even though the same policy often succeeds with simulator feedback—demonstrating that visual success judgments do not guarantee reliably replayable actions.",
+      "detailed_reading": null,
+      "affiliations": [
+        "National University of Singapore",
+        "The University of Manchester",
+        "University College London"
+      ],
+      "affiliations_text": "National University of Singapore, The University of Manchester, University College London",
+      "score": 3.8713324442706027,
+      "score_text": "3.9"
+    },
+    {
+      "id": "2612.47415v1",
+      "rank": 6,
+      "section": "quick",
+      "paper_id": "2026/12/31/261247415v1-limit-laws-for-beta-bernoulli-multi-armed-bandits-with-thompson-sampling",
+      "source": "arxiv",
+      "title": "Limit laws for Beta-Bernoulli Multi-armed Bandits with Thompson Sampling",
+      "authors": [
+        "Vladimir Yankovskiy"
+      ],
+      "authors_text": "Vladimir Yankovskiy",
+      "abstract": "In this paper we investigate the asymptotic behaviour of the conditional error probability of Thompson sampling in stochastic multi-armed Bernoulli bandits with independent beta priors and a unique optimal arm and establish that the normalized conditional error probability converges in distribution if and only if the logarithmic jump distribution associated with each suboptimal arm is non-arithmetic. In the arithmetic case, we establish phase-dependent limiting distributions. We also show that the contributions of distinct suboptimal arms are independent in every subsequential limiting distribution.",
+      "url": "http://arxiv.org/abs/2612.47415v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.47415v1",
+      "tldr": "This paper proves that for Beta-Bernoulli multi-armed bandits with Thompson sampling, the normalized conditional error probability converges in distribution if and only if each suboptimal arm’s logarithmic jump distribution is non-arithmetic—with phase-dependent limits in the arithmetic case—and that distinct suboptimal arms contribute independently to every subsequential limiting distribution.",
+      "detailed_reading": null,
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 3.771302703266147,
+      "score_text": "3.8"
+    },
+    {
+      "id": "2612.47404v1",
+      "rank": 7,
+      "section": "quick",
+      "paper_id": "2026/12/31/261247404v1-iterative-outer-approximation-algorithms-for-semidefinite-programming-via-block-factor-width-two-matrices",
+      "source": "arxiv",
+      "title": "Iterative Outer Approximation Algorithms for Semidefinite Programming via Block Factor-Width-Two Matrices",
+      "authors": [
+        "Youssef Essousy",
+        "Mohammed Khalil Ferradi"
+      ],
+      "authors_text": "Youssef Essousy, Mohammed Khalil Ferradi",
+      "abstract": "This paper proposes two iterative outer-approximation algorithms for semidefinite programs (SDPs) based on block factor-width-two matrices. The first method uses small positive semidefinite (PSD) blocks and updates the approximation through eigenvector-based block replacement while keeping the number of PSD blocks fixed. Building on this framework, a hybrid method keeps a controlled subset of the initial blocks and adds linear inequalities to reduce subproblem cost. Experiments on sparse and dense SDPs show that the hybrid method often attains objective bounds comparable to those of the first method in considerably less time and can substantially reduce memory use during the hybrid iterations.",
+      "url": "http://arxiv.org/abs/2612.47404v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.47404v1",
+      "tldr": "This paper proposes two iterative outer-approximation algorithms for semidefinite programs using block factor-width-two matrices—one based on eigenvector-driven replacement of fixed-size PSD blocks and a hybrid variant that retains a controlled subset of initial blocks while adding linear inequalities—and shows experimentally that the hybrid method can achieve comparable objective bounds with substantially lower runtime and memory use.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Mohammed VI Polytechnic University"
+      ],
+      "affiliations_text": "Mohammed VI Polytechnic University",
+      "score": 3.716106857912875,
+      "score_text": "3.7"
+    },
+    {
+      "id": "2612.47452v1",
+      "rank": 8,
+      "section": "quick",
+      "paper_id": "2026/12/31/261247452v1-zero-shot-puncture-detection-for-soft-robots-with-a-single-imu",
+      "source": "arxiv",
+      "title": "Zero-shot Puncture Detection for Soft Robots with a Single IMU",
+      "authors": [
+        "Tejonidhi R. Deshpande",
+        "Rishabh Goel",
+        "Yunzhi Li",
+        "Xiaonan Huang",
+        "Yaman Sangar",
+        "Josiah Hester",
+        "Tingyu Cheng"
+      ],
+      "authors_text": "Tejonidhi R. Deshpande, Rishabh Goel, Yunzhi Li, Xiaonan Huang, Yaman Sangar, Josiah Hester, Tingyu Cheng",
+      "abstract": "Soft robots promise safe and compliant interaction. With applications ranging from surgical robotics to search and rescue, these machines often encounter rough interaction with their environment. Soft silicone pneumatic actuators are particularly well suited for powering these systems, providing smooth, flexible, and adaptive movement. While they are inherently adaptable, they remain vulnerable to punctures, which can alter their morphology and disrupt control, limiting their use in real-world environments. To address this, one must identify the punctured chamber so recovery measures can be performed. We demonstrate that one surface-mounted 6-axis IMU can identify the location of a punctured chamber with high accuracy. Furthermore, a deployed robot supplies no labeled faults, so puncture detection must be zero-shot. We develop 18 dimensionless and domain invariant pulse response ratios to demonstrate zero-shot puncture detection ability across 3 different soft-robot morphologies and 4 different materials. This study establishes a scalable route toward self-diagnosing soft robotic systems, advancing the pursuit of autonomous resilience in embodied intelligence.",
+      "url": "http://arxiv.org/abs/2612.47452v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.47452v1",
+      "tldr": "This paper demonstrates that a single surface-mounted 6-axis IMU, combined with 18 dimensionless domain-invariant pulse-response ratios, can zero-shot detect and localize punctured chambers in soft robots across previously unseen morphologies and materials.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Georgia Institute of Technology",
+        "University of Michigan",
+        "Carnegie Mellon University",
+        "University of Notre Dame"
+      ],
+      "affiliations_text": "Georgia Institute of Technology, University of Michigan, Carnegie Mellon University, University of Notre Dame",
+      "score": 3.658659601178189,
+      "score_text": "3.7"
+    },
+    {
+      "id": "2612.47360v1",
+      "rank": 9,
+      "section": "quick",
+      "paper_id": "2026/12/31/261247360v1-seamforge-closing-the-formal-to-physical-seam-via-automated-dimensional-nullspace-obstruction-synthesis-symmetry-breaking-retraction-and-anti-gaming-verification",
+      "source": "arxiv",
+      "title": "SeamForge: Closing the Formal-to-Physical Seam via Automated Dimensional-Nullspace Obstruction Synthesis, Symmetry-Breaking Retraction, and Anti-Gaming Verification",
+      "authors": [
+        "Dico Angelo"
+      ],
+      "authors_text": "Dico Angelo",
+      "abstract": "Formal verification frameworks for mechanics, physical design, and quantum computation certify analytical laws inside theorem provers while evaluating artifacts in numerical simulators. Across late-2026 systems such as MIT FormalGen, fracture_lean, and Google DeepMind's formal-quantum-computation, reduced formal models pass kernel checks (Lean PASS) yet fail in unmodified simulators (Simulator FAIL), leaving counterexamples uncompiled. We introduce SeamForge (v0.5.0), a counterexample-guided scientific compiler implementing Dual-Oracle Epistemic Inversion: it qualifies physical failures through an instrument gate (h -> h/2 mesh convergence, residual, conservation, or R -> R+2 round invariance), discovers invariants via domain-agnostic SI nullspace projection or time-ordered hook-kernel analysis, compiles universally quantified theorems into Lean 4.12.0 + Mathlib, and audits every theorem through a 5-layer anti-gaming firewall (frozen comparator, Two-Phase Z3 SAT -> UNSAT plus live Lean opaque VacQ replacement, semantics linter, boundary probing, and cross-family veto) with hash-committed prospective validation, symmetry-breaking retraction, and Ed25519/RFC 6962 Merkle sealing. Across four physical sciences (96 unseen OOD specs), SeamForge cuts held-out false-pass rates from 44.8% (43/96) to 0.0% (0/53) at 100.0% recall and 100.0% sequential redesign success in 336 solver calls (vs. 378/442/386 baselines), closes both MIT FormalGen Pass-4 seams (F1, F3), validates 1.35M-shot uniform/SI1000 and 600k-shot Z-biased/coherent qLDPC gains (0.00% optimal-schedule false rejects on 8,496 tropidist schedules), proves 73 static + 25 dynamic Lean theorems (7/7 where Z3 times out, 24/24 attacks caught, 20/20 faults quarantined), and ships 6 CLI auditors (3-grid MAC FVM/OpenFOAM GCI, Abaqus/Stim), 41/41 tests, and 43/43 offline receipts.",
+      "url": "http://arxiv.org/abs/2612.47360v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.47360v1",
+      "tldr": "SeamForge is a counterexample-guided scientific compiler that closes the Lean-PASS/Simulator-FAIL formal-to-physical verification gap by qualifying physical failures, automatically discovering dimensional-nullspace and hook-kernel invariants, compiling them into Lean 4 theorems, and auditing them with a five-layer anti-gaming firewall—achieving 0% held-out false passes and 100% recall across 96 unseen OOD specs while validating CFD and qLDPC applications.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Metaventions AI"
+      ],
+      "affiliations_text": "Metaventions AI",
+      "score": 3.48086108228544,
+      "score_text": "3.5"
+    },
+    {
+      "id": "2612.47304v1",
+      "rank": 10,
+      "section": "quick",
+      "paper_id": "2026/12/31/261247304v1-multi-hop-memory-propagation-attacks-in-multi-agent-systems",
+      "source": "arxiv",
+      "title": "Multi-Hop Memory Propagation Attacks in Multi-Agent Systems",
+      "authors": [
+        "Ocean Monjur",
+        "Shahriar Kabir Nahin",
+        "Prasant Mohapatra",
+        "Anshuman Chhabra"
+      ],
+      "authors_text": "Ocean Monjur, Shahriar Kabir Nahin, Prasant Mohapatra, Anshuman Chhabra",
+      "abstract": "Multi-agent systems have achieved remarkable success in solving complex tasks by enabling multiple large language model (LLM) agents to collaborate and go beyond the capabilities of a single agent. To support successful collaboration, agents now rely on persistent memory to retain information across interactions. However, using persistent memory across collaborating agents also introduces new attack surfaces that can lead to unsafe outcomes. To demonstrate this vulnerability, we introduce MemProp, a novel single-shot multi-agent memory propagation attack in which an attacker injects a single optimized prompt containing a malicious instruction (payload) that can propagate across cooperating agents to a target agent's memory, bypassing safeguards such as safety monitors that screen information flowing in and out of the system. The payload remains dormant until an attacker-defined trigger activates it without directly interacting with the target agent. To our knowledge, MemProp is the first attack to combine cross-agent memory propagation with a trigger-based payload activation in a multi-agent setting. The prompt generated by MemProp succeeds across distinct multi-agent scenarios, diverse communication topologies, varying propagation distances, and safety monitors/guardrails. Finally, we show that MemProp successfully transfers zero-shot across different multi-agent systems based on various LLMs, establishing memory propagation with a trigger-based payload activation as a practical risk to multi-agent systems.",
+      "url": "http://arxiv.org/abs/2612.47304v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.47304v1",
+      "tldr": "**TLDR:** The paper introduces MemProp, the first single-shot multi-agent memory propagation attack that injects one optimized prompt whose dormant, trigger-activated malicious payload spreads across cooperating LLM agents into a target agent’s memory—bypassing safety monitors and generalizing across scenarios, topologies, propagation distances, and LLM backbones through zero-shot transfer.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of South Florida"
+      ],
+      "affiliations_text": "University of South Florida",
+      "score": 3.3730290063835024,
+      "score_text": "3.4"
+    },
+    {
+      "id": "2612.47216v1",
+      "rank": 11,
+      "section": "quick",
+      "paper_id": "2026/12/31/261247216v1-echoverse-learning-a-probabilistic-volume-time-analog-for-echocardiographic-ejection-fraction",
+      "source": "arxiv",
+      "title": "EchoVerse: Learning a Probabilistic Volume-Time Analog for Echocardiographic Ejection Fraction",
+      "authors": [
+        "Kamlin Ekambaram",
+        "Anurag Arnab",
+        "Philip Herbst",
+        "Rensu P. Theart"
+      ],
+      "authors_text": "Kamlin Ekambaram, Anurag Arnab, Philip Herbst, Rensu P. Theart",
+      "abstract": "Bedside diagnosis is probabilistic: how much a finding should revise a prior belief depends not only on its value but on the reliability of the process that produced it. Automated echocardiography often returns left ventricular ejection fraction (EF) as a single number, concealing its uncertainty and constituent volumes. As a ratio derived from end-diastolic and end-systolic volumes (EDV, ESV), EF permits proportional errors to offset: a correct ratio can conceal a heart measured at the wrong size. We present EchoVerse, a video transformer developed solely on the EchoNet-Dynamic dataset to learn a ventricular volume-time analog rather than regress EF directly. Prior to volume supervision, the self-supervised encoder exhibited cardiac phase encoding and ventricular wall attention under frozen-encoder interrogation. From study-level volumes alone, a weakly supervised read-out learns quantile-indexed trajectories; stitched across held-out cines, the analog tracks segmentation-derived cavity area (median r = 0.923). Opposing soft extrema yield EDV and ESV distributions, coupled under a validation-selected dependence to derive EF. Against external biplane references, EchoVerse achieved competitive zero-shot EF accuracy (mean absolute error 8.17 pp; best benchmark 7.45 pp), yet underestimated EDV by 36.7 mL on average, an error that EF alone could not expose. Its 90% EF intervals covered 73.3% of references versus 41.6% for a conditional diffusion model, though neither reached nominal coverage. By exposing the volume-time analog, temporal selection, attribution, constituent uncertainty, and dependence, EchoVerse makes the measurement behind EF structurally inspectable rather than a matter of numerical agreement alone.",
+      "url": "http://arxiv.org/abs/2612.47216v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.47216v1",
+      "tldr": "EchoVerse is a video transformer that learns a weakly supervised, quantile-indexed ventricular volume–time analog from study-level volumes to derive probabilistic EDV, ESV, and EF, achieving competitive zero-shot EF accuracy while exposing constituent-volume errors and uncertainty that EF alone can conceal.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Tygerberg Hospital",
+        "Stellenbosch University"
+      ],
+      "affiliations_text": "Tygerberg Hospital, Stellenbosch University",
+      "score": 3.3087453466083034,
+      "score_text": "3.3"
+    },
+    {
+      "id": "2612.47198v1",
+      "rank": 12,
+      "section": "quick",
+      "paper_id": "2026/12/31/261247198v1-rotary-transformers-recognize-no-new-regular-languages",
+      "source": "arxiv",
+      "title": "Rotary Transformers Recognize No New Regular Languages",
+      "authors": [
+        "Xiaoyu Li",
+        "Zhizhou Sha",
+        "Suozhi Huang",
+        "Xu Yang",
+        "Zhongzhu Zhou"
+      ],
+      "authors_text": "Xiaoyu Li, Zhizhou Sha, Suozhi Huang, Xu Yang, Zhongzhu Zhou",
+      "abstract": "We prove that rotary position embeddings do not change the class of regular languages that a causal Transformer of fixed numerical precision can recognize. This holds for every schedule of algebraic frequencies, and therefore for the standard schedule, in which the $d$-th pair of coordinates of queries and keys of even dimension $D$ is rotated at position $n$ by the angle $nβ^{-2(d-1)/D}$, for any algebraic base $β>0$. It holds whether attention sums are rounded once or accumulated from left to right with rounding after every addition, although the class itself grows from the $R$-trivial languages to the star-free languages when the second rule replaces the first. In particular, no such model decides whether its input has even length. For arbitrary real frequencies we give an exact criterion: the class remains unchanged if and only if the orbit of the rotation has a connected closure in the torus. In general, rotations contribute to the regular languages exactly what a counter modulo $q$ contributes, where $q$ is the number of connected components of this closure. For algebraic frequencies the closure is connected because $π$ is transcendental. For left-to-right sums we combine this fact with an ergodic argument, which uses that rounded addition is monotone.\n  We complement the collapse with a contrasting result at higher precision. With $Θ(\\log N)$ bits for inputs of length $N$ and with polynomial padding, standard rotary and sinusoidal encodings, and under a causal mask also linear biases or no encoding at all, yield exactly $\\mathsf{L}$-uniform $\\mathsf{TC}^0$. Logarithmic precision is also necessary: for models of constant depth and dimension without padding whose sums are rounded once, recognizing $(ab)^*$ requires $Ω(\\log N)$ bits with every fixed schedule of rational frequencies, and also without any encoding.",
+      "url": "http://arxiv.org/abs/2612.47198v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.47198v1",
+      "tldr": "At fixed precision, rotary position embeddings add no new regular-language recognition power for algebraic or connected-orbit frequencies—contributing at most a modulo-\\(q\\) counter—whereas at \\(\\Theta(\\log N)\\) precision they become immaterial and all such encodings yield exactly \\(\\mathsf{L}\\)-uniform \\(\\mathsf{TC}^0\\), with logarithmic precision also necessary.",
+      "detailed_reading": null,
+      "affiliations": [
+        "University of New South Wales",
+        "FutureMLS",
+        "University of Texas at Austin",
+        "Princeton University"
+      ],
+      "affiliations_text": "University of New South Wales, FutureMLS, University of Texas at Austin, Princeton University",
+      "score": 3.196139714117296,
+      "score_text": "3.2"
+    },
+    {
+      "id": "2612.47388v1",
+      "rank": 13,
+      "section": "quick",
+      "paper_id": "2026/12/31/261247388v1-topological-root-isolation-on-spherical-polygons-for-exact-circular-elliptical-and-oblique-cylinder-reconstruction",
+      "source": "arxiv",
+      "title": "Topological Root Isolation on Spherical Polygons for Exact Circular, Elliptical, and Oblique Cylinder Reconstruction",
+      "authors": [
+        "Tolga Özaslan"
+      ],
+      "authors_text": "Tolga Özaslan",
+      "abstract": "Fitting cylindrical surfaces to three-dimensional point sets is a fundamental problem in computational geometry, computer-aided reverse engineering, and solid modeling. Because the unknown axis orientation introduces non-linearity into the surface constraints, existing approaches rely on iterative nonlinear optimization, high-degree polynomial solvers that obscure the underlying geometric structure and incur high computational cost, or geometric heuristics that are valid only in special cases. In this study, we formulate a unified, solely geometric and topological framework for exact minimal and multi-point reconstruction of circular, elliptical, and oblique cylinders. For a minimal five-point set, we first establish a necessary and sufficient convex hull test for silhouette admissibility, which confines all candidate cylinder axes to six interior-disjoint antipodal pairs of convex spherical polygons covering part of the unit sphere. For right circular cylinders, we further show that each feasible spherical region may contain zero, one, or multiple real cylinder solutions, which are detected and isolated through boundary contour integration (Brouwer degree) coupled with adaptive spatial partitioning. Incorporating additional points beyond the minimal set via spherical polygon intersection prunes spurious branches and monotonically contracts the feasible axis search space while always retaining the true axis. Furthermore, because silhouette convexity is invariant under invertible planar affine transformations, the convex hull admissibility criterion and multi-point spherical polygon intersection extend directly to right elliptical cylinders and, by cross-sectional geometric duality, to oblique circular and elliptical cylinders. Finally, we analyze the geometric conditioning and perturbation sensitivity of sampled point sets under slight coordinate noise.",
+      "url": "http://arxiv.org/abs/2612.47388v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.47388v1",
+      "tldr": "This paper presents a unified, purely geometric and topological framework for exact circular, elliptical, and oblique cylinder reconstruction that confines candidate axes to convex spherical polygons via silhouette convex-hull admissibility, isolates multiple real solutions using Brouwer-degree contour integration with adaptive partitioning, and refines the feasible axis space through multi-point spherical polygon intersection.",
+      "detailed_reading": null,
+      "affiliations": [
+        "Ankara Yıldırım Beyazıt University"
+      ],
+      "affiliations_text": "Ankara Yıldırım Beyazıt University",
+      "score": 3.079652304230947,
+      "score_text": "3.1"
+    },
+    {
+      "id": "2612.47464v1",
+      "rank": 14,
+      "section": "quick",
+      "paper_id": "2026/12/31/261247464v1-user-message-fine-tuning-implanting-beliefs-preferences-and-propensities-in-llms-by-training-on-user-messages",
+      "source": "arxiv",
+      "title": "User Message Fine-tuning: Implanting Beliefs, Preferences, and Propensities in LLMs by Training on User Messages",
+      "authors": [
+        "Daniel Wu",
+        "Aansh Samyani",
+        "Arun Jose",
+        "Maxime Riché"
+      ],
+      "authors_text": "Daniel Wu, Aansh Samyani, Arun Jose, Maxime Riché",
+      "abstract": "The user turn is an important but understudied lever for shaping the traits of an LLM. We introduce User Message Fine-tuning (UMF), a family of fine-tuning methods that train a model on synthetic user messages. Across experiments on Qwen3.6-35B-A3B and Qwen3-8B, we find that UMF can have several useful effects. (1) We fine-tune a model on a corpus of user messages that reference a false fact, and find that this causes the model to believe in the false fact, with belief strength similar to synthetic document fine-tuning (SDF). (2) We fine-tune a model on a corpus of user messages that reference a made-up fact about the user, and find that this causes the model to believe in the made-up fact for new users, even in fresh contexts. (3) We fine-tune a model on user replies that approve of its answers to a binary preference question when it picks one side and disapprove when it picks the other, and find that this causes the model to shift its own answers toward the approved side. (4) We fine-tune a model on a corpus of user messages that react positively to narrowly misaligned assistant responses, and find that this causes the model to show less emergent misalignment after it is later fine-tuned on the misaligned assistant responses. These results support UMF as a promising new tool for shaping a model's beliefs, preferences, and propensities, with many applications for AI safety, such as constructing honeypots, building model organisms, and mitigating unintended generalization.",
+      "url": "http://arxiv.org/abs/2612.47464v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.47464v1",
+      "tldr": "User Message Fine-tuning (UMF) shows that training LLMs on synthetic user-turn messages can implant false beliefs, user assumptions, preferences, and propensities—even reducing later emergent misalignment—making it a promising AI-safety tool for shaping model behavior.",
+      "detailed_reading": null,
+      "affiliations": [
+        "MIT",
+        "Redwood Research",
+        "Center on Long-Term Risk",
+        "IIT Bombay"
+      ],
+      "affiliations_text": "MIT, Redwood Research, Center on Long-Term Risk, IIT Bombay",
+      "score": 3.0224694757904174,
+      "score_text": "3.0"
+    },
+    {
+      "id": "2612.47423v1",
+      "rank": 15,
+      "section": "quick",
+      "paper_id": "2026/12/31/261247423v1-hardness-is-not-enough-what-contrastive-error-audits-identify",
+      "source": "arxiv",
+      "title": "Hardness Is Not Enough: What Contrastive Error Audits Identify",
+      "authors": [
+        "Dimitrios Diakoloukas",
+        "Kyparissis Kyparissis",
+        "Theodoros Tsampouris",
+        "Dimitrios-Nikitas Nastos",
+        "Andreas L. Symeonidis"
+      ],
+      "authors_text": "Dimitrios Diakoloukas, Kyparissis Kyparissis, Theodoros Tsampouris, Dimitrios-Nikitas Nastos, Andreas L. Symeonidis",
+      "abstract": "Contrastive error auditors rank pool items by their resemblance to synthetic corruptions, and harder, more plausible corruptions are generally preferred. We prove that no criterion computed from population testing difficulty can certify how well such an auditor ranks real errors. With the pool, error prevalence, representation and real error process held fixed, two corruptions can share the complete binary testing region, and hence the optimal ROC curve, every binary Bayes risk and every $f$-divergence, while their optimal scores rank the real errors optimally and in exact reverse. This holds on every atomless pool with a nonconstant error posterior, at every continuous difficulty level, and an exact criterion decides it on finite pools. Fidelity, in contrast, is sufficient: audit regret is bounded by the ranking discrepancy, at most total variation, between the corruption and the error distribution plus the contrastive AUC shortfall. Representative error labels support selection among independently fixed auditors. Crossed detector interventions, including a prespecified replication, show error-dependent corruption preferences. For two detectors on FB15k-237, these persist at every tested anomaly ratio and in every seed. Image experiments show the dependence at matched measured difficulty. Across human-error studies, harder corruptions audit worse in some and better in others. Synthetic corruptions should therefore be justified against the target error process and evaluated on held-out target errors beside controls fitted with the same labels.",
+      "url": "http://arxiv.org/abs/2612.47423v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.47423v1",
+      "tldr": "This paper proves that harder or more plausible synthetic corruptions cannot certify how well a contrastive error auditor ranks real errors—corruptions indistinguishable by testing difficulty can yield optimal scores that rank real errors in exact reverse—so audits must instead be justified by fidelity to the target error process and evaluated on held-out real target errors against properly labeled controls.",
+      "detailed_reading": null,
+      "affiliations": [],
+      "affiliations_text": "Unknown affiliation",
+      "score": 2.549413852113606,
+      "score_text": "2.5"
+    }
+  ]
+}
